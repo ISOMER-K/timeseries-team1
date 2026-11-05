@@ -1,0 +1,29 @@
+{
+ "score": {
+  "S": {
+   "heldout_between_reduction": -0.4524923348029092,
+   "all_keys_reduction": -0.4615196224183683,
+   "worst_key_reduction": -1.3728647451512201,
+   "max_within_change": 0.04298542673540884
+  },
+  "M": {
+   "heldout_between_reduction": 0.08062733731328155,
+   "all_keys_reduction": 0.01401990023523171,
+   "worst_key_reduction": -0.4281628477367343,
+   "max_within_change": 0.046714363036592266
+  },
+  "SH": {
+   "heldout_between_reduction": -0.30478290804675495,
+   "all_keys_reduction": -0.2738847047198943,
+   "worst_key_reduction": -0.5669553562386349,
+   "max_within_change": 0.04666754041047916
+  },
+  "MH": {
+   "heldout_between_reduction": 0.059009944990073754,
+   "all_keys_reduction": 0.0010161146995663556,
+   "worst_key_reduction": -0.36845676863762944,
+   "max_within_change": 0.047331059799725184
+  }
+ },
+ "chosen": "none"
+}

@@ -219,9 +219,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Local pose datasets and generated results
-/data/extracted/
-/data/preprocessed/
+# Generated analysis results and binary files outside data/
 *.npz
 *.mp4
 *.mov
@@ -239,3 +237,7 @@ __marimo__/
 /tmp/
 /rollback_backups/
 /validation_runs/
+
+# Shared extracted and preprocessed datasets
+!/data/extracted/**
+!/data/preprocessed/**
