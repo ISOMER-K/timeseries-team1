@@ -19,7 +19,7 @@
 
 ## 0. 정규화·원본 시간축 보존 — 준호
 
-**먼저 할 일:** 전달받은 자료의 경로와 버전을 확인한다. 고유 `pitch_uid`·`video_id`·`game_pk`, 포심 수, 원본 keypoint/timestamp 파일이 있는지도 살핀다. 약 3,000개는 확보 목표이며, 이 checkout에서는 완료 데이터를 아직 확인하지 못했다.
+**먼저 할 일:** 새로 전달받을 코호트의 경로와 버전을 확인한다. 고유 `pitch_uid`·`video_id`·`game_pk`, 포심 수, 원본 keypoint/timestamp 파일이 있는지도 살핀다. 약 3,000개는 확보 목표이며, 현재 checkout의 추출 예시 100개와 기존 Cole 전처리 완료본이 새 코호트와 같은 자료인지는 확인되지 않았다.
 
 - [ ] 원본 full-FPS **17개 keypoint**의 `(x, y, confidence)`, 원래 `timestamp`·frame index와 정제 12개 관절을 `pitch_uid`/`video_id`로 연결한다. 원본을 별도 위치에 둔다면 경로·버전·무결성 확인값을 남긴다.
 - [ ] 정제·보간 mask, 이벤트의 원래 시각과 QC, PKH 골반 원점, 투구별 고정 몸통 scale, `A_uncal`/보정 `A`와 transform을 저장한다.
