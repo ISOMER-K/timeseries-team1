@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "description": "분석 표본 선택 조건입니다. 전처리 품질 기준은 변경하지 않습니다. 다른 선수에는 투구 ID와 분석 세트·구종·시즌을 함께 확인하세요.",
+  "pitcher": null,
+  "analysis_set": "main_FF_2022_23",
+  "pitch_types": ["FF"],
+  "seasons": [2022, 2023],
+  "seed": 20261017,
+  "single_pitch_id": "play-b7f1e378-3208-4ad8-8b1b-efb5a21e46a0",
+  "examples": {
+    "per_season": 2,
+    "distinct_dates": true,
+    "exclude_single_pitch": true
+  },
+  "dtw": {
+    "per_season": 15
+  }
+}

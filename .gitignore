@@ -218,3 +218,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local pose datasets and generated results
+/data/extracted/
+/data/preprocessed/
+*.npz
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+/analysis/*/figures/
+/analysis/*/tables/
+/analysis/*/analysis_run.json
+/analysis/*/analysis_settings_used.json
+/analysis/GerritCole_FF_2022_23_proposal/
+/analysis/GerritCole_FF_2022_23_structure_check_v1/
+
+# Local validation and backups
+/tmp/
+/rollback_backups/
+/validation_runs/
