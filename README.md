@@ -1,15 +1,18 @@
 # 투구 동작 시계열 프로젝트
 
 코드와 데이터를 처리 단계별로 구분합니다. 명령 예시는 프로젝트 최상위 폴더 기준입니다.
+현재 연구 설계와 작업 순서는 [설계 요약](docs/project_design.md)에서 빠르게 확인할 수 있습니다. 역할별 할 일과 진행 상태는 [팀 작업 체크리스트](docs/team_execution_checklist.md), 결정 이유와 분석 예시는 [설계 설명](docs/project_design_detailed.md), 구현 맥락과 feature 후보는 [AI handoff](docs/AI_HANDOFF_project_design.md)에 정리했습니다.
+
+**현재 checkout의 `data/`에는 추출 예시 100개와 기존 Cole 전처리 완료본이 있습니다.** 아래는 자료를 관리하는 폴더 구조이며, 이 자료가 새로 계획한 약 3,000개 포심 코호트라는 뜻은 아닙니다.
 
 ```text
-TS_project/
+<프로젝트 루트>/
 ├─ data/
-│  ├─ extracted/picklebot_pose_dataset_compact/  # 받은 추출 좌표·품질 정보
-│  └─ preprocessed/GerritCole_30fps_v1/          # 받은 Cole 전처리 완료본
+│  ├─ extracted/<자료명_버전>/       # 추출 좌표·품질 정보
+│  └─ preprocessed/<자료명_버전>/    # 기존 또는 새 전처리 완료본
 ├─ preprocess/                                # 전처리 코드·설정·테스트
-└─ analysis/                                  # 분석 코드·설정·테스트와 결과별 폴더
-   └─ GerritCole_FF_2022_23_proposal/            # 기존 proposal 분석 그림·표
+├─ analysis/                                  # 분석 코드·설정·테스트와 결과별 폴더
+└─ docs/                                      # 연구 설계·선행연구·handoff
 ```
 
 - 새로 받은 관절 좌표·품질 정보는 `data/extracted/<자료명_버전>/`에 원래 구조 그대로 보관합니다.
@@ -22,19 +25,19 @@ TS_project/
 전처리 계획 확인:
 
 ```text
-python preprocess/run_pipeline.py data/extracted/picklebot_pose_dataset_compact data/preprocessed/new_batch_v1 --dry-run
+python preprocess/run_pipeline.py data/extracted/<자료명_버전> data/preprocessed/<새결과명_버전> --dry-run
 ```
 
 분석 계획 확인:
 
 ```text
-python analysis/run_analysis.py --data-dir data/preprocessed/GerritCole_30fps_v1 --output-dir analysis/GerritCole_FF_2022_23_check_v1 --analysis all --dry-run
+python analysis/run_analysis.py --data-dir data/preprocessed/<완료본_버전> --output-dir analysis/<새분석명_버전> --analysis all --dry-run
 ```
 
 실제 실행은 `--dry-run`을 뺍니다. 기존 결과 폴더는 덮어쓰지 않습니다.
 전처리 조건은 `preprocess/analysis_config.json`, 분석 표본 선택 조건은 `analysis/analysis_settings.json`에 있습니다.
 
 현재 우투수만 지원합니다. 표본 부족 시 중단하며 기준을 자동 완화하지 않습니다.
-기존 원시 25개씩 자료의 전체 전처리는 검토표 수량 조건에서 중단됐고 이후 처리 방침은 팀 논의가 필요합니다.
+과거 투수별 원시 25개 자료의 전체 전처리는 검토표 수량 조건에서 중단됐습니다. 현재 추출 예시 100개와 기존 Cole 완료본의 출처·버전·표본 관계를 확인하고, 새로 전달받는 자료의 표본 수와 버전을 별도로 점검해야 합니다.
 
 상세 안내: [자료 관리](data/README.md) · [전처리](preprocess/README.md) · [분석](analysis/README.md)

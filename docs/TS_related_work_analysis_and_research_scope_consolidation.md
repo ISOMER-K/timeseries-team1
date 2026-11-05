@@ -1,4 +1,6 @@
-# TS Related Work 분석 및 연구 아이디어 구체와
+# TS Related Work 분석 및 연구 아이디어 구체화
+
+> **2026-11-05 업데이트:** 이 문서는 선행연구의 방법과 초기 연구 아이디어를 정리한다. 현재 프로젝트의 작업 순서, 정규화, feature selection, DTW timing 활용은 [현재 설계 요약](project_design.md)과 [AI handoff](AI_HANDOFF_project_design.md)를 따른다. 논문의 결과와 우리 데이터에 적용할 설계 제안을 구분해 읽는다.
 
 ---
 
@@ -12,15 +14,13 @@ Overview
 
 - Input: 단일 프레임에서 MediaPipe로 추출한 2D Keypoint
 
-- Feature Engineering: Keypoint를 이용해 관절 각도, 관절 간 거리, 기하학적 면적 등 33개 특징 계산
+- Feature Engineering: 초록·본문에는 33개 feature로 기술되어 있지만, Table 1에서 이름과 정의를 확인할 수 있는 것은 23개다(거리 6, angle 8, ratio 1, area 8). 나머지 10개는 이 표만으로 재현할 수 없다.
 
 - Model: Logistic Regression, Random Forest, LightGBM 비교
 
 - Output: 해당 프레임을 5개 투구 단계 중 하나로 분류
 
 투구 동작은 연속적으로 발생하지만 생체역학적으로는 서로 다른 단계로 구분 가능함. 논문에서는 다음 5개 Phase를 사용하여 투구 동작을 구분함.
-
-![Automated Classification of Baseball Pitching Phases Using Machine Learning and Artificial Intelligence-Based Posture Estimation | MDPI](https://images.openai.com/static-rsc-4/OScdbTSg_6bXMkNVfpFHrMhswq3iUYrtGXQM1uEjX2UdzcRceB_ZD5F8FKewm2myQEiGK8fzpCXVadA6L6l6t2zlaI0XAv4J0j-SiLBWql2lbhjviJEHydVGkGpq8Qva6IGRkA0GC5BVSQkZdVrnTcigQJ8Uhla5nBLQwbJU8av_PL9VuaZfuYQTnXHL7ztu?purpose=fullsize)
 
 | Phase            | 시작    | 종료    | 주요 특징           |
 | ---------------- | ----- | ----- | --------------- |
@@ -47,13 +47,11 @@ Overview
 | 예측 대상          | 각 프레임이 속한 5개 투구 Phase                        |
 | 모델             | Logistic Regression, Random Forest, LightGBM |
 
-![](C:/Users/dh021/AppData/Roaming/marktext/images/2026-10-14-20-33-28-image.png)
-
 ##### Feature Engineering
 
 원본 Keypoint는 단순히 \((x,y)\) 좌표지만, 이 좌표 자체는 신체 움직임을 해석하기 어려움
 
-따라서 저자들은 33개의 기하학적 특징을 계산했고, 주요 유형은 아래의 세 가지로 나타남.
+저자들은 33개의 feature를 사용했다고 서술하지만, Table 1에 이름이 명시된 기하학적 항목은 23개다. 아래 유형과 표는 **확인 가능한 23개 항목**을 설명한다. 우리 연구에서 이 feature를 도입할지는 계산 가능성과 측정 품질, RQ별 효용을 따로 검증한다.
 
 **A. Joint Angle**
 
@@ -388,13 +386,13 @@ $(RMSE=
 
 ## 두 논문을 종합해서 우리 프로젝트를 어떻게 설계할 것인가?
 
-<img src="file:///C:/Users/dh021/Downloads/mermaid-diagram.png" title="" alt="" data-align="center">
+현재 합의한 작업 흐름은 [설계 요약](project_design.md)에 정리했다. 아래 RQ별 문단에는 초기 아이디어도 남아 있으므로 확정된 구현 지침으로 읽지 않는다.
 
 ### 1. RQ1: Motion Consistency
 
 **우리가 분석할 것: 같은 투수의 여러 투구에서 각 관절의 시간적 패턴이 얼마나 일정한가?**
 
-여기에는 Osawa의 Phase 정의와 Dobos의 Temporal Normalization을 결합하는 방식을 추천
+현재 프로젝트에서는 Osawa의 2D geometry 정의를 feature 후보로 사용하고, 이미 저장한 DTW path로 자세를 정렬한다. 실제 tempo는 원래 timestamp와 path를 연결해 별도로 분석한다. Dobos의 방법은 비교 가능한 선행 방법론이지 현재 구현한 기본 정렬이 아니다.
 
 예를 들어 각 투구에서 다음과 같은 시계열을 추출
 
@@ -408,19 +406,19 @@ $$
 
 결과는 다음과 같은 형태로 시각화 가능
 
-![](C:/Users/dh021/AppData/Roaming/marktext/images/2026-10-14-21-51-49-image.png)
-
 여기서 중요한 것은 평균 각도뿐 아니라 어느 Phase에서 분산이 증가하거나 감소하는가임.
 
-단, 저FPS 영상에서는 Phase 경계를 모두 정확히 검출하기 어려울 수 있으므로, 처음부터 MLS, SFC, MER, BR 네 이벤트를 전부 자동화할 필요는 없음.
+현재 자동 검출 이벤트는 onset, PKH, FS, BR*이며 BR*는 손목 속도 기반의 ball release proxy다. MER는 3D 어깨 외회전 이벤트이므로 현 2D pose로 검출했다고 간주하지 않는다.
 
 우선 안정적으로 검출 가능한 이벤트만 사용하고, 나머지는 더 큰 구간으로 통합하는 것을 추천
 
-또한 시간 정규화 때문에 사라지는 실제 이벤트 간 간격은 별도의 Feature로 저장해 두는 것을 권장
+시간 정렬 때문에 가려지는 실제 이벤트 간 간격뿐 아니라 `timestamp[path[k]]`로 만든 time map과 구간별 warp profile도 timing feature 후보로 둔다. 이 후보의 효용은 event duration만 사용한 경우와 비교해 검증한다. 현재 전체 구간 path는 pre-release classifier에 그대로 사용하지 않는다.
 
 ### 2. RQ2: Motion Difference와 Pitch Location의 연관성
 
-**우리가 분석할 것: 투구 동작이 비슷한 투구끼리 실제 Pitch Location도 비슷한가?**
+**우리가 분석할 것: 투구 동작이 비슷한 투구끼리 최종 Pitch Zone도 비슷한가?**
+
+> **현재 설계 기준(2026-11-05):** 실제 추출본에는 `game_pk`, `zone_source_raw` 등이 보고됐지만 투구별 실제 위치 좌표는 없는 것으로 파악했다. Game grouping은 검증된 `game_pk`를 우선 사용한다. RQ2는 원본 13-zone 범주를 기본으로 하고, 안쪽 9개 zone의 정규화된 대표 중앙점과 바깥쪽 4개 zone의 방향·outside 구분은 보조 공간 분석에 사용한다. 중앙점은 실제 공의 통과 좌표가 아니다. 주 검정과 RQ1 handoff의 최신 결정은 [설계 설명](project_design_detailed.md)과 [AI handoff](AI_HANDOFF_project_design.md)를 따른다.
 
 논문으로부터 직접 가져올만한 방법론은 없지만 RQ1에서 만든 Feature와 정렬된 시계열을 그대로 활용가능.
 
@@ -450,21 +448,22 @@ $$
 
 **우리가 분석할 것: RQ1과 RQ2에서 사용한 시계열 특징이 실제로 최종 투구 위치 예측에 도움이 되는가?**
 
+**현재 설계(2026-11-06):** 한 투수의 FF에서 관측된 13-zone을 주 target, zone 안/밖을 보조 target으로 두고 회고적 pre-release 예측을 먼저 검토한다. 같은 cutoff·투구·game 분할에서 static snapshot, 순서 없는 여러 frame 요약, temporal summary, ordered sequence를 비교해 **시간적 정보의 추가 가치**를 확인한다. Online 예측과 여러 투수로의 확장은 후속 후보이며, 정확한 cutoff·feature selection·모델별 입력·평가 기준은 [설계 설명](project_design_detailed.md)과 [AI handoff](AI_HANDOFF_project_design.md)의 RQ3 절을 따른다. 아래 내용은 초기 feature 아이디어로 읽고 현재 합의와 다르면 이 문단과 연결 문서를 우선한다.
+
 처음에는 복잡한 모델보다 Feature Engineering 기반 모델부터 시작
 
 | Feature Group       | 구체적 예시                    |
 | ------------------- | ------------------------- |
 | Static Geometry     | 투구 특정 시점의 팔꿈치·무릎 각도       |
-| Temporal Summary    | 평균 각도, 범위, 궤적 표준편차        |
+| 여러 frame의 순서 없는 요약 | 평균 각도, 범위, 궤적 표준편차 |
 | Phase Geometry      | 착지 전후의 관절 상대 위치           |
-| Temporal Timing     | 동작 소요 시간, 관측 가능한 이벤트 간 간격 |
+| Temporal Timing     | 원래 timestamp의 이벤트 duration, 예측 시점까지 재계산한 DTW path의 time map·warp profile 후보 |
 | Bone Features       | 어깨→팔꿈치, 팔꿈치→손목 상대 벡터      |
 | Trajectory Features | 정규화된 관절 시계열 또는 DTW 거리     |
 
-먼저 Logistic Regression 및 LightGBM으로 예측 가능한 정보가 존재하는지 확인하고, 시간적 모델이 추가적인 성능 향상을 보이는지 비교
+먼저 regularized multinomial logistic regression과 tree ensemble로 표 형태 입력을 비교하고, ordered sequence에는 작은 시계열 모델을 검토한다. Transformer는 표본과 앞선 모델의 결과가 뒷받침될 때 확장하며 ARIMAX는 현재 13-zone 분류 후보에서 제외한다.
 
-특히 RQ3에서는 Ball Release 이후의 프레임을 입력에서 제외하는 것이 중요함
-(투구 위치를 사전에 예측한다는 목적이라면 Release 시점 이후의 정보는 노이즈가 될 수 있음)
+특히 pre-release 예측을 목표로 할 때는 Ball Release 이후의 frame을 입력에서 제외하고, DTW 정렬·이벤트 계산·affine 보정에도 예측 시점 이후 정보가 사용되는지 점검해야 한다. 현재 전체 투구로 계산한 path를 앞에서 자르는 것만으로는 충족되지 않는다.
 
 평가 시에는 단순히 Accuracy만 볼 게 아니라 클래스별 Recall, Macro-F1, Confusion Matrix도 확인 -> 특정 Pitch Zone에 샘플이 몰려 있을 가능성 고려
 
