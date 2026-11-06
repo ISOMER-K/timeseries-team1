@@ -1,10 +1,10 @@
 # 야구 투구 영상의 2D 자세 시계열 분석: 연구 계획 (RQ1–RQ3 개정본)
 
-> **현재 설계 확인:** 이 문서는 초기 연구계획을 담고 있다. 2026-11-05에 합의한 작업 순서·정규화·feature 후보·DTW timing 활용은 [현재 설계 요약](project_design.md)과 [AI handoff](AI_HANDOFF_project_design.md)를 우선한다. 아래에는 현재 설계와 직접 충돌하던 내용을 갱신했으며, 아직 데이터로 검증하지 않은 계획은 그대로 계획으로 읽는다.
+> **현재 설계 확인:** 이 문서는 초기 연구계획을 담고 있다. 이후 정한 작업 순서·정규화·feature 후보·DTW timing 활용은 [현재 설계 요약](project_design.md)과 [AI handoff](AI_HANDOFF_project_design.md)를 우선한다. 아래에는 현재 설계와 직접 충돌하던 내용을 갱신했으며, 아직 데이터로 검증하지 않은 계획은 그대로 계획으로 읽는다.
 
 > **연구 주제:** *Temporal Analysis of Baseball Pitching Mechanics Using 2D Human Pose: Motion Consistency, Pitch Location Association, and Prediction*
 >
-> **핵심 질문:** 동일 투수가 동일 구종을 반복해서 던질 때 2D 관절 기하학의 **시간적 패턴은 얼마나 일관적이며(RQ1)**, 그 차이는 **최종 투구 위치와 연관되는가(RQ2)**? 나아가 **관절 시계열만으로 최종 위치를 얼마나 예측할 수 있는가(RQ3)**?
+> **핵심 질문:** 동일 투수가 동일 구종을 반복해서 던질 때 2D 관절 기하학의 **시간적 패턴은 얼마나 일관적이며(RQ1)**, 그 차이는 **최종 투구 위치와 연관되는가(RQ2)**? 나아가 **release 이전 pose가 투구 전 context에 더해 최종 위치 예측 정보를 주며, static 자세보다 시계열 입력이 더 도움이 되는가(RQ3)**?
 
 ## 한눈에 보는 설계
 
@@ -58,23 +58,25 @@
 **분석:**
 
 1. 투구별 관절 기하학 시계열을 공통 상대 시간축에 정렬한다.
-2. 동일 투수·구종 그룹 내 평균 궤적 및 **시점별 분산/표준편차**를 계산한다.
-3. 관절별·동작 구간별 평균 변동성을 비교한다.
+2. 같은 game 안에서 평균 궤적 및 **시점별 분산/표준편차**를 계산하고, game마다 같은 비중을 주어 요약한 값을 주 결과로 삼는다.
+3. 관절별·동작 구간별 변동성을 비교하고, 투구 수에 따라 가중한 요약도 sensitivity analysis로 제시한다.
 4. 개별 투구와 대표 궤적의 **RMSE**, 투구 쌍의 **DTW Distance**를 보조 지표로 구한다.
 5. 시간 정규화 이전의 **실제 동작 소요 시간/이벤트 간 시간**도 별도로 분석한다.
 
-정렬된 투구 $i$, 특징 $j$, 상대 시점 $\tau$에 대해:
+Game $g$에서 유효한 투구 $i$가 $n_g$개인 특징 $j$, 정렬된 시점 $\tau$에 대해:
 
 $$
-\bar X_j(\tau)=\frac{1}{N}\sum_{i=1}^{N}X_{i,j}(\tau),\qquad
-V_j(\tau)=\frac{1}{N-1}\sum_{i=1}^{N}\left(X_{i,j}(\tau)-\bar X_j(\tau)\right)^2.
+\bar X_{g,j}(\tau)=\frac{1}{n_g}\sum_{i=1}^{n_g}X_{g,i,j}(\tau),\qquad
+V_{g,j}(\tau)=\frac{1}{n_g-1}\sum_{i=1}^{n_g}\left(X_{g,i,j}(\tau)-\bar X_{g,j}(\tau)\right)^2.
 $$
+
+각 시점에서 유효 투구가 2개 이상인 game의 $V_{g,j}(\tau)$를 같은 비중으로 평균한다. Game 간 평균 궤적 차이는 game 안 투구별 변동과 분리해 보고하며, 유효 game·투구 수를 시점마다 표시한다. SD는 분산 요약값의 제곱근으로 feature의 원래 단위를 함께 제시한다.
 
 $$
 D_{i,j}^{\mathrm{RMSE}}=\sqrt{\frac{1}{T}\sum_{t=1}^{T}\left(X_{i,j}(t)-\bar X_{-i,j}(t)\right)^2},
 $$
 
-여기서 $\bar X_{-i,j}$는 **투구 $i$를 제외한** 같은 그룹의 대표 궤적이다(Leave-one-out). 이는 개별 투구의 이탈 정도가 기준 평균에 자기 자신을 포함해 과소 추정되는 일을 줄이기 위한 제안이다.
+여기서 $\bar X_{-i,j}$는 **투구 $i$를 제외한** 사전에 정한 비교 집단의 대표 궤적이다(Leave-one-out). 비교 집단이 같은 game인지 전체 코호트인지 명시한다. 이는 개별 투구의 이탈 정도가 기준 평균에 자기 자신을 포함해 과소 추정되는 일을 줄이기 위한 제안이다. RQ3 입력에 쓰는 대표 궤적은 평가 game을 제외한 training game에서 다시 계산한다.
 
 **주요 결과물:** 관절별 Mean ± SD Curve, 시간-관절 Variability Heatmap, Phase별 변동성 비교표, 투구별 RMSE/DTW 분포, 이벤트 간 시간 간격 분포.
 
@@ -91,14 +93,17 @@ $$
 - 미리 정한 전체 동작 비교를 **1차 분석**으로 두고, 관절별·구간별 비교는 탐색적 분석으로 구분한다.
 
 $$
-D_{ik}^{(j,p)}=\operatorname{DTW}\!\left(X_i^{(j,p)},X_k^{(j,p)}\right),
+D_{ik}^{(j,p)}=d_{\mathrm{motion}}\!\left(X_i^{(j,p)},X_k^{(j,p)}\right),
 $$
 
 $$
-\Delta=E\left[D_{ik}\mid \mathrm{different\ zone}\right]-E\left[D_{ik}\mid \mathrm{same\ zone}\right].
+\Delta_g=E_g\left[D_{ik}\mid \mathrm{different\ zone}\right]-E_g\left[D_{ik}\mid \mathrm{same\ zone}\right],\qquad
+\Delta=\frac{1}{G}\sum_{g=1}^{G}\Delta_g.
 $$
 
-$\Delta>0$이면 '같은 Zone에 들어간 투구 쌍의 관측된 궤적 거리가 더 작다'는 방향이지만, 그 자체로 통계적 유의성이나 인과관계를 뜻하지는 않는다.
+$\Delta>0$이면 '같은 Zone에 들어간 투구 쌍의 관측된 궤적 거리가 더 작다'는 방향이지만, 그 자체로 통계적 유의성이나 인과관계를 뜻하지는 않는다. 여기서 $G$는 같은 game 안에서 두 종류의 투구 쌍을 모두 비교할 수 있는 game 수다. 투구 수 가중 결과는 sensitivity analysis로 확인한다. 같은 game 안에 비교할 zone이 충분하지 않다면 검정을 강행하지 않고 분석 가능 범위와 대안을 기록한다.
+
+여기서 $d_{\mathrm{motion}}$은 정렬된 궤적의 거리나 품질을 확인한 DTW distance 등에서 **zone 결과를 보기 전에** 정할 비교 규칙이다. DTW 자체를 필수 주 거리로 고정하지 않으며, 관절·구간·timing의 측정 품질과 game 안 비교 가능성을 확인한다.
 
 **통계 분석 주의:**
 
@@ -239,7 +244,7 @@ $$
 | --- | --- | --- | --- |
 | RQ1 | 관절 × Phase/상대시간 변동성 | Mean/SD, 시점별 분산, RMSE, DTW, 실제 타이밍 차이 | **필수·주 분석** |
 | RQ2 | 같은 Zone vs 다른 Zone 투구 간 동작 거리 | 효과크기, 투구 단위 Permutation, 경기 단위 불확실성, 다중검정 주의 | **필수·관계 분석** |
-| RQ3 | 위치 빈도/맥락/Static/Static+Temporal | Macro-F1, Balanced Accuracy, 그룹별 평가, Ablation | **시간·표본이 허용하는 범위에서 필수 Baseline** |
+| RQ3 | 위치 빈도/context/Static/순서 없는 요약/Temporal summary/Ordered sequence | 13-zone macro-F1 주 지표 후보, zone별 support·recall, log loss, game별 평가, ablation | **한 투수 FF의 회고적 pre-release 주 실험** |
 | 선택 확장 | 안쪽 zone의 명목상 중앙점·바깥쪽 방향/구도/관찰 시점 | zone 수준의 공간적 경향 비교 | 선택 |
 
 ### 평가 분할과 정보 누출 방지
@@ -269,17 +274,18 @@ $$
 | --- | --- | --- |
 | **0. 데이터 계보** | 원본 17관절·confidence·timestamp·frame index와 정규화/DTW mapping 연결; 실제 표본·label audit | 정렬 전 시계열을 추적·복원할 수 있고 이용 가능한 투구 수를 확인 |
 | **1. Feature engineering** | 2D 좌표·geometry·timing·협응 후보 registry, 계산과 품질 pilot | framewise/투구별 feature, mask, 후보별 계산법·품질 기록 |
+| **평가 분할 관문** | RQ2의 zone label 탐색 전에 RQ3 평가용 game을 고정 | `game_pk` 기반 split manifest와 game별 13-zone support 기록 |
 | **2. RQ1** | 정렬된 자세의 feature·시간대별 분산, game 안/간 차이, 실제 timing | RQ1 그래프·효과크기·측정 한계 |
 | **3. RQ2** | location label과 동작 차이의 관계, 불확실성·다중비교 평가 | 관계 분석 결과 또는 미검출 한계 |
 | **4. RQ3** | pre-release 입력 정의, 표현별 baseline/ablation, game 단위 평가 | 예측 비교표와 feature 기여·실패 분석 |
 
-**우선순위:** 데이터 품질·시간 정렬 검증 → RQ1 완성 → RQ2 수행 → RQ3의 단순 Baseline과 Static-vs-Temporal 비교. 복잡한 모델 개발 때문에 RQ1을 희생하지 않는다.
+**우선순위:** 데이터 품질·시간 정렬 검증 → RQ1 완성 → RQ2 수행 → RQ3의 baseline·Static–Temporal 비교. RQ1은 location label 없이 먼저 진행할 수 있지만, RQ2의 label 기반 결과를 RQ3 설계에 활용하려면 위 평가 분할 관문을 RQ2 탐색 전에 통과해야 한다. 복잡한 모델 개발 때문에 RQ1을 희생하지 않는다.
 
 ### Go / No-Go 의사결정
 
 | 점검 시점 | 계속 진행할 조건 | 조건 미충족 시 |
 | --- | --- | --- |
-| 메타데이터 집계 | 동일 투수·구종의 충분한 반복 투구 + 활용 가능한 Zone 분포 | 투수 수/목표 Zone 분할 재설계 |
+| 메타데이터 집계 | 동일 투수·구종의 충분한 반복 투구 + 활용 가능한 Zone 분포 | 13-zone 분석 가능 범위와 불확실성을 보고하고, 안/밖 보조 분석의 가능성을 확인한다. 주 target 변경은 근거를 공유해 별도로 결정한다. |
 | 파일럿 완료 | 선택한 관절에 일관된 2D 궤적을 얻고 동작 구간을 비교 가능 | 관절·구간 축소, 수동 기준 품질 점검 |
 | 카메라 통제 | 주요 구도에 충분한 반복 사례 존재 | 주 분석을 구도/경기 제한 사례 연구로 축소 |
 | RQ1 완료 | 변동성 분석이 측정 오류에만 지배되지 않음 | 품질 한계를 연구 결과로 명시; RQ2/RQ3 해석 축소 |

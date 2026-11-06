@@ -2,6 +2,7 @@
 
 코드와 데이터를 처리 단계별로 구분합니다. 명령 예시는 프로젝트 최상위 폴더 기준입니다.
 현재 연구 설계와 작업 순서는 [설계 요약](docs/project_design.md)에서 빠르게 확인할 수 있습니다. 역할별 할 일과 진행 상태는 [팀 작업 체크리스트](docs/team_execution_checklist.md), 결정 이유와 분석 예시는 [설계 설명](docs/project_design_detailed.md), 구현 맥락과 feature 후보는 [AI handoff](docs/AI_HANDOFF_project_design.md)에 정리했습니다.
+RQ2에서 zone label을 살펴본 결과를 RQ3의 feature·cutoff 선택에 사용할 계획이라면, **RQ2 탐색 전에 RQ3 평가용 game을 먼저 고정**해야 합니다. 구체적인 순서는 팀 작업 체크리스트에 있습니다.
 
 **현재 checkout의 `data/`에는 추출 예시 100개와 기존 Cole 전처리 완료본이 있습니다.** 아래는 자료를 관리하는 폴더 구조이며, 이 자료가 새로 계획한 약 3,000개 포심 코호트라는 뜻은 아닙니다.
 
