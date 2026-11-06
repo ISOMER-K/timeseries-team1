@@ -1,6 +1,6 @@
 # 투구 동작 시계열 연구 설계 요약
 
-> 2026-11-06 기준. 팀이 합의한 연구 방향을 공유하는 설계안이다. 구체적인 수치와 구현 방법은 실제 데이터를 확인한 뒤 정한다. 구현 현황과 feature별 계산 후보는 [AI handoff](AI_HANDOFF_project_design.md)에 정리했다.
+> 2026-11-06 기준. 팀이 합의한 연구 방향을 공유하는 설계안이다. 구체적인 수치와 구현 방법은 실제 데이터를 확인한 뒤 정한다. 구현 현황과 feature별 계산 후보는 [AI handoff](AI_HANDOFF_project_design.md), camera·occlusion·zone label과 평가 독립성의 점검 절차는 [측정 품질·평가 계획](measurement_quality_and_evaluation_plan.md)에 정리했다.
 
 **설계와 코드가 다르면 이 문서에 담긴 연구 원칙을 기준으로 작업한다.** 기존 전처리 코드와 README는 현재 구현된 내용을 설명한다. 이를 근거로 설계가 바뀌었다고 보지는 않는다. Affine·DTW·feature·모델처럼 아직 결정하지 않은 사항은 담당자가 실제 자료를 비교해 정한다. 연구 원칙을 수정할 때는 근거를 기록하고 팀에 공유한다. 역할별 확인 항목은 [팀 작업 체크리스트](team_execution_checklist.md)에 있다.
 

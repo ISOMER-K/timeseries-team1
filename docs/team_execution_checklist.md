@@ -1,6 +1,6 @@
 # 팀 작업 체크리스트
 
-> 2026-11-06 기준. **담당자별 다음 작업과 전달할 결과**를 확인하는 목록이다. 수식·feature 후보와 선택 근거는 [설계 설명](project_design_detailed.md), 구현 현황은 [AI handoff](AI_HANDOFF_project_design.md)를 참고한다. 체크박스는 완료 결과를 확인한 뒤에만 표시한다. 빈 칸은 작업을 시작하지 않았다는 뜻이 아니라 **완료 여부를 아직 확인하지 못했다**는 뜻이다.
+> 2026-11-06 기준. **담당자별 다음 작업과 전달할 결과**를 확인하는 목록이다. 수식·feature 후보와 선택 근거는 [설계 설명](project_design_detailed.md), camera·pose·zone 품질과 평가 독립성의 점검 절차는 [측정 품질·평가 계획](measurement_quality_and_evaluation_plan.md), 구현 현황은 [AI handoff](AI_HANDOFF_project_design.md)를 참고한다. 체크박스는 완료 결과를 확인한 뒤에만 표시한다. 빈 칸은 작업을 시작하지 않았다는 뜻이 아니라 **완료 여부를 아직 확인하지 못했다**는 뜻이다.
 
 **작업 기준:** 기존 `preprocess/`·`analysis/` 코드와 README는 **현재 구현된 내용**을 설명한다. 코드가 [합의된 연구 원칙](project_design.md)과 다르다면, 코드를 실행했다는 이유만으로 설계에 따른 작업이 끝났다고 표시하지 않는다. 실제 데이터를 확인해 차이를 해결한다. affine 방식·feature/QC cutoff·DTW 기준·모델처럼 **아직 정하지 않은 사항은 담당자가 pilot으로 비교해 결정**한다. 특히 날짜 grouping, 원본 17관절·timestamp 보존, 전체 구간 DTW의 pre-release 재사용, `BR*` 해석을 먼저 확인한다. 연구 원칙을 바꿔야 한다면 근거를 기록하고 팀과 합의한다.
 
