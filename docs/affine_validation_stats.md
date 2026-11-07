@@ -1,6 +1,4 @@
-# Affine 보정 검증 결과 — 예전 파이프라인 (2026-10, D01)
-
-> 예전 파이프라인(경기 = 날짜)에서 처음 한 검증의 전체 표다. v2 데이터(`game_pk`)로 다시 한 검증은 `docs/decisions/D01_affine_game_level.md` 와 결과 폴더의 `s3_validation.csv` 에 있다 (결론 같음: S +45%, 네 방식 모두 기준 미달).
+# Affine 보정 검증 결과 (D01)
 
 경기 단위 affine 4가지 · split-half (seed 0) · 분석 세트 3개 (경기 66 / 53 / 106) · 값 = 경기 간 차이 (몸통 길이 단위)
 
@@ -49,4 +47,4 @@
 
 _기울임_ = 그 방식이 보정에 사용한 시점. 양수 = 경기 간 차이 커짐, 음수 = 줄어듦.
 
-출처: `s3_validation.csv`, `s3_method_choice.json` (GerritCole_preprocessed_30fps/tables). 결정 기록: `docs/decisions/D01_affine_game_level.md`
+출처: `s3_validation.csv`, `s3_method_choice.json` (GerritCole_preprocessed_30fps/tables). 결정 기록: `docs/decisions/D01_affine_none.md`
