@@ -2,6 +2,8 @@
 
 ## Cole 포심 RQ2 결과
 
+**RQ3 인수인계** · [팀원용 요약](GerritCole_RQ2_location_followup_20261109/HANDOFF.md) · [AI·기술 인수인계](GerritCole_RQ2_location_followup_20261109/HANDOFF_AI.md) · [후기 구간 품질 판단](GerritCole_RQ2_location_followup_20261109/README.md#후기-구간-사용-판단)
+
 | 비교 | 결과 문서 |
 | --- | --- |
 | 같은 세부 구역에 간 투구 쌍의 동작과 템포 | [무릎 각도](GerritCole_RQ2_pilot_20261109/README.md) · [팔꿈치·손목 거리·템포](GerritCole_RQ2_followup_20261109/README.md) · [타석 조건에 따른 템포](GerritCole_RQ2_context_20261109/README.md) |

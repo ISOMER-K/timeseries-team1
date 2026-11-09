@@ -1,0 +1,7 @@
+﻿feature,window,pitches,median_source_rows,median_finite_rows,median_clean_rows,min3_source,min3_finite,min3_clean,all_finite,all_clean,all_clean_min3,all_clean_min3_and_both_events
+throw_elbow_angle,inclusive,960,5.0,5.0,4.0,930,930,886,960,260,251,93
+throw_elbow_angle,pre_br_proxy,960,4.0,4.0,4.0,881,881,873,960,813,747,90
+lead_knee_angle,inclusive,960,5.0,5.0,5.0,930,930,930,959,898,868,97
+lead_knee_angle,pre_br_proxy,960,4.0,4.0,4.0,881,881,872,959,899,820,92
+throw_wrist_pelvis_dist,inclusive,960,5.0,5.0,4.0,930,930,886,960,264,253,95
+throw_wrist_pelvis_dist,pre_br_proxy,960,4.0,4.0,4.0,881,881,873,960,815,747,90
