@@ -1,4 +1,19 @@
-# 관절 각도 시계열 탐색 분석
+# 분석 자료
+
+## Cole 포심 RQ2 결과
+
+| 비교 | 결과 문서 |
+| --- | --- |
+| 같은 세부 구역에 간 투구 쌍의 동작과 템포 | [무릎 각도](GerritCole_RQ2_pilot_20261109/README.md) · [팔꿈치·손목 거리·템포](GerritCole_RQ2_followup_20261109/README.md) · [타석 조건에 따른 템포](GerritCole_RQ2_context_20261109/README.md) |
+| 구역별 편차와 방향 | [대표 궤적·좌우·상하](GerritCole_RQ2_secondary_20261109/README.md) · [13-zone 팔꿈치 편차](GerritCole_RQ2_elbow_zone_20261109/README.md) |
+| 심판 판정별 비교 | [볼과 콜드 스트라이크](GerritCole_RQ2_ball_strike_20261109/README.md) |
+| 기록된 위치의 안·밖과 템포 안정성 | [최신 결과, 그림, 표, 재실행 방법](GerritCole_RQ2_location_followup_20261109/README.md) |
+
+각 결과 폴더의 `README.md`에서 표본, 분석 조건, 결과표와 PNG를 확인할 수 있습니다. 최신 후속 분석과 볼·스트라이크 비교에는 폴더별 실행 코드가 있고, 이전 비교는 [공통 RQ2 실행 코드](analyze_rq2.py)를 사용합니다.
+
+재실행에는 팀 공유 드라이브의 Cole 비보정 전처리 전달본을 `data/preprocessed/GerritCole_v2_no_affine/`에 두고, 팀에서 공유한 `Gerrit_Cole_FF_split_v1.zip`의 분할 파일을 `data/splits/Gerrit_Cole_FF_split_v1/`에 둡니다. RQ2에 사용한 train manifest와 일부 RQ1 파생 입력은 이 브랜치에 포함되어 있습니다. Python에서 `numpy`, `matplotlib`이 필요하고, 공통 RQ2 실행 코드는 `pandas`도 사용합니다.
+
+## 초기 관절 각도 시계열 탐색 분석
 
 `data/preprocessed/`의 전처리 완료 자료를 읽어 개별 투구, 여러 투구 예시, 전체 품질 요약, 기존 DTW 정렬 전후를 확인합니다.
 새 전처리·DTW 계산·평균 궤적·RMSE·RQ2 검정·RQ3 학습은 수행하지 않습니다.

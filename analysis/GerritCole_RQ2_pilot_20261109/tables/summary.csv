@@ -1,0 +1,2 @@
+train_pitches,rq1_pitches,complete_observed_pitches,analyzed_pitches,games,zones,same_pairs,different_pairs,same_mean_deg,different_mean_deg,difference_deg,ci95_low_deg,ci95_high_deg,p_two_sided,permutations,bootstrap_games,event_difference_deg_descriptive
+1040,960,959,959,43,13,1612,9179,5.6660588953951425,5.762454861205845,0.09639596581070452,-0.03923377472553174,0.2304134364691142,0.1315,9999,4000,0.3019466550783869

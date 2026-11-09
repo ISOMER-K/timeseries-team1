@@ -1,0 +1,6 @@
+analysis,feature,axis,label,unit,eligible_pitches,analyzed_pitches,games,cells,near_same_zone_pct,far_same_zone_pct,effect,ci95_low,ci95_high,p_two_sided,p_holm
+concentration,lead_knee_angle,,Left knee,percentage points,959,953,43,84,21.064968623108154,17.112403100775193,3.9525655223329643,-1.1169019933554811,9.269564414913253,0.1702,0.6808
+concentration,throw_elbow_angle,,Right elbow,percentage points,960,954,43,84,19.22480620155039,20.519564414913255,-1.2947582133628646,-7.7897286821705425,5.370985603543742,0.6418,1.0
+concentration,throw_wrist_pelvis_dist,,Wrist–pelvis distance,percentage points,960,954,43,84,15.040605389442597,20.71336286452565,-5.672757475083056,-11.112195459579178,-0.3187061646363952,0.0451,0.2255
+direction,throw_elbow_angle,zone_y_center,Elbow angle vs. zone height,deg per row,350,321,41,67,,,0.14173006277004763,-0.30593280212834584,0.6534012627745884,0.6357,1.0
+direction,bc_throw_wrist_x,zone_x_center,Wrist x vs. zone horizontal,torso lengths per column,350,324,42,70,,,-0.004150899690360404,-0.009548269310242889,0.0017566132628538446,0.2041,0.6808

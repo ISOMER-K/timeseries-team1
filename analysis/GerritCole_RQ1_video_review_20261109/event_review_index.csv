@@ -1,0 +1,15 @@
+﻿video_id,event,detected_original_frame,decoded_pts_sec,recorded_timestamp_sec,raw_right_wrist_score_at_frame,contact_sheet,crop_box,manual_review_status
+play-73f45d05-7fd0-4e37-9ff6-9b1d37d04038,br,190,3.2150222222222222,3.215,0.08905029296875,figures/play-73f45d05-7fd0-4e37-9ff6-9b1d37d04038_br_contact.png,"[358, 222, 780, 625]",not_yet_adjudicated
+play-73f45d05-7fd0-4e37-9ff6-9b1d37d04038,pkh,138,2.347488888888889,2.3475,0.9609375,figures/play-73f45d05-7fd0-4e37-9ff6-9b1d37d04038_pkh_contact.png,"[354, 195, 751, 626]",not_yet_adjudicated
+play-929f98fb-bcc0-42cd-8813-d57805bcce14,br,208,3.5137222222222224,3.5137,0.14990234375,figures/play-929f98fb-bcc0-42cd-8813-d57805bcce14_br_contact.png,"[342, 280, 780, 665]",not_yet_adjudicated
+play-929f98fb-bcc0-42cd-8813-d57805bcce14,fs,202,3.413622222222222,3.4136,0.69140625,figures/play-929f98fb-bcc0-42cd-8813-d57805bcce14_fs_contact.png,"[352, 280, 753, 667]",not_yet_adjudicated
+play-9e5893c7-44f2-4f8f-afc7-af0503eef703,br,184,3.1142444444444446,3.1142,0.61328125,figures/play-9e5893c7-44f2-4f8f-afc7-af0503eef703_br_contact.png,"[368, 309, 784, 682]",not_yet_adjudicated
+play-9e5893c7-44f2-4f8f-afc7-af0503eef703,onset,110,1.8796777777777778,1.8797,0.9560546875,figures/play-9e5893c7-44f2-4f8f-afc7-af0503eef703_onset_contact.png,"[355, 259, 732, 683]",not_yet_adjudicated
+play-a2bb2a7d-6bda-44cb-ad04-edf5a5a02ebc,br,186,3.145388888888889,3.1454,0.10723876953125,figures/play-a2bb2a7d-6bda-44cb-ad04-edf5a5a02ebc_br_contact.png,"[486, 308, 890, 654]",not_yet_adjudicated
+play-a2bb2a7d-6bda-44cb-ad04-edf5a5a02ebc,onset,108,1.8440888888888889,1.8441,0.92138671875,figures/play-a2bb2a7d-6bda-44cb-ad04-edf5a5a02ebc_onset_contact.png,"[500, 294, 905, 659]",not_yet_adjudicated
+play-a74f476b-5f47-4b04-8770-e5cf02f44530,br,188,3.1728444444444444,3.1728,0.3359375,figures/play-a74f476b-5f47-4b04-8770-e5cf02f44530_br_contact.png,"[386, 284, 813, 656]",not_yet_adjudicated
+play-a74f476b-5f47-4b04-8770-e5cf02f44530,pkh,138,2.338677777777778,2.3387,0.99072265625,figures/play-a74f476b-5f47-4b04-8770-e5cf02f44530_pkh_contact.png,"[402, 246, 778, 657]",not_yet_adjudicated
+play-ad23acbb-cb17-462c-a496-5b0f85d0e770,br,180,3.0489555555555556,3.049,0.457763671875,figures/play-ad23acbb-cb17-462c-a496-5b0f85d0e770_br_contact.png,"[376, 271, 789, 637]",not_yet_adjudicated
+play-f8a3237a-79b2-4111-b49b-672cf081ebb9,br,272,4.5834222222222225,4.5834,0.103271484375,figures/play-f8a3237a-79b2-4111-b49b-672cf081ebb9_br_contact.png,"[311, 281, 751, 655]",not_yet_adjudicated
+play-f8a3237a-79b2-4111-b49b-672cf081ebb9,fs,266,4.483322222222222,4.4833,0.732421875,figures/play-f8a3237a-79b2-4111-b49b-672cf081ebb9_fs_contact.png,"[321, 281, 739, 658]",not_yet_adjudicated
+play-fce7531a-0988-4cd2-af35-fc87df433014,br,182,3.0729777777777776,3.073,0.0213775634765625,figures/play-fce7531a-0988-4cd2-af35-fc87df433014_br_contact.png,"[396, 298, 829, 684]",not_yet_adjudicated
