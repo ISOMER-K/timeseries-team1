@@ -1,0 +1,6 @@
+Observed before switching to the local cm branch for RQ3 work:
+- Current branch: main
+- Working tree: clean
+- Local cm branch: existed
+
+No pre-existing uncommitted user changes were present in the checkout at that observation.

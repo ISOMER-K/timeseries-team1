@@ -1,0 +1,16 @@
+split,target,zone_id,outside,pitches
+train,13_zone,0,,21
+train,13_zone,1,,21
+train,13_zone,2,,32
+train,13_zone,3,,26
+train,13_zone,4,,41
+train,13_zone,5,,69
+train,13_zone,6,,46
+train,13_zone,7,,51
+train,13_zone,8,,76
+train,13_zone,9,,230
+train,13_zone,10,,126
+train,13_zone,11,,87
+train,13_zone,12,,214
+train,recorded_inside_outside,,0,383
+train,recorded_inside_outside,,1,657

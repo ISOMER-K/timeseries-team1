@@ -1,0 +1,44 @@
+project: "TimeSeries Team1 / Gerrit Cole / RQ3"
+branch: cm
+cutoff: detected_FS_retrospective
+split_unit: game_pk
+primary_target: 13_zone
+secondary_target: recorded_inside_outside
+expected_split:
+  train: {games: 43, pitches: 1040}
+  validation: {games: 10, pitches: 249}
+  test: {games: 13, pitches: 333}
+source_environment:
+  delivery_root: TIMESERIES_RQ3_DELIVERY
+  split_archive: TIMESERIES_RQ3_SPLIT_ARCHIVE
+context_allowlist:
+  - balls
+  - strikes
+  - outs_when_up
+  - stand
+  - p_throws
+  - inning
+  - inning_topbot
+  - on_1b
+  - on_2b
+  - on_3b
+  - home_score
+  - away_score
+  - bat_score
+  - fld_score
+forbidden_model_inputs:
+  - pitch_uid
+  - video_id
+  - game_pk
+  - zone_source_raw
+  - zone_id
+  - outside
+  - pitch_result_source
+  - release_speed
+  - plate_x
+  - plate_z
+device: auto
+random_seeds: [42, 20261108, 20261109]
+max_trials_per_model: 12
+stop_on_failed_stage: true
+allow_test_predictions: false

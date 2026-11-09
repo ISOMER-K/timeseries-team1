@@ -1,0 +1,790 @@
+project: TimeSeries Team1 / Gerrit Cole / RQ3
+branch: cm
+policy:
+  commit_local: true
+  push_remote: false
+  test_only_after_selection_lock: true
+  target_primary: 13_zone
+  target_secondary: recorded_inside_outside
+  cutoff: detected_FS_retrospective
+  split_unit: game_pk
+  expected_games:
+    train: 43
+    validation: 10
+    test: 13
+  expected_pitches:
+    train: 1040
+    validation: 249
+    test: 333
+  final_states:
+  - DONE
+  - FAILED
+  - BLOCKED_MISSING_DATA
+  - BLOCKED_DEPENDENCY
+  - SKIPPED_BY_PREDEFINED_RULE
+experiment_stages:
+- id: E0
+  title: Input, quality, split, leakage audit
+  notebooks:
+  - 00_environment_and_plan
+  - 01_data_split_qc
+  required: true
+- id: E1
+  title: Frequency and context baselines
+  notebooks:
+  - 02_baselines
+  required: true
+- id: E2
+  title: S, U, T tabular controlled comparison
+  notebooks:
+  - 03_tabular_SUT
+  required: true
+- id: E3
+  title: D vs D+ duration
+  notebooks:
+  - 04_sequence_D_Dplus
+  required: true
+- id: E4
+  title: D vs original-time geometry R
+  notebooks:
+  - 05_real_time_R_K
+  required: true
+- id: E5
+  title: R vs original-time keypoints K
+  notebooks:
+  - 05_real_time_R_K
+  required: true
+- id: E6
+  title: Model family validation matrix, paired games, freeze
+  notebooks:
+  - 06_validation_compare
+  required: true
+- id: E7
+  title: Frozen model independent final Test
+  notebooks:
+  - 07_final_test
+  required: true
+- id: E8
+  title: Research report and Git local commit
+  notebooks:
+  - 08_research_summary
+  required: true
+required_comparisons:
+- id: P01
+  left: C
+  right: C+pose
+  point: incremental motion information
+- id: P02
+  left: S
+  right: U
+  point: more frames without order
+- id: P03
+  left: U
+  right: U+T_geometry
+  point: geometric temporal change
+- id: P04
+  left: U
+  right: U+duration
+  point: actual elapsed time
+- id: P05
+  left: D
+  right: D+duration
+  point: actual time appended to DTW shape
+- id: P06
+  left: D
+  right: R
+  point: alignment versus original time scale
+- id: P07
+  left: R
+  right: K
+  point: geometry versus keypoint channels
+model_status_allowed:
+- PLANNED
+- DONE
+- FAILED
+- BLOCKED_MISSING_DATA
+- BLOCKED_DEPENDENCY
+- SKIPPED_BY_PREDEFINED_RULE
+models:
+- id: B0
+  name: Majority Class
+  family: baseline
+  priority: required
+  supported_input_codes:
+  - NONE
+  stages:
+  - E1
+  dependencies:
+  - scikit-learn
+  scientific_purpose: accuracy-imbalance sanity check
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: B1
+  name: Frequency Prior
+  family: baseline
+  priority: required
+  supported_input_codes:
+  - NONE
+  stages:
+  - E1
+  dependencies:
+  - numpy
+  scientific_purpose: probability prior baseline
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: B2
+  name: Context-only Multinomial Logistic
+  family: baseline
+  priority: required
+  supported_input_codes:
+  - C
+  stages:
+  - E1
+  dependencies:
+  - scikit-learn
+  scientific_purpose: pre-pitch context performance
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: B3
+  name: Timing-only Logistic
+  family: baseline
+  priority: required
+  supported_input_codes:
+  - duration
+  stages:
+  - E1
+  dependencies:
+  - scikit-learn
+  scientific_purpose: timing-only RQ2 signal
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T01
+  name: L2 Multinomial Logistic
+  family: tabular
+  priority: required
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: linear, calibrated interpretable baseline
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T02
+  name: Elastic-Net Logistic
+  family: tabular
+  priority: recommended
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: sparse regularization
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T03
+  name: Ridge Classifier
+  family: tabular
+  priority: optional
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: regularized linear classifier
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T04
+  name: Shrinkage LDA
+  family: tabular
+  priority: optional
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: class means and covariance
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T05
+  name: Gaussian Naive Bayes
+  family: tabular
+  priority: optional
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: simple probability assumptions
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T06
+  name: k-Nearest Neighbors
+  family: tabular
+  priority: recommended
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: neighbor similarity
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T07
+  name: Linear SVM
+  family: tabular
+  priority: recommended
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: linear separating margin
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T08
+  name: RBF SVM
+  family: tabular
+  priority: recommended
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: nonlinear interactions
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T09
+  name: Random Forest
+  family: tabular
+  priority: required
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: nonlinear tree ensemble
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T10
+  name: Extra Trees
+  family: tabular
+  priority: recommended
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: randomized tree ensemble
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T11
+  name: LightGBM
+  family: tabular
+  priority: required
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - lightgbm
+  scientific_purpose: regularized boosted trees
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T12
+  name: XGBoost
+  family: tabular
+  priority: recommended
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - xgboost
+  scientific_purpose: boosted trees comparison
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T13
+  name: CatBoost
+  family: tabular
+  priority: recommended
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - catboost
+  scientific_purpose: alternative boosted trees
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: T14
+  name: Small MLP
+  family: tabular
+  priority: recommended
+  supported_input_codes:
+  - S
+  - U
+  - T
+  - C+S
+  - C+U
+  - C+T
+  stages:
+  - E2
+  - E6
+  dependencies:
+  - scikit-learn
+  scientific_purpose: non-sequence neural baseline
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q01
+  name: DTW-kNN
+  family: sequence
+  priority: recommended
+  supported_input_codes:
+  - D
+  stages:
+  - E3
+  - E6
+  dependencies:
+  - numpy
+  - scikit-learn
+  scientific_purpose: sequence similarity baseline
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q02
+  name: Functional PCA + Logistic
+  family: sequence
+  priority: recommended
+  supported_input_codes:
+  - D
+  - R
+  stages:
+  - E3
+  - E6
+  dependencies:
+  - numpy
+  - scikit-learn
+  scientific_purpose: functional embedding baseline
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q03
+  name: Shapelet Classifier
+  family: sequence
+  priority: optional
+  supported_input_codes:
+  - D
+  - R
+  stages:
+  - E3
+  - E6
+  dependencies:
+  - aeon
+  scientific_purpose: discriminative local subsequences
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q04
+  name: MiniRocket + Ridge
+  family: sequence
+  priority: required
+  supported_input_codes:
+  - D
+  - R
+  stages:
+  - E3
+  - E6
+  dependencies:
+  - aeon
+  - scikit-learn
+  scientific_purpose: non-DL time series benchmark
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q05
+  name: Small 1D CNN
+  family: sequence
+  priority: required
+  supported_input_codes:
+  - D
+  - D+
+  - R
+  - K
+  stages:
+  - E3
+  - E4
+  - E5
+  - E6
+  dependencies:
+  - torch
+  scientific_purpose: local temporal shape model
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q06
+  name: Small TCN
+  family: sequence
+  priority: required
+  supported_input_codes:
+  - D
+  - D+
+  - R
+  - K
+  stages:
+  - E3
+  - E4
+  - E5
+  - E6
+  dependencies:
+  - torch
+  scientific_purpose: multi-length temporal patterns
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q07
+  name: Small GRU
+  family: sequence
+  priority: required
+  supported_input_codes:
+  - D
+  - D+
+  - R
+  - K
+  stages:
+  - E3
+  - E4
+  - E5
+  - E6
+  dependencies:
+  - torch
+  scientific_purpose: ordered sequential state
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q08
+  name: Small LSTM
+  family: sequence
+  priority: recommended
+  supported_input_codes:
+  - D
+  - D+
+  - R
+  - K
+  stages:
+  - E3
+  - E4
+  - E5
+  - E6
+  dependencies:
+  - torch
+  scientific_purpose: ordered memory alternative
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q09
+  name: InceptionTime Small
+  family: sequence
+  priority: optional
+  supported_input_codes:
+  - D
+  - R
+  - K
+  stages:
+  - E3
+  - E6
+  dependencies:
+  - torch
+  scientific_purpose: multi-scale convolution
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q10
+  name: Transformer Encoder Tiny
+  family: sequence
+  priority: optional
+  supported_input_codes:
+  - D
+  - D+
+  - R
+  - K
+  stages:
+  - E3
+  - E4
+  - E5
+  - E6
+  dependencies:
+  - torch
+  scientific_purpose: cross-time attention in low-data regime
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+- id: Q11
+  name: ST-GCN Small
+  family: sequence
+  priority: optional
+  supported_input_codes:
+  - K
+  stages:
+  - E5
+  - E6
+  dependencies:
+  - torch
+  scientific_purpose: anatomical skeleton connectivity plus temporal dynamics
+  status: BLOCKED_MISSING_DATA
+  implementation_status: NOT_IMPLEMENTED
+  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
+  attempt_count: 0
+  seeds: []
+  config_path: configs/default.yaml
+  result_path: reports/experiments_long.csv
+  results: []
+expected_model_count: 29
+expected_stage_count: 9
+expected_paired_comparison_count: 7

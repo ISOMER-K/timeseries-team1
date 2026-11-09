@@ -1,0 +1,472 @@
+{
+  "audit_status": "BLOCKED_MISSING_DATA",
+  "delivery": {
+    "affine_evidence": {
+      "contains_A_equals_A_uncal": true,
+      "contains_affine_method_none": true,
+      "line_numbers": [
+        15,
+        62
+      ],
+      "source_lines": [
+        {
+          "line_number": 15,
+          "text": "| 카메라 보정 | 검증 후 \"보정 없음\" | 같음. `affine_method = none`, `A` = `A_uncal` 로 명시. v2 데이터 재검증·전후 비교도 같은 결론 (D01, `docs/affine_before_after_comparison.md`) |"
+        },
+        {
+          "line_number": 62,
+          "text": "| `affine_method`, `coord_stream` | | `none`, `A_uncal` |"
+        }
+      ]
+    },
+    "affine_method": "none",
+    "label": "TimeSeriesProject_v2 external candidate delivery; absolute path omitted from committed audit",
+    "pose_coordinate_stream": "A_uncal",
+    "run_readme_path": "docs/results_README.md",
+    "run_readme_sha256": "ca9a31132982134f0d655cee6c8fce35dbac2d3ee84bdeb25f9f337ef70be91d"
+  },
+  "e0_passed": false,
+  "feature_lineage": {
+    "all_data_fit_features_used": false,
+    "direct_registry_fields_reviewed": [
+      "name",
+      "kind",
+      "group",
+      "definition",
+      "source_relationship",
+      "time_axis",
+      "available_at",
+      "alignment_scope",
+      "fit_scope",
+      "event_dependency",
+      "mask_rule",
+      "interpolation_rule"
+    ],
+    "forward_difference_groups_required_to_exclude_or_recompute": [
+      "angular_velocity",
+      "speed"
+    ],
+    "model_pipeline_run": false,
+    "post_fs_features_used": false,
+    "prefix_dtws_recomputed": false,
+    "recursive_lineage_verified": false,
+    "row_count": 391
+  },
+  "files": {
+    "data/labels/labels_context.csv": {
+      "bytes": 1968952,
+      "sha256": "245e800b18631cd3437a1f59f38279a4e498595a2870d6734594291e97328df7"
+    },
+    "data/runs/gerrit_cole_v2/features/feature_dictionary.csv": {
+      "bytes": 177966,
+      "sha256": "31512618fc431f433a77d2b21bef3044ca07cf17196c1939ee86ecf3abe09067"
+    },
+    "data/runs/gerrit_cole_v2/features/features_scalar.csv": {
+      "bytes": 11166131,
+      "sha256": "d0488b704f3eeeefb6bc1c35fc03d786fc41f6ecacd49580d8a79a5c5ec8513e"
+    },
+    "data/runs/gerrit_cole_v2/features/features_ts_nosmooth.npz": {
+      "bytes": 352796709,
+      "sha256": "733e074526742c657a33420cadf38c2293c4ca6c7c0f56d9199d12fbeb8f03f3"
+    },
+    "data/runs/gerrit_cole_v2/pose.npz": {
+      "bytes": 108951865,
+      "sha256": "c208c224b453293117fd7cb75311639b69ea3d46b4b1f528c38234c423ad56f5"
+    },
+    "data/runs/gerrit_cole_v2/s4_events.csv": {
+      "bytes": 2601804,
+      "sha256": "f246c2adee79cf5b1b71bf28187db5203232148649356c24a32fa4715d294c7a"
+    },
+    "docs/results_README.md": {
+      "bytes": 8114,
+      "sha256": "ca9a31132982134f0d655cee6c8fce35dbac2d3ee84bdeb25f9f337ef70be91d"
+    }
+  },
+  "limitations": [
+    "Validation and test manifest files were not present in the inspected split ZIP or repository.",
+    "Only direct feature_dictionary fields were inspected; recursive lineage was not verified.",
+    "The external v2 candidate delivery matches every received Train pitch ID, but exact package identity with the named non-affine delivery is not established by a signed delivery manifest.",
+    "No model fit, prediction, validation score, selection lock, or test score was produced."
+  ],
+  "source_schema": {
+    "affine_method": "none",
+    "camera_view_known": false,
+    "event_rows": 5389,
+    "event_video_ids_unique": true,
+    "feature_cohort_2022_2023_ff_games": 66,
+    "feature_cohort_2022_2023_ff_ids": 1622,
+    "feature_ids": 5043,
+    "feature_ids_unique": true,
+    "feature_npz_members": {
+      "X": {
+        "dtype": "float32",
+        "fortran_order": false,
+        "nbytes": 385184640,
+        "shape": [
+          1003085,
+          96
+        ]
+      },
+      "feature_names": {
+        "dtype": "str864",
+        "fortran_order": false,
+        "nbytes": 10368,
+        "shape": [
+          96
+        ]
+      },
+      "length": {
+        "dtype": "int64",
+        "fortran_order": false,
+        "nbytes": 40344,
+        "shape": [
+          5043
+        ]
+      },
+      "note": {
+        "dtype": "str2720",
+        "fortran_order": false,
+        "nbytes": 340,
+        "shape": []
+      },
+      "video_id": {
+        "dtype": "str1312",
+        "fortran_order": false,
+        "nbytes": 827052,
+        "shape": [
+          5043
+        ]
+      }
+    },
+    "feature_registry_rows": 391,
+    "feature_registry_unique_names": 391,
+    "feature_registry_versions": [
+      "v2 (2026-11-06)"
+    ],
+    "framewise_feature_count": 96,
+    "full_motion_dba_or_all_data_template_used_as_inputs": false,
+    "label_cohort_2022_2023_ff_rows": 1730,
+    "label_ids_unique": true,
+    "label_rows": 6131,
+    "packed_pose_frames": 1003085,
+    "pose_coordinate_stream": "A_uncal",
+    "pose_feature_ids_same_order": true,
+    "pose_ids": 5043,
+    "pose_ids_unique": true,
+    "pose_lengths_sum": 1003085,
+    "pose_npz_members": {
+      "A": {
+        "dtype": "float32",
+        "fortran_order": false,
+        "nbytes": 96296160,
+        "shape": [
+          1003085,
+          12,
+          2
+        ]
+      },
+      "L_px": {
+        "dtype": "float64",
+        "fortran_order": false,
+        "nbytes": 40344,
+        "shape": [
+          5043
+        ]
+      },
+      "affine_method": {
+        "dtype": "str128",
+        "fortran_order": false,
+        "nbytes": 16,
+        "shape": []
+      },
+      "coord_stream": {
+        "dtype": "str224",
+        "fortran_order": false,
+        "nbytes": 28,
+        "shape": []
+      },
+      "fps": {
+        "dtype": "float64",
+        "fortran_order": false,
+        "nbytes": 40344,
+        "shape": [
+          5043
+        ]
+      },
+      "frame_indices": {
+        "dtype": "int64",
+        "fortran_order": false,
+        "nbytes": 8024680,
+        "shape": [
+          1003085
+        ]
+      },
+      "frame_keep": {
+        "dtype": "bool",
+        "fortran_order": false,
+        "nbytes": 1003085,
+        "shape": [
+          1003085
+        ]
+      },
+      "interpolated": {
+        "dtype": "bool",
+        "fortran_order": false,
+        "nbytes": 12037020,
+        "shape": [
+          1003085,
+          12
+        ]
+      },
+      "joint_names": {
+        "dtype": "str448",
+        "fortran_order": false,
+        "nbytes": 672,
+        "shape": [
+          12
+        ]
+      },
+      "kp_conf": {
+        "dtype": "float16",
+        "fortran_order": false,
+        "nbytes": 24074040,
+        "shape": [
+          1003085,
+          12
+        ]
+      },
+      "length": {
+        "dtype": "int64",
+        "fortran_order": false,
+        "nbytes": 40344,
+        "shape": [
+          5043
+        ]
+      },
+      "mirrored": {
+        "dtype": "bool",
+        "fortran_order": false,
+        "nbytes": 5043,
+        "shape": [
+          5043
+        ]
+      },
+      "origin_px": {
+        "dtype": "float64",
+        "fortran_order": false,
+        "nbytes": 80688,
+        "shape": [
+          5043,
+          2
+        ]
+      },
+      "removed_reason": {
+        "dtype": "int8",
+        "fortran_order": false,
+        "nbytes": 12037020,
+        "shape": [
+          1003085,
+          12
+        ]
+      },
+      "timestamps_sec": {
+        "dtype": "float64",
+        "fortran_order": false,
+        "nbytes": 8024680,
+        "shape": [
+          1003085
+        ]
+      },
+      "valid": {
+        "dtype": "bool",
+        "fortran_order": false,
+        "nbytes": 12037020,
+        "shape": [
+          1003085,
+          12
+        ]
+      },
+      "video_id": {
+        "dtype": "str1312",
+        "fortran_order": false,
+        "nbytes": 827052,
+        "shape": [
+          5043
+        ]
+      }
+    },
+    "pre_pitch_context_allowlist_missing": [
+      "away_score",
+      "bat_score",
+      "fld_score",
+      "home_score",
+      "on_1b",
+      "on_2b",
+      "on_3b"
+    ],
+    "pre_pitch_context_allowlist_present": [
+      "balls",
+      "strikes",
+      "outs_when_up",
+      "stand",
+      "p_throws",
+      "inning",
+      "inning_topbot"
+    ],
+    "scalar_features_used_as_inputs": false,
+    "train_context_null_counts": {
+      "balls": 318,
+      "inning": 0,
+      "inning_topbot": 0,
+      "outs_when_up": 318,
+      "p_throws": 0,
+      "stand": 0,
+      "strikes": 318
+    },
+    "train_event_cutoff_mapping": {
+      "fs_coverage_train": 1012,
+      "fs_frame_checked": 1012,
+      "fs_frame_match": 1012,
+      "fs_missing": 28,
+      "fs_missing_fail_counts": {
+        "nan": 28
+      },
+      "fs_missing_method_counts": {
+        "nan": 28
+      },
+      "fs_time_within_half_frame": 1012,
+      "invalid_event_indices": [],
+      "pkh_frame_checked": 1040,
+      "pkh_frame_match": 1040,
+      "pkh_missing": 0,
+      "pkh_time_within_half_frame": 1040,
+      "training_event_rows": 1040
+    },
+    "train_event_game_matches": 1040,
+    "train_join_consistency_matches": 1040,
+    "train_join_counts": {
+      "events": 1040,
+      "framewise_features": 1040,
+      "labels": 1040,
+      "pose": 1040
+    },
+    "train_pose_masks": {
+      "interpolated_ratio": 0.002766250002080826,
+      "packed_frames": 200241,
+      "pitch_count": 1040,
+      "valid_ratio": 0.989103546892661
+    }
+  },
+  "split_evidence": {
+    "inventory": {
+      "test_manifest_v1.csv": {
+        "present_in_archive": false,
+        "present_in_repository": false
+      },
+      "train_manifest_v1.csv": {
+        "present_in_archive": true,
+        "present_in_repository": false
+      },
+      "validation_manifest_v1.csv": {
+        "present_in_archive": false,
+        "present_in_repository": false
+      }
+    },
+    "missing_required_heldout_manifests": [
+      "validation_manifest_v1.csv",
+      "test_manifest_v1.csv"
+    ],
+    "split_archive_sha256": "26a8623fa1e6128e81c1b63cbd51f0651ac12d3a464f666b33e3bbc5e710b91a",
+    "test": {
+      "expected_games": 13,
+      "expected_pitches": 333,
+      "manifest_verified": false,
+      "predictions_or_scores_created": false
+    },
+    "train": {
+      "expected_zone_mapping_matches": 1040,
+      "game_counts": {
+        "661057": 25,
+        "661162": 22,
+        "661222": 26,
+        "661256": 22,
+        "661262": 31,
+        "661271": 26,
+        "661283": 24,
+        "661287": 21,
+        "661317": 29,
+        "661318": 21,
+        "661328": 23,
+        "661333": 16,
+        "661344": 28,
+        "661697": 8,
+        "661737": 21,
+        "661893": 29,
+        "662010": 25,
+        "662148": 31,
+        "662342": 35,
+        "663160": 19,
+        "663233": 30,
+        "663410": 28,
+        "716413": 21,
+        "716646": 20,
+        "716781": 21,
+        "716943": 22,
+        "717011": 16,
+        "717160": 18,
+        "717237": 30,
+        "717304": 16,
+        "717378": 28,
+        "717447": 26,
+        "717684": 28,
+        "717905": 20,
+        "717995": 32,
+        "718058": 30,
+        "718210": 20,
+        "718339": 32,
+        "718397": 24,
+        "718476": 20,
+        "718557": 29,
+        "718626": 20,
+        "718781": 27
+      },
+      "games": 43,
+      "inside_outside_mapping_matches": 1040,
+      "inside_outside_support": {
+        "0": 383,
+        "1": 657
+      },
+      "label_join_consistency_matches": 1040,
+      "pitch_uid_unique": true,
+      "pitches": 1040,
+      "season_counts": {
+        "2022": 540,
+        "2023": 500
+      },
+      "video_id_unique": true,
+      "zone_support": {
+        "0": 21,
+        "1": 21,
+        "10": 126,
+        "11": 87,
+        "12": 214,
+        "2": 32,
+        "3": 26,
+        "4": 41,
+        "5": 69,
+        "6": 46,
+        "7": 51,
+        "8": 76,
+        "9": 230
+      }
+    },
+    "train_manifest_member": "timeseries-team1-jihye/data/splits/Gerrit_Cole_FF_split_v1/train_manifest_v1.csv",
+    "train_manifest_sha256": "74bee1012771bdda117179a15efb9d7f82002d7a0c65bdce08031ff5363a9fc5",
+    "validation": {
+      "expected_games": 10,
+      "expected_pitches": 249,
+      "manifest_verified": false
+    },
+    "version": "Gerrit_Cole_FF_split_v1 / train_manifest_v1.csv"
+  }
+}
