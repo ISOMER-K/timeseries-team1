@@ -1,0 +1,111 @@
+# Written for E6 after the E1–E5 Validation outputs had already been inspected.
+# The rules below operationalize README.md sections 7.1–7.2; they are not a
+# pre-registered threshold set and do not make these Validation results confirmatory.
+stage: E6
+protocol_status: posthoc_operational_freeze_after_validation_inspection
+validation_was_previously_inspected: true
+source_principles:
+  - README.md section 7.1: 13-zone macro-F1 is primary.
+  - README.md section 7.1: log loss is secondary and only used when probabilities are available.
+  - README.md section 7.2: report same-pitch paired comparisons and ten-game cluster bootstrap uncertainty.
+  - README.md section 7.2: compare against baselines, check per-zone behavior, practicality/model scale, and feature leakage.
+  - README.md section 7.2: check whether promising neural-network directions persist across at least three seeds.
+numeric_thresholds:
+  status: none_were_specified_before_validation_inspection
+  selection_cutoff: null
+  minimum_macro_f1_gain: null
+  maximum_log_loss_increase: null
+selection:
+  candidate_cohort: all 211 detected-FS Validation pitches shared by Train/Validation-only E1–E5 predictors
+  primary_target: zone_id
+  secondary_target: outside
+  candidate_winners:
+    tabular:
+      stage: E2
+      models: [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14]
+      input: C+U+T_geometry
+    aligned_sequence_Dplus:
+      stage: E3
+      models: [Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08, Q09, Q10]
+      input: D+
+    original_time_RK:
+      E4: {models: [Q05, Q06, Q07, Q08], input: R_time}
+      E5: {models: [Q06, Q07, Q11], input: K_time}
+      winner_rule: highest rank using the configured macro-F1/log-loss/runtime/parameter/model ordering across both inputs and stages
+  matched_final_comparisons:
+    D_vs_Dplus:
+      candidates: {stage: E3, models: [Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08, Q09, Q10], left: D, right: D+}
+      winner_rule: highest mean of the two Validation macro-F1 values per target; freeze both conditions for the same model
+    D_vs_R:
+      candidates: {stage: E4, models: [Q05, Q06, Q07, Q08], left: D_matched, right: R_time}
+      winner_rule: highest mean of the two Validation macro-F1 values per target; freeze both conditions for the same model
+    R_vs_K:
+      candidates: {stage: E5, models: [Q06, Q07], left: R_time, right: K_time}
+      winner_rule: highest mean of the two Validation macro-F1 values per target; freeze both conditions for the same model
+  ranking:
+    - macro_f1_descending
+    - log_loss_ascending_if_both_available_and_primary_metric_ties
+    - fit_seconds_ascending_if_primary_and_available_secondary_metric_tie
+    - parameter_count_ascending_if_previous_keys_tie
+    - model_id_then_input_code_lexical
+  baseline_comparators:
+    - {stage: E1, model: B1, input: NONE, name: Train frequency prior}
+    - {stage: E1, model: B2, input: C, name: pre-pitch context-only}
+  baseline_improvement_requirement: none; report deltas without introducing a new numeric threshold
+  final_frozen_conditions_per_target:
+    - Train frequency prior B1
+    - pre-pitch context baseline B2 with C
+    - top tabular C+U+T_geometry track winner
+    - top aligned-sequence D+ track winner
+    - top original-time R_time/K_time track winner
+    - both conditions of one matched D/D+ winner pair
+    - both conditions of one matched D_matched/R_time winner pair
+    - both conditions of one matched R_time/K_time winner pair
+  deduplicate_identical_conditions: true
+  required_companion_rule: if either member of a matched pair lacks a complete E0–E5 result or validated leakage path, that pair cannot be frozen; record BLOCKED and reason
+  train_plus_validation_refit:
+    scope: only the frozen candidates listed above
+    allowed_splits: [train, validation]
+    scaler_imputation_pca_feature_fit: fit anew on the combined 53 Train+Validation games
+    dtw_template: rebuild from combined 53-game FS prefixes only; share exact geometry path between D and D+
+    paired_architecture_seed_budget: identical within each matched pair
+    test_prediction: only after frozen lock validation and independent E6 approval
+  leakage_gate: candidate must have completed its feature-scope and split checks; no Test values/predictions/metrics
+  interpretation: exploratory Validation-based selection; not an inferential superiority claim
+paired_comparisons:
+  source: configs/model_registry.yaml required_comparisons P01–P07
+  target_set: [zone_id, outside]
+  mapping:
+    P01: {stage: E2, model: T01, left: C, right: C+U, note: C+pose operationalized as C plus the fixed unordered pose summary U}
+    P02: {stage: E2, model: T01, left: S, right: U}
+    P03: {stage: E2, model: T01, left: U, right: U+T_geometry}
+    P04: {stage: E2, model: T01, left: U, right: U+duration}
+    P05: {stage: E3, models: [Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08, Q09, Q10], left: D, right: D+}
+    P06: {stage: E4, models: [Q05, Q06, Q07, Q08], left: D_matched, right: R_time}
+    P07: {stage: E5, models: [Q06, Q07], left: R_time, right: K_time}
+  bootstrap:
+    method: resample validation game_pk clusters with replacement; include every pitch in each sampled game
+    replicates: 10000
+    seed: 20261110
+    interval: percentile 95 percent
+    labels: fixed target label set, including absent zone labels with zero F1
+    interpretation: descriptive exploratory intervals; no multiplicity adjustment or confirmatory claim
+diagnostics:
+  architectures:
+    - {base_model: Q06, input: QC_only, channels: confidence+valid+interpolated+source_observed+confidence_observed, targets: [zone_id, outside], seed: 42, epochs: 20}
+    - {base_model: Q06, input: padding_only, channels: sequence_length_and_valid_frame_indicator_only, targets: [zone_id, outside], seed: 42, epochs: 20}
+  qc_scaling: Train-only median/IQR for source confidence; mask channels remain binary; no pose or time channels
+  seed_stability:
+    candidate_selection: per-target highest existing E5 Validation macro-F1 among Q06/Q07 × R_no_time/R_time/K_no_time/K_time
+    chosen_after_validation_inspection: true
+    seeds: [42, 20261108, 20261109]
+    epochs: 20
+    batch_size: 64
+    learning_rate: 0.001
+    optimizer: Adam
+    internal_validation_or_early_stopping: false
+    interpretation: posthoc stability diagnostic on the same Validation set, not independent validation
+test_freeze:
+  test_labels_read_before_lock: false
+  test_predictions_or_metrics_before_lock: false
+  require_independent_review_before_e7: true

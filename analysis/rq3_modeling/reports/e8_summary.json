@@ -1,0 +1,52 @@
+{
+  "e7": {
+    "amendment_sha256": "2d2ecd15ec1943ce8908b8077a897b1c8db2d0f6ef8236fa85c38c0690e0cf98",
+    "attempts": 1,
+    "candidate_metric_objects_computed_in_memory": 22,
+    "failure": "E7 frozen pair P05/zone_id is incomplete or unmatched",
+    "persisted_metric_tables": 0,
+    "prediction_artifact_has_truth_column": false,
+    "prediction_rows_persisted": 7110,
+    "rescore_permitted": false,
+    "stage": "E7",
+    "status": "FINAL_ATTEMPT_CONSUMED; no rescoring permitted",
+    "test_target_rows_accessed_once": 333
+  },
+  "stage_evidence": [
+    {
+      "evidence_count": "source/prefix contract",
+      "stage": "E0",
+      "status": "E0_SOURCE_AND_PREFIX_CONTRACT_PASSED"
+    },
+    {
+      "evidence_count": 16,
+      "stage": "E1",
+      "status": "PASSED"
+    },
+    {
+      "evidence_count": 100,
+      "stage": "E2",
+      "status": "PASSED"
+    },
+    {
+      "evidence_count": 40,
+      "stage": "E3",
+      "status": "PASSED"
+    },
+    {
+      "evidence_count": 24,
+      "stage": "E4",
+      "status": "PASSED"
+    },
+    {
+      "evidence_count": 18,
+      "stage": "E5",
+      "status": "PASSED"
+    },
+    {
+      "evidence_count": "40 paired Validation rows; 22 frozen conditions",
+      "stage": "E6",
+      "status": "PASSED"
+    }
+  ]
+}

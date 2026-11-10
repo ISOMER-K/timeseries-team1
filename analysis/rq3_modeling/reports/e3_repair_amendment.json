@@ -1,0 +1,1852 @@
+{
+  "fit_configuration_hash_backfill": {
+    "recorded_at_utc": "2026-11-10T04:40:14.089983+00:00",
+    "semantics": "config_hash retained as the legacy result-sensitive run fingerprint; fit_config_hash excludes measured loss outcomes and covers fixed settings plus input/preprocessing contract.",
+    "stage_counts": {
+      "e3": {
+        "distinct_fit_conditions": 40,
+        "fit_rows": 40,
+        "metrics_hash_rows": 40,
+        "stable_hash_fields_added": true,
+        "training_loss_hash_rows": 480
+      },
+      "e4": {
+        "distinct_fit_conditions": 24,
+        "fit_rows": 24,
+        "metrics_hash_rows": 24,
+        "stable_hash_fields_added": true,
+        "training_loss_hash_rows": 480
+      },
+      "e5": {
+        "distinct_fit_conditions": 18,
+        "fit_rows": 18,
+        "metrics_hash_rows": 18,
+        "stable_hash_fields_added": true,
+        "training_loss_hash_rows": 360
+      }
+    },
+    "status": "COMPLETE"
+  },
+  "fixed_config_or_seed_changed": false,
+  "independent_review": {
+    "checks": {
+      "conditions": 40,
+      "exported_log_loss_recomputed_conditions": 36,
+      "max_log_loss_absolute_difference": 1.2655275938300292e-08,
+      "posthoc_log_loss_tolerance": 2e-08,
+      "predicted_classes_and_primary_metrics_match": true,
+      "pytest_passed": 95,
+      "test_data_used": false,
+      "valid_probability_vectors": 7596,
+      "validation_input_identity_and_distances_identical": true
+    },
+    "interpretation": "Approved with amendment. Preserve initial/replay hashes and report the 12 tiny log-loss differences; do not claim byte-identical metrics.",
+    "reviewed_at": "2026-11-10",
+    "reviewer": "independent implementation review (parent agent)",
+    "status": "PASSED_WITH_AMENDMENT"
+  },
+  "original": {
+    "Q03_fit_seconds": {
+      "D+_outside": 64.07763637500011,
+      "D+_zone_id": 64.06729729199924,
+      "D_outside": 64.06421766600033,
+      "D_zone_id": 64.46623241700036
+    },
+    "artifact_sha256": {
+      "confusions": "d58ec6cdedcd0939f01ccb4f995e5b989cc927bc4b7052819695faba036e8851",
+      "fit_log": "4b84e81cc09c9753a98dc3e0586df1a794882801f73d98cf4795eb00a7755951",
+      "game_metrics": "f844c6222a9560f16204ab37ad4e4ab39259258c8d94c13c6c83f81c1bc7355c",
+      "input_hashes": "09db62d6a1b2e0f63a5e559ae5a2c75b3992829b257d730a0345532060decec5",
+      "metrics": "98053a8014483aef7e7b87fe867c1383a288e8340f3679ea03d23fbe649eae20",
+      "paired": "96057f8c3182ad194aac0809164d491b37f6ea3d2a8f6b3f89cf251ada70bd8e",
+      "per_class": "6e94bdbbca2f38691f0a42642683c67d16e88b06152e08f883c93e133337b565",
+      "predictions": "ee477e1f0d465a66771b5e696e2fa9320e764a22318f090e051906b2156743e3",
+      "summary": "e5ea4c28b7bbd327155ba44cb00adc07c8eeaa6eea4e0f9fe71fbda204c2af7a"
+    },
+    "distance_arrays": {
+      "arrays": {
+        "D": {
+          "dtype": "float64",
+          "sha256": "3ee90d6eccf0349596c788db2f0be33ecdad29f7173d5ecc7dca0b06545781b3",
+          "shape": [
+            1012,
+            211
+          ]
+        },
+        "Dplus": {
+          "dtype": "float64",
+          "sha256": "e26a1a9a21f5fd7cc0d2d9c969cd1a199a75f4636af41f9ef79bc04a148ebf5b",
+          "shape": [
+            1012,
+            211
+          ]
+        }
+      },
+      "file_sha256": "2e166cb6cd7be4149beeadf0c1ca78ecddea07a960df9c7e2a73ced7abea25ff"
+    },
+    "fit_log_rows": 40,
+    "input_hash_identity_sha256": "5dcf3ac2037899f165fface83bfd0afc7507274aa9d537dcf962b61152a72722",
+    "metric_rows": [
+      {
+        "accuracy": "0.5687203791469194",
+        "balanced_accuracy": "0.5231588032220944",
+        "config_hash": "678437bcc33377bbe8327698fb1b7dbb7e461fd6abebbc1d12dfadce8097f833",
+        "input_code": "D",
+        "log_loss": "1.9824543798439507",
+        "macro_f1": "0.5219469687538902",
+        "metric_status": "DONE",
+        "model_id": "Q01",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.13744075829383887",
+        "balanced_accuracy": "0.08341940581029765",
+        "config_hash": "678437bcc33377bbe8327698fb1b7dbb7e461fd6abebbc1d12dfadce8097f833",
+        "input_code": "D",
+        "log_loss": "17.55223558749653",
+        "macro_f1": "0.08013837295842043",
+        "metric_status": "DONE",
+        "model_id": "Q01",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.5829383886255924",
+        "balanced_accuracy": "0.5345224395857308",
+        "config_hash": "678437bcc33377bbe8327698fb1b7dbb7e461fd6abebbc1d12dfadce8097f833",
+        "input_code": "D+",
+        "log_loss": "2.44402038496097",
+        "macro_f1": "0.5329979879275654",
+        "metric_status": "DONE",
+        "model_id": "Q01",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.13744075829383887",
+        "balanced_accuracy": "0.09170796523737702",
+        "config_hash": "678437bcc33377bbe8327698fb1b7dbb7e461fd6abebbc1d12dfadce8097f833",
+        "input_code": "D+",
+        "log_loss": "18.494626782853512",
+        "macro_f1": "0.08677867109927172",
+        "metric_status": "DONE",
+        "model_id": "Q01",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.5118483412322274",
+        "balanced_accuracy": "0.5234464902186422",
+        "config_hash": "81bd49f6b8291f3a648402f5110de46ea6f7ba5ec1b86ad24d3086bb2fb383e4",
+        "input_code": "D",
+        "log_loss": "0.6918816201028478",
+        "macro_f1": "0.5082697920673349",
+        "metric_status": "DONE",
+        "model_id": "Q02",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.08530805687203792",
+        "balanced_accuracy": "0.10436090896242699",
+        "config_hash": "81bd49f6b8291f3a648402f5110de46ea6f7ba5ec1b86ad24d3086bb2fb383e4",
+        "input_code": "D",
+        "log_loss": "2.6015168581563795",
+        "macro_f1": "0.07107797544351763",
+        "metric_status": "DONE",
+        "model_id": "Q02",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.5308056872037915",
+        "balanced_accuracy": "0.5360567702339853",
+        "config_hash": "81bd49f6b8291f3a648402f5110de46ea6f7ba5ec1b86ad24d3086bb2fb383e4",
+        "input_code": "D+",
+        "log_loss": "0.6894327000185319",
+        "macro_f1": "0.5246558197747184",
+        "metric_status": "DONE",
+        "model_id": "Q02",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.08056872037914692",
+        "balanced_accuracy": "0.09796622837419802",
+        "config_hash": "81bd49f6b8291f3a648402f5110de46ea6f7ba5ec1b86ad24d3086bb2fb383e4",
+        "input_code": "D+",
+        "log_loss": "2.6101198063485325",
+        "macro_f1": "0.07317169971968733",
+        "metric_status": "DONE",
+        "model_id": "Q02",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.3933649289099526",
+        "balanced_accuracy": "0.49228039892596853",
+        "config_hash": "85c6bdd2319b96dad2c77094c60c120deb507a7f6803361b7ce931444359ae5b",
+        "input_code": "D",
+        "log_loss": "0.693461683445352",
+        "macro_f1": "0.34560961426633063",
+        "metric_status": "DONE",
+        "model_id": "Q03",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.06635071090047394",
+        "balanced_accuracy": "0.08974358974358974",
+        "config_hash": "85c6bdd2319b96dad2c77094c60c120deb507a7f6803361b7ce931444359ae5b",
+        "input_code": "D",
+        "log_loss": "2.56995415849775",
+        "macro_f1": "0.022162678910447157",
+        "metric_status": "DONE",
+        "model_id": "Q03",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.3744075829383886",
+        "balanced_accuracy": "0.5",
+        "config_hash": "85c6bdd2319b96dad2c77094c60c120deb507a7f6803361b7ce931444359ae5b",
+        "input_code": "D+",
+        "log_loss": "0.6931471805599455",
+        "macro_f1": "0.27241379310344827",
+        "metric_status": "DONE",
+        "model_id": "Q03",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.07109004739336493",
+        "balanced_accuracy": "0.07692307692307693",
+        "config_hash": "85c6bdd2319b96dad2c77094c60c120deb507a7f6803361b7ce931444359ae5b",
+        "input_code": "D+",
+        "log_loss": "2.5649493574615376",
+        "macro_f1": "0.010211027910142955",
+        "metric_status": "DONE",
+        "model_id": "Q03",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.5023696682464455",
+        "balanced_accuracy": "0.5006233218258535",
+        "config_hash": "06aa0495f0beeaa74873433bdfa43fd0f39b0dec3d4264c20cd950fcf24b4aba",
+        "input_code": "D",
+        "log_loss": "",
+        "macro_f1": "0.4934494821318335",
+        "metric_status": "DONE",
+        "model_id": "Q04",
+        "probabilities_available": "False",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.11848341232227488",
+        "balanced_accuracy": "0.07745051701408437",
+        "config_hash": "06aa0495f0beeaa74873433bdfa43fd0f39b0dec3d4264c20cd950fcf24b4aba",
+        "input_code": "D",
+        "log_loss": "",
+        "macro_f1": "0.0806948351511389",
+        "metric_status": "DONE",
+        "model_id": "Q04",
+        "probabilities_available": "False",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.47393364928909953",
+        "balanced_accuracy": "0.45248369773686226",
+        "config_hash": "06aa0495f0beeaa74873433bdfa43fd0f39b0dec3d4264c20cd950fcf24b4aba",
+        "input_code": "D+",
+        "log_loss": "",
+        "macro_f1": "0.4522300442032884",
+        "metric_status": "DONE",
+        "model_id": "Q04",
+        "probabilities_available": "False",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.15639810426540285",
+        "balanced_accuracy": "0.09882538397718665",
+        "config_hash": "06aa0495f0beeaa74873433bdfa43fd0f39b0dec3d4264c20cd950fcf24b4aba",
+        "input_code": "D+",
+        "log_loss": "",
+        "macro_f1": "0.09707524089569738",
+        "metric_status": "DONE",
+        "model_id": "Q04",
+        "probabilities_available": "False",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.41706161137440756",
+        "balanced_accuracy": "0.4603950901419256",
+        "config_hash": "f79344141fb34dc771aeae6474444258e6286bd389b33a05ffbd2f3da22d1e61",
+        "input_code": "D",
+        "log_loss": "0.6991526423322263",
+        "macro_f1": "0.415170020506118",
+        "metric_status": "DONE",
+        "model_id": "Q05",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.15165876777251186",
+        "balanced_accuracy": "0.12062119305952325",
+        "config_hash": "8fadc79407213df651c49a84c2569d9aae2662bab94b4e298c44febebd5d5eee",
+        "input_code": "D",
+        "log_loss": "2.5566600600631872",
+        "macro_f1": "0.08913434689032182",
+        "metric_status": "DONE",
+        "model_id": "Q05",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.44549763033175355",
+        "balanced_accuracy": "0.4805811277330264",
+        "config_hash": "7e7f6125a571c9aef7a22f7457330f32672af9d44e2abc5a0ff72b9c40ec4df8",
+        "input_code": "D+",
+        "log_loss": "0.7005559605860947",
+        "macro_f1": "0.4452982810920121",
+        "metric_status": "DONE",
+        "model_id": "Q05",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.07582938388625593",
+        "balanced_accuracy": "0.08279251320048285",
+        "config_hash": "b7866a602b65120b5237ebf5b58d27cd68c787dd301a430d47dc85f735ddecc2",
+        "input_code": "D+",
+        "log_loss": "2.5586511519922595",
+        "macro_f1": "0.0633960809777836",
+        "metric_status": "DONE",
+        "model_id": "Q05",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.4218009478672986",
+        "balanced_accuracy": "0.4641829689298044",
+        "config_hash": "89b87a39891968e5031db65e47974dc5e4a66c8ab8b840740f87c1dbe613a7e5",
+        "input_code": "D",
+        "log_loss": "0.6989322408406685",
+        "macro_f1": "0.42022522522522526",
+        "metric_status": "DONE",
+        "model_id": "Q06",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.15639810426540285",
+        "balanced_accuracy": "0.15081954204345097",
+        "config_hash": "0bf7e091cff0152c932ff0d7fe9b1b24787b2cb9ab40cd411d5ecd1a87842548",
+        "input_code": "D",
+        "log_loss": "2.5600351918464925",
+        "macro_f1": "0.11206274326970107",
+        "metric_status": "DONE",
+        "model_id": "Q06",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.44075829383886256",
+        "balanced_accuracy": "0.47679324894514763",
+        "config_hash": "7ca3afe4250cd34e8193c2b5c4e752f79f187acb9b9ed90ab2eb82333adc8711",
+        "input_code": "D+",
+        "log_loss": "0.7007018880681023",
+        "macro_f1": "0.44044408486156056",
+        "metric_status": "DONE",
+        "model_id": "Q06",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.08530805687203792",
+        "balanced_accuracy": "0.08706601747398714",
+        "config_hash": "d4bc90f8c4313c8a5f01e2e123388c63a135159b9c1dec1cd43d299fbde09a7d",
+        "input_code": "D+",
+        "log_loss": "2.560130190251886",
+        "macro_f1": "0.06674000201328135",
+        "metric_status": "DONE",
+        "model_id": "Q06",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.4786729857819905",
+        "balanced_accuracy": "0.5299673954737246",
+        "config_hash": "587d31e6f28a7169d462ff6f60fba6d6f31c30148836c5f97ea3cbbc96943318",
+        "input_code": "D",
+        "log_loss": "0.708853326190779",
+        "macro_f1": "0.47602492324363377",
+        "metric_status": "DONE",
+        "model_id": "Q07",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.0995260663507109",
+        "balanced_accuracy": "0.10100663094021727",
+        "config_hash": "a684c07b7f5c7aa5ada9a678dda0ceb506dfa74229098fb7dda435430c945d01",
+        "input_code": "D",
+        "log_loss": "2.5382181881267067",
+        "macro_f1": "0.08084058567710586",
+        "metric_status": "DONE",
+        "model_id": "Q07",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.5071090047393365",
+        "balanced_accuracy": "0.5323647871116226",
+        "config_hash": "51c9704a7ec6dcc5c96e22f61a021b3d23f6e0995ab9ea9d49fd5df15ddd7468",
+        "input_code": "D+",
+        "log_loss": "0.6991813363343137",
+        "macro_f1": "0.5065659291239432",
+        "metric_status": "DONE",
+        "model_id": "Q07",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.02843601895734597",
+        "balanced_accuracy": "0.033547008547008546",
+        "config_hash": "9856a20c29ddb59ca92399af6c24512dd40f80f781bfd253cf06c61ef37b338c",
+        "input_code": "D+",
+        "log_loss": "2.5856439841889416",
+        "macro_f1": "0.020959799923214558",
+        "metric_status": "DONE",
+        "model_id": "Q07",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.5402843601895735",
+        "balanced_accuracy": "0.5715861143076333",
+        "config_hash": "013840d5d8db2b12809a4e38a88b16e294068930da8745d5ca31385e4d89569c",
+        "input_code": "D",
+        "log_loss": "0.7056299889735537",
+        "macro_f1": "0.5401190877429503",
+        "metric_status": "DONE",
+        "model_id": "Q08",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.0947867298578199",
+        "balanced_accuracy": "0.09818720705817478",
+        "config_hash": "c7f18e9d05bd00311889442d4a79788360acad9fda02ddb9a88fa1da471a2b06",
+        "input_code": "D",
+        "log_loss": "2.569348571447717",
+        "macro_f1": "0.05659376715757293",
+        "metric_status": "DONE",
+        "model_id": "Q08",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.5260663507109005",
+        "balanced_accuracy": "0.5449750671269659",
+        "config_hash": "a86398f9f043d07075d986f50c43ad8820218cdb5de0d674ce8f80ce67056783",
+        "input_code": "D+",
+        "log_loss": "0.6981626045610081",
+        "macro_f1": "0.5242604617604617",
+        "metric_status": "DONE",
+        "model_id": "Q08",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.04739336492890995",
+        "balanced_accuracy": "0.05518664342193754",
+        "config_hash": "97506321d6d36c6423c420c19d9d366749572961dc79fb5c7b285a601782b5d5",
+        "input_code": "D+",
+        "log_loss": "2.57971230361857",
+        "macro_f1": "0.04444690657192869",
+        "metric_status": "DONE",
+        "model_id": "Q08",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.5071090047393365",
+        "balanced_accuracy": "0.49170502493287305",
+        "config_hash": "ce4deff0fed55ce4a4a87a0b81a3c413a0da2cc1e8f373cf23cc86d85d6774d5",
+        "input_code": "D",
+        "log_loss": "0.8307441324238753",
+        "macro_f1": "0.4896744186046512",
+        "metric_status": "DONE",
+        "model_id": "Q09",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.06635071090047394",
+        "balanced_accuracy": "0.08917079652373769",
+        "config_hash": "b1bfe1dd20335e16456859694ca5f4a3653e90b4bb33c6386f4cc81d3d220889",
+        "input_code": "D",
+        "log_loss": "2.586166630102176",
+        "macro_f1": "0.049399823425627314",
+        "metric_status": "DONE",
+        "model_id": "Q09",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.5971563981042654",
+        "balanced_accuracy": "0.5585922516302263",
+        "config_hash": "278a3f9e4fe353806fb208de12250c34cad48e374873aff3819d73f238288d45",
+        "input_code": "D+",
+        "log_loss": "0.7133309700692712",
+        "macro_f1": "0.5590874449934853",
+        "metric_status": "DONE",
+        "model_id": "Q09",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.09004739336492891",
+        "balanced_accuracy": "0.1028816903105328",
+        "config_hash": "26a14e278ea73a8d4f7dbfc80560d4151f6a4a4e79fa119fa76b2af86d67c45e",
+        "input_code": "D+",
+        "log_loss": "2.5526856660140163",
+        "macro_f1": "0.0845269906133754",
+        "metric_status": "DONE",
+        "model_id": "Q09",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.45023696682464454",
+        "balanced_accuracy": "0.48436900652090525",
+        "config_hash": "7d15309bfe8ed859b3b99e8bf9a93786712e79434de575a3f4ec303ca1156ff7",
+        "input_code": "D",
+        "log_loss": "0.6937475512610457",
+        "macro_f1": "0.4501258087706686",
+        "metric_status": "DONE",
+        "model_id": "Q10",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.10900473933649289",
+        "balanced_accuracy": "0.09433815709906793",
+        "config_hash": "a4c4b094de973917fffccac3fec307da10d0f2f59c90eb0cb1f0851a3de47865",
+        "input_code": "D",
+        "log_loss": "2.548068821991938",
+        "macro_f1": "0.0706859386545026",
+        "metric_status": "DONE",
+        "model_id": "Q10",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      },
+      {
+        "accuracy": "0.4218009478672986",
+        "balanced_accuracy": "0.43877061756808594",
+        "config_hash": "f2ad508c6c64a34c3777ee8f8aa6270df7f345ca023b319c96fb8596ee43c597",
+        "input_code": "D+",
+        "log_loss": "0.7039006153787288",
+        "macro_f1": "0.42074707470747075",
+        "metric_status": "DONE",
+        "model_id": "Q10",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "outside"
+      },
+      {
+        "accuracy": "0.07109004739336493",
+        "balanced_accuracy": "0.06004991740285859",
+        "config_hash": "087719adc0a37524893877dbf090b6c05013a6fa45c827f38b2febfe8522b80a",
+        "input_code": "D+",
+        "log_loss": "2.536687490087707",
+        "macro_f1": "0.04761725468838137",
+        "metric_status": "DONE",
+        "model_id": "Q10",
+        "probabilities_available": "True",
+        "support": "211",
+        "target": "zone_id"
+      }
+    ],
+    "prediction_identity_sha256": "97ecaa85ee8c023c7f38969c315858f51ad13cbca79a9a65cbc42527b1803f45",
+    "prediction_rows": 8440,
+    "probability_export_audit": {
+      "available_rows": 7596,
+      "by_target": {
+        "outside": {
+          "available_rows": 3798,
+          "complete_vectors": 0,
+          "valid_vectors": 0
+        },
+        "zone_id": {
+          "available_rows": 3798,
+          "complete_vectors": 0,
+          "valid_vectors": 0
+        }
+      },
+      "probability_columns": [
+        "probability_0",
+        "probability_1",
+        "probability_2",
+        "probability_3",
+        "probability_4",
+        "probability_5",
+        "probability_6",
+        "probability_7",
+        "probability_8",
+        "probability_9",
+        "probability_10",
+        "probability_11",
+        "probability_12"
+      ]
+    },
+    "registry_attempt_counts": {
+      "Q01": 4,
+      "Q02": 4,
+      "Q03": 4,
+      "Q04": 4,
+      "Q05": 16,
+      "Q06": 24,
+      "Q07": 18,
+      "Q08": 10,
+      "Q09": 4,
+      "Q10": 4
+    },
+    "summary": {
+      "alignment_input": "Train-fitted prefix DTW barycenter; validation aligns to frozen Train template",
+      "alignment_seconds": 0.8229562080005053,
+      "alignment_window_fraction": 0.2,
+      "artifacts": {
+        "distance_matrix": "outputs/e3_dtw_distances.npz",
+        "distance_matrix_sha256": "2e166cb6cd7be4149beeadf0c1ca78ecddea07a960df9c7e2a73ced7abea25ff",
+        "fit_log": "reports/e3_fit_log.csv",
+        "metrics": "reports/e3_metrics.csv",
+        "paired_games": "reports/e3_paired_comparisons.csv",
+        "template": "outputs/e3_template.npz",
+        "template_sha256": "57c790bb6506f57fbfbadd04a4a479a0c20d6e58043f0e6b6951190c3200ff29",
+        "validation_predictions": "reports/e3_predictions_validation.csv"
+      },
+      "completed_fit_count": 40,
+      "d_dplus_path_contract": "D and D+ share the same geometry-only Train-template alignment path; D includes geometry only, D+ appends Train-standardized warped elapsed seconds and original duration",
+      "distance_matrix_finite_pairs": 213532,
+      "distance_matrix_fit_scope": {
+        "comparison_pairs": 213532,
+        "distance_backend": "numba_parallel",
+        "evaluation_pitch_count": 211,
+        "path_selected_from": "D geometry only",
+        "same_path_for_D_and_D_plus": true,
+        "split": "train",
+        "time_scaler": {
+          "duration_seconds_iqr": 0.10009999999999986,
+          "duration_seconds_median": 0.7675000000000001,
+          "elapsed_seconds_iqr": 0.40033331513404846,
+          "elapsed_seconds_median": 0.3669888973236084,
+          "evaluation_values_used": false,
+          "fit_split": "train",
+          "train_game_count": 43,
+          "train_pitch_count": 1012
+        },
+        "training_game_count": 43,
+        "training_pitch_count": 1012,
+        "uses_target_labels": false
+      },
+      "distance_matrix_seconds": 1.1324764159999177,
+      "distance_matrix_shape": [
+        1012,
+        211
+      ],
+      "e1_status": "PASSED",
+      "e2_status": "PASSED",
+      "failed_fit_count": 0,
+      "failures": [],
+      "git_branch": "cm",
+      "git_commit_before_run": "f8ebe78b8fce443ec1bc57c7e7f42b17c7d53b6a",
+      "metric_artifact_counts": {
+        "confusion_cells": 3460,
+        "fit_log_rows": 40,
+        "metrics": 40,
+        "paired_model_target_rows": 20,
+        "per_class": 300,
+        "predictions": 8440,
+        "validation_games": 400
+      },
+      "model_registry_updates": [
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q01",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q02",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q03",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q04",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q05",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q06",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q07",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q08",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q09",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q10",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 0,
+          "expected_fit_count": 0,
+          "failed_fit_count": 0,
+          "fit_count": 0,
+          "implementation_status": "NOT_IMPLEMENTED",
+          "model_id": "Q11",
+          "status": "BLOCKED_DEPENDENCY",
+          "status_reason": "Q11 is registered for E5 K input. E3 only constructs geometry D/D+; the K keypoint-to-joint mapping, K representation, and E5 predecessor gate have not been implemented or validated, so no Q11 fit was attempted."
+        }
+      ],
+      "models": [
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q01",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q02",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q03",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q04",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q05",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q06",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q07",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q08",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q09",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 4,
+          "expected_fit_count": 4,
+          "failed_fit_count": 0,
+          "fit_count": 4,
+          "implementation_status": "IMPLEMENTED",
+          "model_id": "Q10",
+          "status": "DONE",
+          "status_reason": "E3 D/D+ model-target fits completed: 4/4; fixed Train-only preprocessing and budget, Validation scoring only."
+        },
+        {
+          "attempt_count": 0,
+          "expected_fit_count": 0,
+          "failed_fit_count": 0,
+          "fit_count": 0,
+          "implementation_status": "NOT_IMPLEMENTED",
+          "model_id": "Q11",
+          "status": "BLOCKED_DEPENDENCY",
+          "status_reason": "Q11 is registered for E5 K input. E3 only constructs geometry D/D+; the K keypoint-to-joint mapping, K representation, and E5 predecessor gate have not been implemented or validated, so no Q11 fit was attempted."
+        }
+      ],
+      "neural_training_curve_status": "The completed E3 run predates per-epoch logging and stores only final Train loss for Q05-Q10; E4 is configured to persist and plot every Train epoch loss.",
+      "no_fs_excluded": 66,
+      "no_fs_excluded_by_split": {
+        "train": 28,
+        "validation": 38
+      },
+      "paired_validation_game_comparisons": 20,
+      "planned_fit_count": 40,
+      "pre_repair_status": "PASSED",
+      "predeclared_plan": {
+        "config_sha256": "a4ade9403ec4fcf9ee0a5a7f3a0b6f82a178ff75387c1a108bae159fa314ee41",
+        "fit_count": 40,
+        "path": "reports/e3_plan.json"
+      },
+      "preprocessing_scope": {
+        "D": {
+          "evaluation_values_used": false,
+          "feature_scaler": "per-channel Train median and IQR; unit fallback for zero IQR",
+          "missing_value_rule": "impute NaN with the Train channel median before scaling",
+          "representation": "D",
+          "split": "train",
+          "training_game_count": 43,
+          "training_pitch_count": 1012
+        },
+        "D+": {
+          "evaluation_values_used": false,
+          "feature_scaler": "per-channel Train median and IQR; unit fallback for zero IQR",
+          "missing_value_rule": "impute NaN with the Train channel median before scaling",
+          "representation": "D+",
+          "split": "train",
+          "training_game_count": 43,
+          "training_pitch_count": 1012
+        }
+      },
+      "probability_export_repair": "Original status and summary preserved in reports/e3_repair_amendment.json.",
+      "recorded_at_utc": "2026-11-10T02:31:05.113704+00:00",
+      "registry_coverage": {
+        "blocked_dependency": 1,
+        "blocked_missing_data": 0,
+        "done": 28,
+        "failed": 0,
+        "model_count": 29,
+        "skipped_by_predefined_rule": 0
+      },
+      "runner_python": "3.12.13",
+      "runtime_environment": {
+        "platform": "Darwin arm64",
+        "python_version": "3.12.13",
+        "versions": {
+          "PyYAML": "6.0.3",
+          "aeon": "1.6.0",
+          "ipykernel": "7.2.0",
+          "ipython": "9.13.0",
+          "jupyter_client": "8.8.0",
+          "matplotlib": "3.11.2",
+          "numba": "0.63.1",
+          "numpy": "2.3.5",
+          "pandas": "3.0.6",
+          "pytest": "8.4.2",
+          "scikit-learn": "1.9.1",
+          "scipy": "1.17.1",
+          "torch": "2.11.0"
+        }
+      },
+      "stage": "E3",
+      "status": "REPAIR_IN_PROGRESS",
+      "subgate": "DTW_TEMPLATE_AND_FULL_PAIRWISE_DISTANCES_PASSED",
+      "synthetic": false,
+      "template_channel_names": [
+        "distance_shoulder_width",
+        "distance_hip_width",
+        "distance_glove_upper_arm",
+        "distance_glove_forearm",
+        "distance_throw_upper_arm",
+        "distance_throw_forearm",
+        "distance_lead_thigh",
+        "distance_lead_shank",
+        "distance_back_thigh",
+        "distance_back_shank",
+        "angle_glove_elbow",
+        "angle_throw_elbow",
+        "angle_lead_knee",
+        "angle_back_knee",
+        "angle_lead_hip",
+        "angle_back_hip",
+        "distance_torso"
+      ],
+      "template_fit_scope": {
+        "dba_iterations": 2,
+        "evaluation_values_used": false,
+        "medoid_candidate_count": 64,
+        "medoid_candidate_rule": "pitch_uid lexical order, evenly spaced positions",
+        "medoid_pitch_id": "pitch-3095e1fa7516cf6a87d721c4a0d62d12d29d861d4ee4a2752e6b8d39d6ad419b",
+        "scaler": "Train-only per-channel median and IQR; unit fallback for zero IQR",
+        "split": "train",
+        "template_fit": "medoid initialization plus prefix-only DTW barycenter averaging",
+        "template_length": 32,
+        "train_game_count": 43,
+        "train_pitch_count": 1012,
+        "uses_target_labels": false,
+        "window_fraction": 0.2
+      },
+      "template_fit_seconds": 1.7767462499996327,
+      "template_shape": [
+        32,
+        17
+      ],
+      "test_metrics": 0,
+      "test_predictions": 0,
+      "test_target_values_parsed": 0,
+      "timing_seconds": {
+        "all_prefix_alignment": 0.8229562080005053,
+        "full_pairwise_matrix": 1.1324764159999177,
+        "template_fit": 1.7767462499996327
+      },
+      "train_games": 43,
+      "train_pitches": 1012,
+      "validation_games": 10,
+      "validation_metric_rows": 40,
+      "validation_pitches": 211
+    },
+    "template_arrays": {
+      "arrays": {
+        "channel_names": {
+          "dtype": "<U24",
+          "sha256": "a9e9a715a0a92294314311b03b83c899a76a9744b83dcac44c8901df18ae9d21",
+          "shape": [
+            17
+          ]
+        },
+        "geometry_center": {
+          "dtype": "float64",
+          "sha256": "e3bef208457b001363ed8752e464f3677177aed16683df203545ef9e3e7c1425",
+          "shape": [
+            17
+          ]
+        },
+        "geometry_scale": {
+          "dtype": "float64",
+          "sha256": "e2b658ecfc749b5bafd0966c7f7e95299b05827d6f494a8e4966b8692a82523d",
+          "shape": [
+            17
+          ]
+        },
+        "template": {
+          "dtype": "float64",
+          "sha256": "c1f57591edb968ba841646a2838a95a6cb74405e96f67170e9ca97abb728aed2",
+          "shape": [
+            32,
+            17
+          ]
+        }
+      },
+      "file_sha256": "57c790bb6506f57fbfbadd04a4a479a0c20d6e58043f0e6b6951190c3200ff29"
+    }
+  },
+  "recorded_at_utc": "2026-11-10T04:31:49.591473+00:00",
+  "repair_reason": "The exporter used sample row index instead of fixed class label when naming probability columns; model predictions and aggregate metrics were computed before serialization.",
+  "replay": {
+    "E6_prediction_loader_rows": 8440,
+    "artifact_sha256_after_hash_backfill": {
+      "e3_fit_log.csv": "0f14ed3c6bb50fe22ad2b76ae2307d9079153deb323e459ed7c572eb2ea3d2fd",
+      "e3_metrics.csv": "f99bca3bfadbda3b885820efea6b4459e2fbedde4273711a237a9d4933c6a523",
+      "e3_summary.json": "4e4d91c8d074ae0b64bd25b00a31668156f8b0d33d7aabe37205abaaedd51772",
+      "e3_training_loss.csv": "37db86d23a3f31645d2827f21167ba6e34e3105042f9801f2d5e8709baac955d",
+      "e4_fit_log.csv": "157b4324b109573bc56409c3c0bd99e80191d180604779acc9f0b0479b0f71f7",
+      "e4_metrics.csv": "55e604bafc89dd89203a767d044316de11e777e6788eeca962a7b6ec0e02e593",
+      "e4_summary.json": "a5a679e98686a90a891f810458c064c9f4308a25be8b0f8def7f5b2acdc8c251",
+      "e4_training_loss.csv": "e7963dd1217065700d4bc48b77e29d15cc0eaa91c21237e7ceac3449c01eeb4a",
+      "e5_fit_log.csv": "905f684ad1931abdaf0e7767e462e2b419dac4c2e83a765ef0d4569dc6c873f6",
+      "e5_metrics.csv": "0b5dbabce485ead3e054de860993f6ac3409a80c02269dbe6058dafa43e66f49",
+      "e5_summary.json": "a4dde50237b1cc8d7d5bb7c3ffc62aa5a334ed62c487a2feb39b3c810458a94b",
+      "e5_training_loss.csv": "3a3f3fdd77317af33246f99b4c3a005208bfae2256b53a66fc8b68523342ec9c"
+    },
+    "artifacts_after_sha256": {
+      "confusions": "d58ec6cdedcd0939f01ccb4f995e5b989cc927bc4b7052819695faba036e8851",
+      "fit_log": "04bfe65db45a502f4ec18625227f5e6c09aba4a4a8451cab42bc82e5f9015796",
+      "game_metrics": "f844c6222a9560f16204ab37ad4e4ab39259258c8d94c13c6c83f81c1bc7355c",
+      "input_hashes": "09db62d6a1b2e0f63a5e559ae5a2c75b3992829b257d730a0345532060decec5",
+      "metrics": "119a57b471e1a53198f1160a49eff70fcd4c5782c2787a13d0b05c043f405621",
+      "paired": "96057f8c3182ad194aac0809164d491b37f6ea3d2a8f6b3f89cf251ada70bd8e",
+      "per_class": "6e94bdbbca2f38691f0a42642683c67d16e88b06152e08f883c93e133337b565",
+      "predictions": "3a07ad51992a039b28cb7132b0a0896c372ed9c406d0e60ce08146884869c790",
+      "summary": "7f78d3067a9b4877e1c74410db0198f4722daf7ae9c5f032005d3778e52c327f",
+      "training_loss": "e2bc91239ffe8516511c70dec3f5a3ef8aba30a09882cf47d96be4492be5689e"
+    },
+    "attempts_per_model": {
+      "Q01": 4,
+      "Q02": 4,
+      "Q03": 4,
+      "Q04": 4,
+      "Q05": 4,
+      "Q06": 4,
+      "Q07": 4,
+      "Q08": 4,
+      "Q09": 4,
+      "Q10": 4
+    },
+    "completed_fits": 40,
+    "distance_arrays_identical": true,
+    "exported_probability_log_loss_check": {
+      "conditions_checked": 36,
+      "errors": [],
+      "passed": true
+    },
+    "independent_review_required_before_e6": true,
+    "input_hash_file_sha256_after": "09db62d6a1b2e0f63a5e559ae5a2c75b3992829b257d730a0345532060decec5",
+    "input_hash_file_sha256_before": "09db62d6a1b2e0f63a5e559ae5a2c75b3992829b257d730a0345532060decec5",
+    "input_identity_matches_original": true,
+    "metric_comparison": {
+      "after_conditions": 40,
+      "before_conditions": 40,
+      "differences": [
+        {
+          "condition": [
+            "Q05",
+            "D",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "d29db7bdeb66cbca0dbecfc8bf96beed777a697b07fac2a299d7f4078d04d4ad",
+              "before": "f79344141fb34dc771aeae6474444258e6286bd389b33a05ffbd2f3da22d1e61"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q05",
+            "D",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "05a767916a400903c3d016740023eb50e95263e96d33324296a0b6ded9f7320b",
+              "before": "8fadc79407213df651c49a84c2569d9aae2662bab94b4e298c44febebd5d5eee"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q05",
+            "D+",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "72b20d32ead204fe576ac339edec6a1965b2f00b892b5f243bd7622dfc22ef5a",
+              "before": "7e7f6125a571c9aef7a22f7457330f32672af9d44e2abc5a0ff72b9c40ec4df8"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q05",
+            "D+",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "ffa47fc4cd37331a3cd78c6a981ff1e305868a796beafd7152f688dd521fda9b",
+              "before": "b7866a602b65120b5237ebf5b58d27cd68c787dd301a430d47dc85f735ddecc2"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q06",
+            "D",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "be7a56ca2b05735583a4d66800f3036687c9b7af88eeb1a5f53ee764ec4717fd",
+              "before": "89b87a39891968e5031db65e47974dc5e4a66c8ab8b840740f87c1dbe613a7e5"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q06",
+            "D",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "4583b6ba63a82d4472de2888fec14e3da0ff839d2061e8bed3448379af90ca11",
+              "before": "0bf7e091cff0152c932ff0d7fe9b1b24787b2cb9ab40cd411d5ecd1a87842548"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q06",
+            "D+",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "a1d444c7af462a717f421fc2a2ae47c9afbafa6c91baf5850788de35604586c9",
+              "before": "7ca3afe4250cd34e8193c2b5c4e752f79f187acb9b9ed90ab2eb82333adc8711"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q06",
+            "D+",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "72db70fa99ab6bf0083550b4a4f2f52c491a9ffd822c11ec7b75d50523982717",
+              "before": "d4bc90f8c4313c8a5f01e2e123388c63a135159b9c1dec1cd43d299fbde09a7d"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q07",
+            "D",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "4dfb25746528fcddcabf40c93dff34d1f6d565cbcb9c5dbce248ffbfdfce3c29",
+              "before": "587d31e6f28a7169d462ff6f60fba6d6f31c30148836c5f97ea3cbbc96943318"
+            },
+            "log_loss": {
+              "after": "0.7088533272790056",
+              "before": "0.708853326190779"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q07",
+            "D",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "b5f313eafe40ae675e902df2bd9931db1f0b131686ddd3b953d30e3afceec8a9",
+              "before": "a684c07b7f5c7aa5ada9a678dda0ceb506dfa74229098fb7dda435430c945d01"
+            },
+            "log_loss": {
+              "after": "2.5382181856609773",
+              "before": "2.5382181881267067"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q07",
+            "D+",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "4314113718b89d3124f63df170321348016f08421de306ee70d15c9f29a20b08",
+              "before": "51c9704a7ec6dcc5c96e22f61a021b3d23f6e0995ab9ea9d49fd5df15ddd7468"
+            },
+            "log_loss": {
+              "after": "0.6991813356734891",
+              "before": "0.6991813363343137"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q07",
+            "D+",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "6629dec512551d9fa749fb72d6924c661034d410ca85418c85543d52e795e45d",
+              "before": "9856a20c29ddb59ca92399af6c24512dd40f80f781bfd253cf06c61ef37b338c"
+            },
+            "log_loss": {
+              "after": "2.585643975348161",
+              "before": "2.5856439841889416"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q08",
+            "D",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "9e9adca141a1c14d0d41e2da94b3696bce9f1a9487b178e9d7691a58ba1c8962",
+              "before": "013840d5d8db2b12809a4e38a88b16e294068930da8745d5ca31385e4d89569c"
+            },
+            "log_loss": {
+              "after": "0.7056299896356713",
+              "before": "0.7056299889735537"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q08",
+            "D",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "eaa838c4088a93178f9834e475b66a3d0bfe4a7be89cacc94d5f8f138ad2bf7d",
+              "before": "c7f18e9d05bd00311889442d4a79788360acad9fda02ddb9a88fa1da471a2b06"
+            },
+            "log_loss": {
+              "after": "2.569348558792441",
+              "before": "2.569348571447717"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q08",
+            "D+",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "5b2b0f5203fbb32ea4985ee23a01e0e2a40810cb4450642d2db2ff935a73382a",
+              "before": "a86398f9f043d07075d986f50c43ad8820218cdb5de0d674ce8f80ce67056783"
+            },
+            "log_loss": {
+              "after": "0.69816260158168",
+              "before": "0.6981626045610081"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q08",
+            "D+",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "95dc41c1157e4ca73d5a50d120992709d0555c06453564f9b4e32c9b487179c9",
+              "before": "97506321d6d36c6423c420c19d9d366749572961dc79fb5c7b285a601782b5d5"
+            },
+            "log_loss": {
+              "after": "2.579712297938928",
+              "before": "2.57971230361857"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q09",
+            "D",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "98ca0d51696867338067ef4a0443144d1da89fabf68b481ec52c96e5b911b9ca",
+              "before": "ce4deff0fed55ce4a4a87a0b81a3c413a0da2cc1e8f373cf23cc86d85d6774d5"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q09",
+            "D",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "96566ce7d96eaf0e8091995168a8423a836dc7899b997149c95bf6d8a2a41052",
+              "before": "b1bfe1dd20335e16456859694ca5f4a3653e90b4bb33c6386f4cc81d3d220889"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q09",
+            "D+",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "5b069384e399834fcbfdac56e83d814ab531afe5678904221293bd54541eb042",
+              "before": "278a3f9e4fe353806fb208de12250c34cad48e374873aff3819d73f238288d45"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q09",
+            "D+",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "55caaa5f135bd4f91a1972d983d8b55f2c11080f6bc26817af2ed76c45210585",
+              "before": "26a14e278ea73a8d4f7dbfc80560d4151f6a4a4e79fa119fa76b2af86d67c45e"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q10",
+            "D",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "00762eac3f772faadb001ecf69d1d4ac4052479a3660ef23a426958377f7afee",
+              "before": "7d15309bfe8ed859b3b99e8bf9a93786712e79434de575a3f4ec303ca1156ff7"
+            },
+            "log_loss": {
+              "after": "0.6937475485296082",
+              "before": "0.6937475512610457"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q10",
+            "D",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "b77b5502173a70ecdf42ee86ff4079e5185c853cf2080d41ce3475f6421b83b0",
+              "before": "a4c4b094de973917fffccac3fec307da10d0f2f59c90eb0cb1f0851a3de47865"
+            },
+            "log_loss": {
+              "after": "2.548068819925758",
+              "before": "2.548068821991938"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q10",
+            "D+",
+            "outside"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "c5cebf9f0d0d6417cd63853bb75e0151c521a2dfcee7b4324d3db0b180d3bf82",
+              "before": "f2ad508c6c64a34c3777ee8f8aa6270df7f345ca023b319c96fb8596ee43c597"
+            },
+            "log_loss": {
+              "after": "0.7039006158107504",
+              "before": "0.7039006153787288"
+            }
+          }
+        },
+        {
+          "condition": [
+            "Q10",
+            "D+",
+            "zone_id"
+          ],
+          "differences": {
+            "config_hash": {
+              "after": "a02eb3992f51b6a09b3cfab056aee81f8cede48e3d56507c5ef67bc4842aa76f",
+              "before": "087719adc0a37524893877dbf090b6c05013a6fa45c827f38b2febfe8522b80a"
+            },
+            "log_loss": {
+              "after": "2.5366874901652583",
+              "before": "2.536687490087707"
+            }
+          }
+        }
+      ],
+      "exact_match": false
+    },
+    "metric_exact_match_excluding_run_fingerprint": true,
+    "numeric_metric_comparison": {
+      "changed_log_loss_condition_count": 12,
+      "conditions_with_numeric_difference_over_tolerance": [],
+      "max_absolute_log_loss_difference": 1.2655275938300292e-08,
+      "numeric_conditions_match_within_tolerance": true,
+      "numeric_fields": [
+        "support",
+        "accuracy",
+        "macro_f1",
+        "balanced_accuracy",
+        "log_loss"
+      ],
+      "posthoc_absolute_tolerance": {
+        "accuracy": "exact",
+        "balanced_accuracy": "exact",
+        "log_loss": 2e-08,
+        "macro_f1": "exact",
+        "support": "exact"
+      },
+      "run_fingerprint_changed_condition_count": 24,
+      "run_fingerprint_changed_conditions": [
+        {
+          "after": "d29db7bdeb66cbca0dbecfc8bf96beed777a697b07fac2a299d7f4078d04d4ad",
+          "before": "f79344141fb34dc771aeae6474444258e6286bd389b33a05ffbd2f3da22d1e61",
+          "condition": [
+            "Q05",
+            "D",
+            "outside"
+          ]
+        },
+        {
+          "after": "05a767916a400903c3d016740023eb50e95263e96d33324296a0b6ded9f7320b",
+          "before": "8fadc79407213df651c49a84c2569d9aae2662bab94b4e298c44febebd5d5eee",
+          "condition": [
+            "Q05",
+            "D",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "72b20d32ead204fe576ac339edec6a1965b2f00b892b5f243bd7622dfc22ef5a",
+          "before": "7e7f6125a571c9aef7a22f7457330f32672af9d44e2abc5a0ff72b9c40ec4df8",
+          "condition": [
+            "Q05",
+            "D+",
+            "outside"
+          ]
+        },
+        {
+          "after": "ffa47fc4cd37331a3cd78c6a981ff1e305868a796beafd7152f688dd521fda9b",
+          "before": "b7866a602b65120b5237ebf5b58d27cd68c787dd301a430d47dc85f735ddecc2",
+          "condition": [
+            "Q05",
+            "D+",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "be7a56ca2b05735583a4d66800f3036687c9b7af88eeb1a5f53ee764ec4717fd",
+          "before": "89b87a39891968e5031db65e47974dc5e4a66c8ab8b840740f87c1dbe613a7e5",
+          "condition": [
+            "Q06",
+            "D",
+            "outside"
+          ]
+        },
+        {
+          "after": "4583b6ba63a82d4472de2888fec14e3da0ff839d2061e8bed3448379af90ca11",
+          "before": "0bf7e091cff0152c932ff0d7fe9b1b24787b2cb9ab40cd411d5ecd1a87842548",
+          "condition": [
+            "Q06",
+            "D",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "a1d444c7af462a717f421fc2a2ae47c9afbafa6c91baf5850788de35604586c9",
+          "before": "7ca3afe4250cd34e8193c2b5c4e752f79f187acb9b9ed90ab2eb82333adc8711",
+          "condition": [
+            "Q06",
+            "D+",
+            "outside"
+          ]
+        },
+        {
+          "after": "72db70fa99ab6bf0083550b4a4f2f52c491a9ffd822c11ec7b75d50523982717",
+          "before": "d4bc90f8c4313c8a5f01e2e123388c63a135159b9c1dec1cd43d299fbde09a7d",
+          "condition": [
+            "Q06",
+            "D+",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "4dfb25746528fcddcabf40c93dff34d1f6d565cbcb9c5dbce248ffbfdfce3c29",
+          "before": "587d31e6f28a7169d462ff6f60fba6d6f31c30148836c5f97ea3cbbc96943318",
+          "condition": [
+            "Q07",
+            "D",
+            "outside"
+          ]
+        },
+        {
+          "after": "b5f313eafe40ae675e902df2bd9931db1f0b131686ddd3b953d30e3afceec8a9",
+          "before": "a684c07b7f5c7aa5ada9a678dda0ceb506dfa74229098fb7dda435430c945d01",
+          "condition": [
+            "Q07",
+            "D",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "4314113718b89d3124f63df170321348016f08421de306ee70d15c9f29a20b08",
+          "before": "51c9704a7ec6dcc5c96e22f61a021b3d23f6e0995ab9ea9d49fd5df15ddd7468",
+          "condition": [
+            "Q07",
+            "D+",
+            "outside"
+          ]
+        },
+        {
+          "after": "6629dec512551d9fa749fb72d6924c661034d410ca85418c85543d52e795e45d",
+          "before": "9856a20c29ddb59ca92399af6c24512dd40f80f781bfd253cf06c61ef37b338c",
+          "condition": [
+            "Q07",
+            "D+",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "9e9adca141a1c14d0d41e2da94b3696bce9f1a9487b178e9d7691a58ba1c8962",
+          "before": "013840d5d8db2b12809a4e38a88b16e294068930da8745d5ca31385e4d89569c",
+          "condition": [
+            "Q08",
+            "D",
+            "outside"
+          ]
+        },
+        {
+          "after": "eaa838c4088a93178f9834e475b66a3d0bfe4a7be89cacc94d5f8f138ad2bf7d",
+          "before": "c7f18e9d05bd00311889442d4a79788360acad9fda02ddb9a88fa1da471a2b06",
+          "condition": [
+            "Q08",
+            "D",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "5b2b0f5203fbb32ea4985ee23a01e0e2a40810cb4450642d2db2ff935a73382a",
+          "before": "a86398f9f043d07075d986f50c43ad8820218cdb5de0d674ce8f80ce67056783",
+          "condition": [
+            "Q08",
+            "D+",
+            "outside"
+          ]
+        },
+        {
+          "after": "95dc41c1157e4ca73d5a50d120992709d0555c06453564f9b4e32c9b487179c9",
+          "before": "97506321d6d36c6423c420c19d9d366749572961dc79fb5c7b285a601782b5d5",
+          "condition": [
+            "Q08",
+            "D+",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "98ca0d51696867338067ef4a0443144d1da89fabf68b481ec52c96e5b911b9ca",
+          "before": "ce4deff0fed55ce4a4a87a0b81a3c413a0da2cc1e8f373cf23cc86d85d6774d5",
+          "condition": [
+            "Q09",
+            "D",
+            "outside"
+          ]
+        },
+        {
+          "after": "96566ce7d96eaf0e8091995168a8423a836dc7899b997149c95bf6d8a2a41052",
+          "before": "b1bfe1dd20335e16456859694ca5f4a3653e90b4bb33c6386f4cc81d3d220889",
+          "condition": [
+            "Q09",
+            "D",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "5b069384e399834fcbfdac56e83d814ab531afe5678904221293bd54541eb042",
+          "before": "278a3f9e4fe353806fb208de12250c34cad48e374873aff3819d73f238288d45",
+          "condition": [
+            "Q09",
+            "D+",
+            "outside"
+          ]
+        },
+        {
+          "after": "55caaa5f135bd4f91a1972d983d8b55f2c11080f6bc26817af2ed76c45210585",
+          "before": "26a14e278ea73a8d4f7dbfc80560d4151f6a4a4e79fa119fa76b2af86d67c45e",
+          "condition": [
+            "Q09",
+            "D+",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "00762eac3f772faadb001ecf69d1d4ac4052479a3660ef23a426958377f7afee",
+          "before": "7d15309bfe8ed859b3b99e8bf9a93786712e79434de575a3f4ec303ca1156ff7",
+          "condition": [
+            "Q10",
+            "D",
+            "outside"
+          ]
+        },
+        {
+          "after": "b77b5502173a70ecdf42ee86ff4079e5185c853cf2080d41ce3475f6421b83b0",
+          "before": "a4c4b094de973917fffccac3fec307da10d0f2f59c90eb0cb1f0851a3de47865",
+          "condition": [
+            "Q10",
+            "D",
+            "zone_id"
+          ]
+        },
+        {
+          "after": "c5cebf9f0d0d6417cd63853bb75e0151c521a2dfcee7b4324d3db0b180d3bf82",
+          "before": "f2ad508c6c64a34c3777ee8f8aa6270df7f345ca023b319c96fb8596ee43c597",
+          "condition": [
+            "Q10",
+            "D+",
+            "outside"
+          ]
+        },
+        {
+          "after": "a02eb3992f51b6a09b3cfab056aee81f8cede48e3d56507c5ef67bc4842aa76f",
+          "before": "087719adc0a37524893877dbf090b6c05013a6fa45c827f38b2febfe8522b80a",
+          "condition": [
+            "Q10",
+            "D+",
+            "zone_id"
+          ]
+        }
+      ],
+      "run_fingerprint_explanation": "Legacy config_hash is outcome-sensitive; see fit_config_hash backfill for deterministic settings-only fingerprints. Original hashes remain in original.metric_rows."
+    },
+    "prediction_comparison": {
+      "after_sha256": "97ecaa85ee8c023c7f38969c315858f51ad13cbca79a9a65cbc42527b1803f45",
+      "before_sha256": "97ecaa85ee8c023c7f38969c315858f51ad13cbca79a9a65cbc42527b1803f45",
+      "class_labels_and_pitch_game_identity_match": true,
+      "rows_after": 8440,
+      "rows_before": 8440
+    },
+    "probability_export_audit_after": {
+      "available_rows": 7596,
+      "by_target": {
+        "outside": {
+          "available_rows": 3798,
+          "complete_vectors": 3798,
+          "valid_vectors": 3798
+        },
+        "zone_id": {
+          "available_rows": 3798,
+          "complete_vectors": 3798,
+          "valid_vectors": 3798
+        }
+      },
+      "probability_columns": [
+        "probability_0",
+        "probability_1",
+        "probability_2",
+        "probability_3",
+        "probability_4",
+        "probability_5",
+        "probability_6",
+        "probability_7",
+        "probability_8",
+        "probability_9",
+        "probability_10",
+        "probability_11",
+        "probability_12"
+      ]
+    },
+    "registry_attempts_before": {
+      "B0": 4,
+      "B1": 4,
+      "B2": 6,
+      "B3": 2,
+      "Q01": 4,
+      "Q02": 4,
+      "Q03": 4,
+      "Q04": 4,
+      "Q05": 16,
+      "Q06": 24,
+      "Q07": 18,
+      "Q08": 10,
+      "Q09": 4,
+      "Q10": 4,
+      "Q11": 2,
+      "T01": 26,
+      "T02": 2,
+      "T03": 2,
+      "T04": 2,
+      "T05": 2,
+      "T06": 2,
+      "T07": 2,
+      "T08": 2,
+      "T09": 26,
+      "T10": 2,
+      "T11": 26,
+      "T12": 2,
+      "T13": 2,
+      "T14": 2
+    },
+    "shapelet_time_contract": {
+      "all_done": true,
+      "all_within_120_seconds": true,
+      "fit_seconds": {
+        "D+_outside": 64.08146708299864,
+        "D+_zone_id": 64.08400683299988,
+        "D_outside": 64.06508650000069,
+        "D_zone_id": 64.52844041699973
+      },
+      "fits": 4,
+      "fixed_contract": "300 candidates, <=20 retained, transform cap 1 minute, fit cap 2 minutes, seed 42"
+    },
+    "status": "REVIEW_REQUIRED",
+    "template_arrays_identical": true,
+    "test_metrics": 0,
+    "test_predictions": 0,
+    "test_target_values_parsed": 0,
+    "training_loss_curve_check": {
+      "epochs_1_to_20_each": true,
+      "expected_fit_conditions": 24,
+      "expected_rows": 480,
+      "fit_conditions": 24,
+      "rows": 480,
+      "seed_42_only": true
+    }
+  },
+  "review_disposition": "approved_with_documented_log_loss_tolerance",
+  "stage": "E3",
+  "status": "PASSED_WITH_AMENDMENT",
+  "test_data_used": false
+}

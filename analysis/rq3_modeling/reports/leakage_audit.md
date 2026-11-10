@@ -1,24 +1,38 @@
 # E0 leakage and data-contract audit
 
-## Evidence checked
+## Split and label checks
 
-- Train pitch/game IDs are unique: 1040 pitches across 43 games.
-- Fixed raw zone mapping is consistent for 1040/1040 Train labels; the label join agrees on pitch, video, game and zone for 1040/1040 rows.
-- Train IDs join to labels, events, pose and unsmoothed framewise geometry: {'labels': 1040, 'events': 1040, 'pose': 1040, 'framewise_features': 1040}.
-- PKH source frame/time mapping agrees for 1040/1040 frames and 1040/1040 times within half a source frame.
-- Detected FS source frame/time mapping agrees for 1012/1012 available frames and 1012/1012 times within half a source frame. FS is absent on 28/1040 Train pitches; missing-row `fs_method` counts are {'nan': 28} and `fail` counts are {'nan': 28}.
-- Train pose mask ratios: valid=0.989104, interpolated=0.002766.
-- The code-level cutoff test excludes times after FS and drops boundary rows whose declared derivative requires a forward sample. These are contract-unit tests, not fitted model transforms.
+- Approved counts: Train 1040/43 pitches/games, Validation 249/10, Test 333/13.
+- Pitch, video and game overlap counts are zero across every split pair.
+- Approved source input hashes for `features_scalar.csv`, `labels_context.csv` and `s1_selection.csv` match the v2 candidate.
+- Train and Validation labels were read for source mapping checks and eligible class support. Test membership/metadata was loaded without selecting target columns; Test target values parsed: 0, Test zone support table parsed: no.
+- Raw-zone mapping mismatches: {'train': 0, 'validation': 0}.
 
-## Code-level contract checks (not an end-to-end model pipeline)
+## Prefix source and cutoff checks
 
-- The standalone input-guard helper rejects `pitch_uid`, `video_id`, `game_pk`, zone/target fields and known post-pitch outcomes; it is not wired into a model pipeline because none was implemented.
-- The standalone allowlist helper accepts only the configured pre-pitch context fields. Available source columns are `['balls', 'strikes', 'outs_when_up', 'stand', 'p_throws', 'inning', 'inning_topbot']`; unavailable fields are `['away_score', 'bat_score', 'fld_score', 'home_score', 'on_1b', 'on_2b', 'on_3b']`.
-- This audit script uses no scalar full-motion summary or full-motion DBA path/template and creates no prediction or test score.
-- The registry has direct `available_at`, `time_axis`, `fit_scope`, event and mask metadata. Recursive lineage was **not** verified.
-- Thirteen framewise velocity/angle-velocity channels are identified by registry group (`speed`, `angular_velocity`). Any later FS-cutoff model must remove them or recompute them prefix-causally; no model pipeline has applied this rule yet.
-- The DTW function currently checks only that supplied template IDs are a subset of Train IDs. No DTW template was built.
+- Every clean source file uses `resample_method=decimate_2`; source frame indices increment by exactly 2; role-joint order is identical for all 1622 pitches.
+- Source PKH/FS frame and timestamp mappings match `clean.xy_raw`, `frame_indices` and `timestamps_sec` for every detected FS pitch. Source PKH always precedes FS.
+- Prefix-ready counts: {'train': 1012, 'validation': 211, 'test': 321}; FS missing: {'train': 28, 'validation': 38, 'test': 12}.
+- Rebuilt inputs use only `clean.xy_raw`, `clean.sc`, timestamps and source frame indices, crop at FS before confidence/QC/interpolation/normalization, and slice PKH→FS by the source event marker. Scale and origin are per-pitch; `game_median` is not used.
+- All 1544 post-FS mutation checks passed. Event boundary ±1-frame sensitivity was assessed on Train and Validation only: `{'-1': {'tested_pitch_count': 1223, 'cutoff_frame_normalized_coordinate_mae_median': 0.13566210865974426, 'cutoff_frame_normalized_coordinate_mae_p95': 0.18496022075414653, 'scale_change_percent_median': 0.0, 'test_target_values_used': 0}, '1': {'tested_pitch_count': 1223, 'cutoff_frame_normalized_coordinate_mae_median': 0.11460006237030029, 'cutoff_frame_normalized_coordinate_mae_p95': 0.17741328328847886, 'scale_change_percent_median': 0.0, 'test_target_values_used': 0}}`.
+- The source arrays contain irregular timestamps outside some observed windows. The PKH→FS windows were checked separately: 0 source intervals exceed 1.5 median sample periods among 35557 steps. Models must use actual recorded elapsed time for time-aware inputs and preserve timestamps; source indices must not be treated as a perfectly uniform clock.
 
-## E0 gate
+## Explicit exclusions and unimplemented guards
 
-E0 cannot pass until the missing fixed validation/test manifests and their approval/version record are supplied and audited. E1 and every later experiment remain blocked.
+- Existing `frame_keep` came from full-clip tracking-segment selection; existing `interpolated` and `xy_unsmoothed` came from full-clip spike/interpolation steps; pose `A` includes smoothed coordinates and game-level normalization fallback. These existing outputs are not used.
+- The source s3 `L_source` counts were inspected as audit evidence only: `{'test:game_median': 25, 'test:stance': 308, 'train:game_median': 84, 'train:stance': 956, 'validation:game_median': 19, 'validation:stance': 230}`. All RQ3 normalization is per-pitch from the cropped prefix.
+- Feature dictionary fields were reviewed directly, but recursive lineage is not verified. The `speed` and `angular_velocity` groups are marked as required exclusion/recomputation for later modeling; no model pipeline exists yet.
+- `leakage.py` guards and `dtw_prefix.py` scope checks are helper-level contracts only. DTW is not implemented or fitted yet. Train-only DTW fit scope and post-prefix mutation tests are mandatory before E3.
+- The standalone feature blacklist/allowlist checks are not wired to a model pipeline. No pipeline has yet enforced them.
+
+## E0 state
+
+E0 passed the audited source/data contract with the explicit raw-v1 byte-identity limitation above. E1 followed after independent review; its input checks are recorded below.
+
+## E1 model-input checks
+
+- E1 context columns were selected from the explicit pre-pitch allowlist, not from all label columns. Available fields: `balls, strikes, outs_when_up, inning, stand, p_throws, inning_topbot`. Missing allowed fields were not imputed from other sources: `on_1b, on_2b, on_3b, home_score, away_score, bat_score, fld_score`.
+- B2 context, B3 duration and B2 context+duration each use Train-only preprocessing and Train-only model fit. Every E1 probability vector is checked for finite values and unit row sum; fixed label order is 0–12 for zone and 0–1 for recorded inside/outside.
+- No recursive feature-lineage claim is required for E1 because no RQ2 motion feature or pose array was consumed. `speed` and `angular_velocity` remain future-stage exclusion/recomputation requirements.
+- Source PKH/FS event times are used as retrospective event metadata. The duration experiment is not an online feature. Test target values parsed: 0; Test predictions: 0.
+- Logistic solver non-convergence is recorded in `solver_warnings.csv`; a non-converged fit cannot receive `DONE` status or a confirmatory primary metric.

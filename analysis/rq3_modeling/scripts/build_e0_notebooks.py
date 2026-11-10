@@ -1,4 +1,4 @@
-"""Create the E0 notebooks with a Python 3.9+ standard-library writer."""
+"""Build the two E0 evidence notebooks with the Python standard library."""
 
 import json
 from pathlib import Path
@@ -13,13 +13,7 @@ def markdown(source):
 
 
 def code(source):
-    return {
-        "cell_type": "code",
-        "execution_count": None,
-        "metadata": {},
-        "outputs": [],
-        "source": source.splitlines(keepends=True),
-    }
+    return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": source.splitlines(keepends=True)}
 
 
 def notebook(cells):
@@ -38,194 +32,243 @@ def write(name, cells):
     NOTEBOOKS.mkdir(parents=True, exist_ok=True)
     path = NOTEBOOKS / name
     path.write_text(json.dumps(notebook(cells), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print("wrote", path.relative_to(ROOT.parent.parent))
+    print("wrote", path.name)
+
+
+BOOTSTRAP = """import json
+import os
+from pathlib import Path
+
+working = Path.cwd()
+repo_root = next((p for p in (working, *working.parents)
+                  if (p / "analysis/rq3_modeling/reports/data_audit.json").is_file()), None)
+if repo_root is None:
+    raise FileNotFoundError("저장소 루트에서 E0 data_audit.json을 찾지 못했습니다.")
+rq3_root = repo_root / "analysis/rq3_modeling"
+reports = rq3_root / "reports"
+audit = json.loads((reports / "data_audit.json").read_text(encoding="utf-8"))
+"""
 
 
 def main():
-    bootstrap = code("""from pathlib import Path
-import json
-
-working = Path.cwd()
-repo_root = next((p for p in (working, *working.parents)
-                  if (p / "analysis/rq3_modeling/reports/data_audit.json").is_file()), None)
-if repo_root is None:
-    raise FileNotFoundError("저장소 루트와 E0 data_audit.json을 찾지 못했습니다.")
-rq3_root = repo_root / "analysis/rq3_modeling"
-""")
     write("00_environment_and_plan.ipynb", [
-        markdown("""# RQ3 E0 | 환경과 실행 계획
+        markdown("""# RQ3 E0 | 환경, 출처와 단계 계획
 
 ## 연구 질문
 
-투구 전 맥락에 2D 포즈의 자세·움직임·실제 PKH→FS 시간을 추가하면, 한 번도 보지 못한 경기의 13-zone 위치 예측이 개선되는가? 이 노트북은 모델 선택과 실험 전에 자료 버전, 고정 split, 누수 경계를 확인합니다.
+투구 전 맥락에 2D 포즈의 자세·움직임·실제 PKH→FS 시간을 추가하면, 새 경기의 13-zone 위치 예측이 개선되는가? 이 노트북은 모델 실행 전에 고정 split, 원자료 계보, FS cutoff, 누수 계약을 확인합니다.
 
-## 입력과 이 노트북의 목적
+## E0 결정
 
-- 대상: Gerrit Cole, 2022–2023 FF, 기대 feature cohort 1,622투구 / 66경기.
-- Train만 현재 ZIP에서 확인할 수 있습니다. Validation/Test 고정 manifest가 없으면 단계 E0에서 중단합니다.
-- cutoff는 검출 FS까지인 회고적 관측입니다. FS 검출은 전체 클립의 BR* 정보를 참조합니다.
-- 여기서는 source audit 요약과 환경만 읽습니다. 모델을 fit하거나 점수·예측을 만들지 않습니다.
+- 사용자 확정 split v1: Train 43경기/1,040투구, Validation 10/249, Test 13/333.
+- 분석 cutoff: 원래 PKH 이벤트부터 전체 영상에서 검출한 FS까지. 이벤트 위치는 회고적 메타데이터이며 pose 값은 FS에서 자른 뒤 per-pitch로 다시 구성합니다.
+- FS 없음: Train 28, Validation 38, Test 12 pitch. 해당 투구는 FS cutoff 분석에서만 데이터 가용성 기준으로 제외됩니다.
+- Test target 값은 읽거나 support를 계산하지 않았습니다.
 
-## 실행 조건
+## 현재 단계
 
-보고서는 저장소의 `analysis/rq3_modeling/reports/`에 있습니다. 원본 파일을 다시 감사하려면 `TIMESERIES_RQ3_DELIVERY` 및 `TIMESERIES_RQ3_SPLIT_ARCHIVE` 환경 변수를 설정하고, README의 E0 audit 명령을 실행하세요. 현재 고정 split 누락으로 E1 이후 실험은 닫혀 있습니다.
+E0 데이터와 prefix 계약은 독립 검토를 통과했습니다. E1 B0–B3는 별도 `02_baselines.ipynb`에서 Train/Validation으로 실행합니다. 이 노트북은 예측·모델 fit·Validation score·Test score를 만들지 않습니다.
+
+원본을 다시 감사할 때 `TIMESERIES_RQ3_DELIVERY`, `TIMESERIES_RQ3_SPLIT_DIRECTORY`, `TIMESERIES_RQ3_SPLIT_ARCHIVE` 경로 환경 변수를 설정하고 README의 `run_fixed_e0_audit.py` 명령을 사용합니다.
 """),
-        code("""from pathlib import Path
-import json
+        code(BOOTSTRAP + """
 import platform
 import sys
 
-working = Path.cwd()
-repo_root = next((p for p in (working, *working.parents)
-                  if (p / "analysis/rq3_modeling/reports/data_audit.json").is_file()), None)
-if repo_root is None:
-    raise FileNotFoundError("저장소 루트와 analysis/rq3_modeling/reports/data_audit.json을 찾지 못했습니다.")
-rq3_root = repo_root / "analysis/rq3_modeling"
-audit = json.loads((rq3_root / "reports/data_audit.json").read_text(encoding="utf-8"))
-
 print("Python:", sys.version.split()[0])
 print("Platform:", platform.platform())
-print("Audit status:", audit["audit_status"])
+print("Branch:", audit["execution"]["git_branch"])
+print("E0 status:", audit["audit_status"])
 print("E0 passed:", audit["e0_passed"])
-print("Primary target: 13-zone Savant raw zones 1–9, 11–14 -> zone_id 0–12")
-print("Cutoff: detected FS, retrospective")
-print("Test predictions created:", audit["split_evidence"]["test"]["predictions_or_scores_created"])
+print("Model fits in the read-only E0 audit:", audit["model_fits"])
+print("Validation scores in the read-only E0 audit:", audit["validation_scores"])
+print("Test predictions:", audit["test_predictions"])
+print("Test target values parsed:", audit["test_target_values_parsed"])
+e1_path = reports / "e1_summary.json"
+if e1_path.is_file():
+    e1 = json.loads(e1_path.read_text(encoding="utf-8"))
+    print("E1 status:", e1["status"], "completed fits:", e1["completed_model_target_input_fits"])
+    print("E1 Test predictions:", e1["test_predictions"])
 """),
-        code("""registry_path = rq3_root / "reports/experiment_registry.csv"
-with registry_path.open(encoding="utf-8", newline="") as source:
-    rows = list(__import__("csv").DictReader(source))
-blocked = sum(row["status"] == "BLOCKED_MISSING_DATA" for row in rows)
-not_implemented = sum(row["implementation_status"] == "NOT_IMPLEMENTED" for row in rows)
-attempts = sum(int(row["attempt_count"]) for row in rows)
-print(f"Model registry: {len(rows)} entries; blocked={blocked}; not implemented={not_implemented}; attempts={attempts}")
-print("No experiment stage after E0 is run in this notebook.")
+        code("""import csv
+
+with (reports / "experiment_registry.csv").open(encoding="utf-8", newline="") as source:
+    registry = list(csv.DictReader(source))
+print(f"Registry: {len(registry)} candidates; all are NOT_IMPLEMENTED with 0 attempts.")
+print("Current state:", {state: sum(row["status"] == state for row in registry)
+                          for state in sorted({row["status"] for row in registry})})
+print("E1 begins only after independent review of this E0 evidence.")
 """),
     ])
 
     write("01_data_split_qc.ipynb", [
-        markdown("""# RQ3 E0 | 데이터·split·QC
+        markdown("""# RQ3 E0 | Split, 라벨과 prefix QC
 
-## 질문과 감사 기준
+## 체크할 내용
 
-고정 `game_pk` split이 43/10/13경기, 1,040/249/333투구로 서로 분리되는가? Zone 라벨이 13개 값으로 올바르게 매핑되는가? 각 PKH/FS 이벤트가 원래 프레임과 시각에 대응하는가? 이 단계에서는 라벨을 Train 감사에만 사용하고, 모델 점수를 만들지 않습니다.
+고정 game split이 사용자 결정과 일치하는지, PKH/FS 이벤트가 source frame/time에 매핑되는지, FS 이후 데이터 변화가 prefix 값·mask·normalization에 영향을 주지 않는지 확인합니다. Test는 membership, event, source ID만 확인합니다. Test target 값과 class support는 읽지 않았습니다.
 
-## 현재 확인된 범위
+## 범위
 
-받은 archive에는 Train manifest만 있습니다. 모든 1,040 Train pitch가 candidate v2의 labels, events, pose, unsmoothed geometry ID와 연결됐습니다. FS는 28개 Train pitch에서 검출 값이 없었습니다. Validation/Test manifest가 빠져 E0 gate는 차단 상태입니다.
-
-## 해석
-
-아래 그래프는 Train target support와 이벤트 검출 자료의 QA만 보여 줍니다. 이는 모델 성능, validation 성능 또는 test 결과가 아닙니다. E0 전제 자료가 채워질 때까지 다음 실험 단계로 진행하지 않습니다.
+- Train/Validation target은 zone mapping과 eligible class support 확인에 사용합니다.
+- Test manifest는 ID membership 열만 읽습니다. Test target 열 및 `zone_support_v1.csv`는 파싱하지 않습니다.
+- 현존 `frame_keep`, `xy_unsmoothed`, `pose.A`, all-data feature 배열과 game-level scale은 모델 입력에 쓰지 않습니다.
+- 아래 그림은 데이터 QC입니다. 모델 성능이나 예측 결과가 아닙니다.
 """),
-        bootstrap,
-        code("""import csv
-import json
-
-reports = rq3_root / "reports"
-audit = json.loads((reports / "data_audit.json").read_text(encoding="utf-8"))
-train = audit["split_evidence"]["train"]
-cutoff = audit["source_schema"]["train_event_cutoff_mapping"]
-print("E0:", audit["audit_status"])
-print("Train:", train["pitches"], "pitches /", train["games"], "games")
-source_schema = audit["source_schema"]
-print("Feature cohort ID intersection:", source_schema["feature_cohort_2022_2023_ff_ids"],
-      "pitches /", source_schema["feature_cohort_2022_2023_ff_games"], "games")
-print("Season counts:", train["season_counts"])
-print("13-zone map matches:", train["expected_zone_mapping_matches"], "/", train["pitches"])
-print("Train target support (zone_id):", train["zone_support"])
-print("Recorded inside/outside support:", train["inside_outside_support"])
-print("PKH source frame matches:", cutoff["pkh_frame_match"], "/", cutoff["pkh_frame_checked"])
-print("FS source frame matches:", cutoff["fs_frame_match"], "/", cutoff["fs_frame_checked"])
-print("Train pitches with missing FS:", cutoff["fs_missing"])
-print("Missing fixed manifests:", audit["split_evidence"]["missing_required_heldout_manifests"])
-print("No per-zone Validation/Test support or score was computed.")
+        code(BOOTSTRAP + """
+split = audit["split_evidence"]
+prefix = audit["prefix_reconstruction"]
+print("Split counts:", split["split_counts"])
+print("Total:", split["total_pitches"], "pitches /", split["total_games"], "games")
+print("Pitch overlap:", split["pitch_uid_overlap_counts"])
+print("Video overlap:", split["video_id_overlap_counts"])
+print("Game overlap:", split["game_overlap_counts"])
+print("ZIP Train bytes match:", split["zip_train_bytes_match"])
+print("Approved source hashes match:", split["approved_input_hashes_match"])
+print("FS available:", prefix["prefix_ready_by_split"])
+print("FS missing:", prefix["fs_missing_by_split"])
+print("Post-FS mutation invariance checks:", prefix["post_fs_perturbation_invariance_tests_passed"],
+      "passed; failures:", prefix["post_fs_perturbation_invariance_failures"])
+print("Test target values parsed:", audit["test_target_values_parsed"])
+print("Prefix QC:", {name: prefix["per_split_counts"][name] for name in ("train", "validation", "test")})
 """),
         code("""import csv
-from pathlib import Path
-import matplotlib.pyplot as plt
 from IPython.display import display
 
-reports = rq3_root / "reports"
-figure_dir = reports / "figures"
-figure_dir.mkdir(parents=True, exist_ok=True)
 with (reports / "split_support.csv").open(encoding="utf-8", newline="") as source:
     support = list(csv.DictReader(source))
-zone_rows = [row for row in support if row["target"] == "13_zone"]
-raw_zones = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14]
-zone_rows.sort(key=lambda row: int(row["zone_id"]))
-counts = [int(row["pitches"]) for row in zone_rows]
-
-fig, ax = plt.subplots(figsize=(10, 4.2))
-bars = ax.bar([str(zone) for zone in raw_zones], counts, color="#2864a5")
-ax.bar_label(bars, padding=2, fontsize=8)
-ax.set(title="Train only: Savant 13-zone label support", xlabel="Raw zone", ylabel="Pitch count")
-ax.grid(axis="y", alpha=0.2)
-fig.tight_layout()
-fig.savefig(figure_dir / "train_zone_support.png", dpi=160, bbox_inches="tight")
-display(fig)
-plt.close(fig)
-print("Saved reports/figures/train_zone_support.png; this plot uses Train targets only. Non-Train targets were not tabulated.")
+with (reports / "prefix_qc_by_split.csv").open(encoding="utf-8", newline="") as source:
+    qc = list(csv.DictReader(source))
+display(support)
+display(qc)
+print("Test target support is intentionally absent from split_support.csv.")
 """),
-        code("""import json
-import matplotlib.pyplot as plt
+        code("""import matplotlib.pyplot as plt
 from IPython.display import display
 
-audit = json.loads((rq3_root / "reports/data_audit.json").read_text(encoding="utf-8"))
-cutoff = audit["source_schema"]["train_event_cutoff_mapping"]
-present = cutoff["fs_coverage_train"]
-missing = cutoff["fs_missing"]
-pkh = cutoff["pkh_frame_checked"]
+import csv
 
-fig, ax = plt.subplots(figsize=(7.2, 3.8))
-labels = ["PKH mapped", "FS mapped", "FS missing"]
-values = [pkh, present, missing]
-colors = ["#2864a5", "#2d8a66", "#c45656"]
-bars = ax.bar(labels, values, color=colors)
-ax.bar_label(bars, padding=3)
-ax.set(title="Train only: event-frame audit (not model coverage)", ylabel="Pitch count")
-ax.grid(axis="y", alpha=0.2)
+with (reports / "split_support.csv").open(encoding="utf-8", newline="") as source:
+    support = list(csv.DictReader(source))
+zone = [row for row in support if row["target"] == "13_zone"]
+zone.sort(key=lambda row: int(row["zone_id"]))
+raw_zones = [value + (1 if value < 9 else 2) for value in range(13)]
+train_counts = [int(next(row["pitches"] for row in zone if row["split"] == "train" and int(row["zone_id"]) == z)) for z in range(13)]
+validation_counts = [int(next(row["pitches"] for row in zone if row["split"] == "validation" and int(row["zone_id"]) == z)) for z in range(13)]
+positions = list(range(len(raw_zones)))
+fig, ax = plt.subplots(figsize=(10, 4.4))
+ax.bar([value - .18 for value in positions], train_counts, width=.36, color="#2864a5", label="Train")
+ax.bar([value + .18 for value in positions], validation_counts, width=.36, color="#52a67a", label="Validation")
+ax.set_xticks(positions, [str(value) for value in raw_zones])
+ax.legend(frameon=False)
+ax.set(title="FS eligible 13-zone support: Train and Validation", xlabel="Savant raw zone", ylabel="Pitch count")
+ax.grid(axis="y", alpha=.2)
 fig.tight_layout()
-fig.savefig(rq3_root / "reports/figures/train_event_coverage.png", dpi=160, bbox_inches="tight")
+fig.savefig(reports / "figures/eligible_train_validation_zone_support.png", dpi=160, bbox_inches="tight")
 display(fig)
 plt.close(fig)
-print("Event mapping is exact for available source frames; the missing-FS count is reported separately.")
+print("Only Train/Validation targets are shown; Test labels are not loaded.")
 """),
-        markdown("""## 누수·표현 한계
+        code("""import matplotlib.pyplot as plt
+from IPython.display import display
+import csv
 
-- `game_pk`, pitch/video ID, zone/outcome 변수는 model X에 금지됩니다.
-- Context는 pre-pitch allowlist만 허용합니다. 실제 소스 컬럼 중 제공되지 않은 맥락은 보고서에 따로 기록했습니다.
-- 13개 velocity/angular-velocity 채널은 `np.gradient` 계열로 FS 뒤 샘플을 참조할 수 있습니다. 향후 모델 입력에서는 제거하거나 cutoff prefix 안에서 재계산해야 합니다.
-- Feature dictionary는 직접적인 `available_at`, `fit_scope`, event, mask 메타데이터를 제공하지만 recursive lineage를 증명하지 않습니다. DTW template는 아직 만들지 않았습니다.
-- FS 검출은 전체 클립을 참고한 회고적 이벤트입니다. 온라인/실시간 예측으로 해석하지 않습니다.
+with (reports / "prefix_qc_by_split.csv").open(encoding="utf-8", newline="") as source:
+    qc = list(csv.DictReader(source))
+fig, ax = plt.subplots(figsize=(7.5, 4))
+x = range(len(qc))
+ax.bar([i - .18 for i in x], [int(row["fs_prefix_ready"]) for row in qc], width=.36, label="FS available", color="#2d8a66")
+ax.bar([i + .18 for i in x], [int(row["fs_missing"]) for row in qc], width=.36, label="FS missing", color="#c45656")
+ax.set_xticks(list(x), [row["split"].title() for row in qc])
+ax.set(title="Event availability by fixed split", ylabel="Pitch count")
+ax.legend(frameon=False)
+ax.grid(axis="y", alpha=.2)
+fig.tight_layout()
+fig.savefig(reports / "figures/fs_prefix_coverage_by_split.png", dpi=160, bbox_inches="tight")
+display(fig)
+plt.close(fig)
+print("The Test bars use event availability metadata only, not targets.")
+"""),
+        code("""import matplotlib.pyplot as plt
+from IPython.display import display
+
+shift = audit["prefix_reconstruction"]["event_boundary_shift_sensitivity_train_validation_only"]
+labels = ["FS − 1 frame", "FS + 1 frame"]
+values = [shift["-1"]["cutoff_frame_normalized_coordinate_mae_median"],
+          shift["1"]["cutoff_frame_normalized_coordinate_mae_median"]]
+fig, ax = plt.subplots(figsize=(6.6, 3.8))
+bars = ax.bar(labels, values, color=["#7b65a8", "#d18a42"])
+ax.bar_label(bars, fmt="%.4f", padding=3)
+ax.set(title="Boundary-shift QC on Train and Validation cutoffs", ylabel="Median endpoint normalized-coordinate MAE")
+ax.grid(axis="y", alpha=.2)
+fig.tight_layout()
+fig.savefig(reports / "figures/fs_boundary_shift_sensitivity.png", dpi=160, bbox_inches="tight")
+display(fig)
+plt.close(fig)
+print("Per-pitch counts:", {key: value["tested_pitch_count"] for key, value in shift.items()})
+"""),
+        code("""import os
+from pathlib import Path
+import sys
+import numpy as np
+import csv
+import matplotlib.pyplot as plt
+from IPython.display import display
+sys.path.insert(0, str(rq3_root / "src"))
+from prefix_data import ROLE_JOINTS, prepare_fs_prefix
+
+delivery_root = Path(os.environ["TIMESERIES_RQ3_DELIVERY"])
+split_directory = Path(os.environ["TIMESERIES_RQ3_SPLIT_DIRECTORY"])
+with (split_directory / "train_manifest_v1.csv").open(encoding="utf-8", newline="") as source:
+    train_ids = sorted(row["video_id"] for row in csv.DictReader(source))
+with (delivery_root / "data/runs/gerrit_cole_v2/s4_events.csv").open(encoding="utf-8", newline="") as source:
+    events_by_video = {row["video_id"]: row for row in csv.DictReader(source)}
+example = next(video_id for video_id in train_ids
+               if video_id in events_by_video and events_by_video[video_id]["fs_idx"])
+event = events_by_video[example]
+with np.load(delivery_root / "data/runs/gerrit_cole_v2/clean" / f"{example}.npz", allow_pickle=False) as clean:
+    pose = prepare_fs_prefix(
+        clean["xy_raw"], clean["sc"], clean["timestamps_sec"], clean["frame_indices"], int(float(event["fs_idx"])),
+        event_pkh_idx=int(float(event["pkh_idx"])),
+        event_onset_idx=int(float(event["onset_idx"])) if event["onset_idx"] else None,
+        resample_method=str(clean["resample_method"].item()),
+        joint_names=clean["joint_names"].astype(str), throws=str(clean["throws"].item()),
+        expected_fs_frame=float(event["fs_frame"]), expected_fs_time_sec=float(event["t_fs"]), fps=float(clean["fps"].item()),
+    )
+start = pose.pkh_idx
+time_ms = (pose.timestamps_sec[start:] - pose.timestamps_sec[start]) * 1000
+selected_joints = {"glove_shoulder": 0, "throw_shoulder": 1, "lead_knee": 8, "lead_ankle": 10}
+fig, axes = plt.subplots(2, 1, figsize=(9, 6), sharex=True)
+for name, joint in selected_joints.items():
+    series = pose.normalized_xy[start:, joint]
+    axes[0].plot(time_ms, series[:, 0], label=name)
+    axes[1].plot(time_ms, series[:, 1], label=name)
+for ax in axes:
+    ax.axvline(0, color="#444", linestyle="--", linewidth=1, label="PKH" if ax is axes[0] else None)
+    ax.axvline((pose.cutoff_time_sec - pose.timestamps_sec[start]) * 1000,
+               color="#c45656", linestyle="--", linewidth=1, label="FS" if ax is axes[0] else None)
+    ax.grid(alpha=.2)
+axes[0].set_ylabel("Normalized x")
+axes[1].set_ylabel("Normalized y")
+axes[1].set_xlabel("Milliseconds since source PKH event")
+axes[0].set_title("One deterministic Train pitch: prefix-rebuilt pose only (target unused)")
+axes[0].legend(ncol=3, frameon=False)
+fig.tight_layout()
+fig.savefig(reports / "figures/prefix_geometry_time_example.png", dpi=160, bbox_inches="tight")
+display(fig)
+plt.close(fig)
+print("Example uses Train membership only; no label or Test data was loaded.")
+"""),
+        markdown("""## 누수 범위와 다음 gate
+
+- source PKH/onset/FS는 handoff에서 retrospective full-clip event metadata로 규정되어 있습니다. 좌표는 detected FS를 포함한 prefix만 사용합니다.
+- prefix helper는 crop 후 confidence filter, spike QC, 시간 제한 short-gap interpolation, prefix-local onset diagnostic, per-pitch stance/PKH torso scale과 PKH pelvis origin을 다시 계산합니다.
+- `game_median`, full-clip `frame_keep`, full-clip imputation, centered smoothing, pose `A`, full-motion features, all-data DTW template는 사용하지 않습니다.
+- Raw keypoint v1 파일 byte comparison은 불가능했습니다. Source manifest SHA-256과 config, source code/log, `xy_raw` schema, decimate/mapping 일치만 확인했습니다.
+- DTW는 아직 구현되지 않았습니다. E3 전에 Train-only template/fit 범위 및 future-mutation 회귀검사를 실제 구현에서 통과해야 합니다.
+- E0 독립 검토 뒤 E1은 B0–B3 Train/Validation 기준을 실행합니다. 이 노트북은 E0 감사 재실행 용도이며 baseline model은 `02_baselines.ipynb`에서 실행합니다.
 """),
     ])
-
-    write("02_baselines.ipynb", [
-        markdown("""# RQ3 E1 | Baseline gate
-
-## 목적
-
-이 노트북은 B0–B3를 학습하지 않습니다. E0가 통과했는지만 표시해 순차 실행 규칙을 지킵니다. 현재 Train manifest만 있고 Validation/Test manifest가 없어 E0가 막혀 있습니다.
-
-## 입력·해석
-
-필요한 입력은 고정된 43/10/13 경기 split과 pre-pitch context 및 detected-FS PKH→FS timing입니다. Gate가 막히면 점수·예측을 만들지 않고 중단합니다. Gate가 풀려도 이 체크 전용 노트북 자체는 baseline 구현을 제공하지 않습니다.
-"""),
-        bootstrap,
-        code("""import json
-
-audit = json.loads((rq3_root / "reports/data_audit.json").read_text(encoding="utf-8"))
-missing = audit["split_evidence"]["missing_required_heldout_manifests"]
-if not audit["e0_passed"]:
-    print("BLOCKED: E0 did not pass; baseline models were not fit.")
-    print("Missing fixed manifests:", missing)
-    print("No probabilities, predictions, metrics, or Test-target analysis were produced.")
-else:
-    print("E0 gate passed, but B0–B3 are not implemented in this audit-only checkout.")
-    print("This notebook still does not fit or select a model.")
-"""),
-    ])
-
 
 if __name__ == "__main__":
     main()

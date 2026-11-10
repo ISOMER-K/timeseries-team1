@@ -1,0 +1,183 @@
+{
+  "bootstrap_interpretation": "exploratory descriptive intervals; validation has been reused; no multiplicity adjustment",
+  "common_validation_games": {
+    "outside": 10,
+    "zone_id": 10
+  },
+  "common_validation_pitches": {
+    "outside": 211,
+    "zone_id": 211
+  },
+  "diagnostic_channel_counts": {
+    "QC_only": 61,
+    "padding_only": 1
+  },
+  "diagnostic_fit_count": 4,
+  "diagnostic_inputs": [
+    "QC_only",
+    "padding_only"
+  ],
+  "e7_frozen_unique_conditions": 22,
+  "game_cluster_bootstrap_replicates_per_row": 10000,
+  "game_cluster_bootstrap_seed": 20261110,
+  "input_hashes": {
+    "default.yaml": "38e3098cb229837a264ef652036ada16ae5e6543aab9ec6938f3cdbb8fa24cc2",
+    "reports/data_audit.json": "98a1e427fee7ef007d604e2418c043333b8d47807a0be8e32ab597f486a90c08",
+    "reports/e1_summary.json": "5907dfafb65dc572f171a7e913a3c932663db4e52f8c0c3f6518da5248aae99d",
+    "reports/e2_input_hashes.json": "887c22b47ceae1b87b122f12d05c974f8b93cc7a7c58158a9ab135ffffc274be",
+    "reports/e2_summary.json": "de06fa42cb3339cee3d21465428ca6383c49874e35127d3aa7777d60fdf47b21",
+    "reports/e3_fit_log.csv": "0f14ed3c6bb50fe22ad2b76ae2307d9079153deb323e459ed7c572eb2ea3d2fd",
+    "reports/e3_input_hashes.json": "09db62d6a1b2e0f63a5e559ae5a2c75b3992829b257d730a0345532060decec5",
+    "reports/e3_metrics.csv": "f99bca3bfadbda3b885820efea6b4459e2fbedde4273711a237a9d4933c6a523",
+    "reports/e3_predictions_validation.csv": "3a07ad51992a039b28cb7132b0a0896c372ed9c406d0e60ce08146884869c790",
+    "reports/e3_repair_amendment.json": "747f6b243e8d2d471d066f55eac6c155895a3f88f10c718ad49478fddfc23a6d",
+    "reports/e3_summary.json": "5bd62df91b76c640eec1117cddc68b4f469b2a70be6d86bc6ad58344d3fa61e4",
+    "reports/e4_fit_log.csv": "157b4324b109573bc56409c3c0bd99e80191d180604779acc9f0b0479b0f71f7",
+    "reports/e4_input_hashes.json": "62fa49a11f286c9cd2f6ca331c15c92a357ebe3822f1febc9d67a7bd61f5e64e",
+    "reports/e4_metrics.csv": "55e604bafc89dd89203a767d044316de11e777e6788eeca962a7b6ec0e02e593",
+    "reports/e4_predictions_validation.csv": "8d40a933789a8a1097942a6a1fd24aeaa0004262b4846ffbe7be3b934e66afd0",
+    "reports/e4_summary.json": "83d1f8713126411553c0d6a0c8b455eeefaf9045a71e2068fb443092ba155827",
+    "reports/e5_fit_log.csv": "905f684ad1931abdaf0e7767e462e2b419dac4c2e83a765ef0d4569dc6c873f6",
+    "reports/e5_input_hashes.json": "cb4ea1af51030817a8aa39d1ab253acd8f267dbb91f7c06fdf445b082388ea8f",
+    "reports/e5_metrics.csv": "0b5dbabce485ead3e054de860993f6ac3409a80c02269dbe6058dafa43e66f49",
+    "reports/e5_predictions_validation.csv": "c5e6e37a4a3468bef5650a416c89dd1994644478d8dd0aa33a47f91845b58df6",
+    "reports/e5_summary.json": "b014de0c3cbbe3cedb0a2ca0b9658fe6fa38eed1466e8f6464a780fd75e442f4",
+    "reports/predictions_validation.csv": "d5c6e5f9953e5bc21a64d6273b5a395839f9032dc108c34653f31e0fb8f24902",
+    "selection_rules.yaml": "7346a59c7d1768b7b64b05dd739e5383d6aff7c0853ecd3dff02c23f5615d635"
+  },
+  "matched_pair_winners_by_target": {
+    "outside": {
+      "P05": {
+        "left_input": "D",
+        "model_id": "Q08",
+        "right_input": "D+",
+        "selection_score_mean_macro_f1": 0.5321897747517059,
+        "stage": "E3"
+      },
+      "P06": {
+        "left_input": "D_matched",
+        "model_id": "Q08",
+        "right_input": "R_time",
+        "selection_score_mean_macro_f1": 0.5243637977301117,
+        "stage": "E4"
+      },
+      "P07": {
+        "left_input": "R_time",
+        "model_id": "Q06",
+        "right_input": "K_time",
+        "selection_score_mean_macro_f1": 0.46222852209257825,
+        "stage": "E5"
+      }
+    },
+    "zone_id": {
+      "P05": {
+        "left_input": "D",
+        "model_id": "Q06",
+        "right_input": "D+",
+        "selection_score_mean_macro_f1": 0.08940137264149121,
+        "stage": "E3"
+      },
+      "P06": {
+        "left_input": "D_matched",
+        "model_id": "Q06",
+        "right_input": "R_time",
+        "selection_score_mean_macro_f1": 0.059997987936436264,
+        "stage": "E4"
+      },
+      "P07": {
+        "left_input": "R_time",
+        "model_id": "Q07",
+        "right_input": "K_time",
+        "selection_score_mean_macro_f1": 0.06582694125852535,
+        "stage": "E5"
+      }
+    }
+  },
+  "numeric_thresholds_preexisting": false,
+  "outputs": {
+    "candidate_rankings": "reports/e6_candidate_rankings.csv",
+    "diagnostics": "reports/e6_diagnostic_metrics.csv",
+    "frozen_candidates": "reports/e6_e7_frozen_candidates.csv",
+    "game_differences": "reports/e6_pair_game_differences.csv",
+    "paired_comparisons": "reports/e6_paired_comparisons.csv",
+    "seed_stability": "reports/e6_seed_stability_metrics.csv"
+  },
+  "paired_comparison_rows": 40,
+  "paired_models_by_group": {
+    "P01": 1,
+    "P02": 1,
+    "P03": 1,
+    "P04": 1,
+    "P05": 10,
+    "P06": 4,
+    "P07": 2
+  },
+  "planned_vs_actual_qc_padding_fits": [
+    4,
+    4
+  ],
+  "planned_vs_actual_seed_stability_refits": [
+    4,
+    4
+  ],
+  "registry_coverage": {
+    "attempt_count": 266,
+    "blocked_count": 0,
+    "blocked_dependency": 0,
+    "blocked_missing_data": 0,
+    "done": 29,
+    "failed": 0,
+    "model_count": 29,
+    "skipped_by_predefined_rule": 0
+  },
+  "required_pair_groups": 7,
+  "runtime_environment": {
+    "platform": "Darwin arm64",
+    "python_version": "3.12.13"
+  },
+  "seed_stability_candidates": {
+    "outside": {
+      "direction_vs_frequency_prior": [
+        "positive",
+        "positive",
+        "positive"
+      ],
+      "same_primary_direction_all_seeds": true,
+      "seeds": [
+        42,
+        20261108,
+        20261109
+      ],
+      "selected_input": "R_no_time",
+      "selected_model": "Q07",
+      "selection_was_posthoc_from_existing_validation": true
+    },
+    "zone_id": {
+      "direction_vs_frequency_prior": [
+        "positive",
+        "positive",
+        "positive"
+      ],
+      "same_primary_direction_all_seeds": true,
+      "seeds": [
+        42,
+        20261108,
+        20261109
+      ],
+      "selected_input": "R_time",
+      "selected_model": "Q07",
+      "selection_was_posthoc_from_existing_validation": true
+    }
+  },
+  "seed_stability_fit_rows": 4,
+  "seed_stability_metric_rows": 6,
+  "seed_stability_refits": 4,
+  "selection_rule_status": "posthoc_operational_freeze_after_validation_inspection",
+  "stage": "E6",
+  "status": "PASSED",
+  "test_metrics": 0,
+  "test_predictions": 0,
+  "test_target_values_parsed": 0,
+  "total_fit_attempts": 266,
+  "validation_previous_inspection_acknowledged": true
+}

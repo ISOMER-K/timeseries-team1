@@ -1,0 +1,25 @@
+{
+  "absolute_objective_difference": 0.0,
+  "independent_solver": {
+    "gradient_norm": 1.145057489147022e-09,
+    "iterations": 15,
+    "name": "SciPy L-BFGS-B",
+    "success": true,
+    "version": "1.18.1"
+  },
+  "l2": 0.03,
+  "max_absolute_probability_difference": 1.6123991586347586e-09,
+  "n_classes": 3,
+  "n_features": 3,
+  "n_rows": 41,
+  "numpy_solver": {
+    "converged": true,
+    "gradient_norm": 3.1025231835001194e-17,
+    "iterations": 5,
+    "name": "reference-class damped Newton"
+  },
+  "python": "3.12.13",
+  "seed": 20261110,
+  "status": "PASSED",
+  "validation_type": "SYNTHETIC — NOT SCIENTIFIC RESULTS"
+}

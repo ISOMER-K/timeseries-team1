@@ -1,0 +1,4 @@
+split,manifest_pitches,fs_missing,fs_prefix_ready,prefix_valid_joint_frames,prefix_joint_frame_slots,prefix_valid_ratio,prefix_interpolated_joint_frames,prefix_interpolated_ratio,stance_scale_count,pkh_scale_count,target_values_read
+train,1040,28,1012,292950,293328,0.9987113402061856,642,0.0021886761577483227,988,24,1040
+validation,249,38,211,61568,61644,0.998767114398806,120,0.0019466614755693985,207,4,249
+test,333,12,321,90110,90240,0.9985593971631206,160,0.0017730496453900709,316,5,0

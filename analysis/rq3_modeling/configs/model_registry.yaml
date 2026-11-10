@@ -117,10 +117,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: accuracy-imbalance sanity check
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E1 implemented and evaluated on Train/Validation only; 4 model-target-input fits attempted; 4 completed."
+  attempt_count: 4
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -136,10 +136,10 @@ models:
   dependencies:
   - numpy
   scientific_purpose: probability prior baseline
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E1 implemented and evaluated on Train/Validation only; 4 model-target-input fits attempted; 4 completed."
+  attempt_count: 4
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -155,10 +155,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: pre-pitch context performance
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E1 implemented and evaluated on Train/Validation only; 6 model-target-input fits attempted; 6 completed."
+  attempt_count: 6
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -174,10 +174,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: timing-only RQ2 signal
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E1 implemented and evaluated on Train/Validation only; 2 model-target-input fits attempted; 2 completed."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -199,10 +199,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: linear, calibrated interpretable baseline
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 26 Train/Validation model-target-input fits attempted; 26 completed; fixed settings, no hyperparameter search."
+  attempt_count: 26
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -224,10 +224,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: sparse regularization
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -249,10 +249,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: regularized linear classifier
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -274,10 +274,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: class means and covariance
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -299,10 +299,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: simple probability assumptions
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -324,10 +324,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: neighbor similarity
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -349,10 +349,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: linear separating margin
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -374,10 +374,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: nonlinear interactions
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -399,10 +399,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: nonlinear tree ensemble
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 26 Train/Validation model-target-input fits attempted; 26 completed; fixed settings, no hyperparameter search."
+  attempt_count: 26
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -424,10 +424,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: randomized tree ensemble
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -449,10 +449,10 @@ models:
   dependencies:
   - lightgbm
   scientific_purpose: regularized boosted trees
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 26 Train/Validation model-target-input fits attempted; 26 completed; fixed settings, no hyperparameter search."
+  attempt_count: 26
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -474,10 +474,10 @@ models:
   dependencies:
   - xgboost
   scientific_purpose: boosted trees comparison
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -499,10 +499,10 @@ models:
   dependencies:
   - catboost
   scientific_purpose: alternative boosted trees
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -524,10 +524,10 @@ models:
   dependencies:
   - scikit-learn
   scientific_purpose: non-sequence neural baseline
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E2 implemented; 2 Train/Validation model-target-input fits attempted; 2 completed; fixed settings, no hyperparameter search."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -545,10 +545,10 @@ models:
   - numpy
   - scikit-learn
   scientific_purpose: sequence similarity baseline
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E3 original fit matrix completed; probability-export repair replay added 4 attempts. See reports/e3_repair_amendment.json."
+  attempt_count: 8
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -567,10 +567,10 @@ models:
   - numpy
   - scikit-learn
   scientific_purpose: functional embedding baseline
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E3 original fit matrix completed; probability-export repair replay added 4 attempts. See reports/e3_repair_amendment.json."
+  attempt_count: 8
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -588,10 +588,10 @@ models:
   dependencies:
   - aeon
   scientific_purpose: discriminative local subsequences
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E3 original fit matrix completed; probability-export repair replay added 4 attempts. See reports/e3_repair_amendment.json."
+  attempt_count: 8
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -610,10 +610,10 @@ models:
   - aeon
   - scikit-learn
   scientific_purpose: non-DL time series benchmark
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E3 original fit matrix completed; probability-export repair replay added 4 attempts. See reports/e3_repair_amendment.json."
+  attempt_count: 8
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -635,10 +635,10 @@ models:
   dependencies:
   - torch
   scientific_purpose: local temporal shape model
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E3 original fit matrix completed; probability-export repair replay added 4 attempts. See reports/e3_repair_amendment.json."
+  attempt_count: 20
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -660,13 +660,13 @@ models:
   dependencies:
   - torch
   scientific_purpose: multi-length temporal patterns
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E1–E6 completed; E6 added 4 Train/Validation-only fixed-seed/QC-padding diagnostic fits. P01–P07 use same-pitch game-cluster bootstrap; Test targets/predictions/metrics remain unused."
+  attempt_count: 36
   seeds: []
   config_path: configs/default.yaml
-  result_path: reports/experiments_long.csv
+  result_path: reports/e6_fit_log.csv
   results: []
 - id: Q07
   name: Small GRU
@@ -685,13 +685,13 @@ models:
   dependencies:
   - torch
   scientific_purpose: ordered sequential state
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E1–E6 completed; E6 added 4 Train/Validation-only fixed-seed/QC-padding diagnostic fits. P01–P07 use same-pitch game-cluster bootstrap; Test targets/predictions/metrics remain unused."
+  attempt_count: 30
   seeds: []
   config_path: configs/default.yaml
-  result_path: reports/experiments_long.csv
+  result_path: reports/e6_fit_log.csv
   results: []
 - id: Q08
   name: Small LSTM
@@ -710,16 +710,16 @@ models:
   dependencies:
   - torch
   scientific_purpose: ordered memory alternative
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E3 original fit matrix completed; probability-export repair replay added 4 attempts. See reports/e3_repair_amendment.json."
+  attempt_count: 14
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
   results: []
 - id: Q09
-  name: InceptionTime Small
+  name: InceptionTime-inspired (single small member)
   family: sequence
   priority: optional
   supported_input_codes:
@@ -732,10 +732,10 @@ models:
   dependencies:
   - torch
   scientific_purpose: multi-scale convolution
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E3 original fit matrix completed; probability-export repair replay added 4 attempts. See reports/e3_repair_amendment.json."
+  attempt_count: 8
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -757,10 +757,10 @@ models:
   dependencies:
   - torch
   scientific_purpose: cross-time attention in low-data regime
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E3 original fit matrix completed; probability-export repair replay added 4 attempts. See reports/e3_repair_amendment.json."
+  attempt_count: 8
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv
@@ -777,10 +777,10 @@ models:
   dependencies:
   - torch
   scientific_purpose: anatomical skeleton connectivity plus temporal dynamics
-  status: BLOCKED_MISSING_DATA
-  implementation_status: NOT_IMPLEMENTED
-  status_reason: "Fixed E0 split is incomplete: the received v1 archive has train_manifest_v1.csv only; validation and test manifests are missing. No model was implemented or attempted because E0 did not pass."
-  attempt_count: 0
+  status: DONE
+  implementation_status: IMPLEMENTED
+  status_reason: "E5 attempted 2/2 fixed Train/Validation fits on the common FS-prefix cohort. Q11 used the fixed K_time role-joint graph, symmetric adjacency, self-loops and masked nodes. No Test targets, predictions or metrics were used."
+  attempt_count: 2
   seeds: []
   config_path: configs/default.yaml
   result_path: reports/experiments_long.csv

@@ -1,0 +1,196 @@
+{
+  "archived_frozen_candidates_sha256": "4c2e21f0431cf70a03dfc353d1cccb3e57b8a983ee0a09d41313c854575fff5d",
+  "correction": "Recompute E6 selection from unchanged Validation prediction artifacts; add all candidate_track_winners and paired members; set fit_config_hash from deterministic fixed contracts, excluding observed losses and validation outcomes; rebuild and independently review the lock before any Test evaluation.",
+  "prior_frozen_candidate_count": 18,
+  "prior_frozen_candidates_path": "reports/e6_e7_frozen_candidates_pre_amendment.csv",
+  "prior_frozen_candidates_sha256": "4c2e21f0431cf70a03dfc353d1cccb3e57b8a983ee0a09d41313c854575fff5d",
+  "prior_frozen_conditions": [
+    {
+      "fit_config_hash": "",
+      "input_code": "NONE",
+      "model_id": "B1",
+      "roles": "frequency_prior_baseline",
+      "stage": "E1",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "",
+      "input_code": "C",
+      "model_id": "B2",
+      "roles": "context_only_baseline",
+      "stage": "E1",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "",
+      "input_code": "C+U+T_geometry",
+      "model_id": "T05",
+      "roles": "tabular_track_winner",
+      "stage": "E2",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "ad5caa55f6bb8d6778dca52a4ff88936f620d80dc254011565824a193e36ac85",
+      "input_code": "D",
+      "model_id": "Q06",
+      "roles": "P05_left",
+      "stage": "E3",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "267a3f580d1f8ab2c88b9902e6fbb7e4ae100e40eba2c4ff64c110c7fb8c6efe",
+      "input_code": "D+",
+      "model_id": "Q06",
+      "roles": "P05_right",
+      "stage": "E3",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "6290092797307542e823788b77ae566fc2ed0777074460b6745c1864814b9406",
+      "input_code": "D_matched",
+      "model_id": "Q06",
+      "roles": "P06_left",
+      "stage": "E4",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "a1130149ac8d5ace804d9cf747441f0786bb683f63d8407760e49e3adb7d7c8f",
+      "input_code": "R_time",
+      "model_id": "Q06",
+      "roles": "P06_right",
+      "stage": "E4",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "12dd7483341aa0cb07c19dc6064b85ac61ba30f753475b02fc629df2b559ca74",
+      "input_code": "R_time",
+      "model_id": "Q07",
+      "roles": "P07_left",
+      "stage": "E5",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "2493ff020721f38fc00e0c878d67c0ac7e8110105b3a7315734ca3b2be9d3795",
+      "input_code": "K_time",
+      "model_id": "Q07",
+      "roles": "P07_right",
+      "stage": "E5",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "",
+      "input_code": "NONE",
+      "model_id": "B1",
+      "roles": "frequency_prior_baseline",
+      "stage": "E1",
+      "target": "outside"
+    },
+    {
+      "fit_config_hash": "",
+      "input_code": "C",
+      "model_id": "B2",
+      "roles": "context_only_baseline",
+      "stage": "E1",
+      "target": "outside"
+    },
+    {
+      "fit_config_hash": "",
+      "input_code": "C+U+T_geometry",
+      "model_id": "T13",
+      "roles": "tabular_track_winner",
+      "stage": "E2",
+      "target": "outside"
+    },
+    {
+      "fit_config_hash": "fb68cb46507dfe1904f93cc73bd2fb9ac3f2d1ecce118d8fa886d707e963757a",
+      "input_code": "D",
+      "model_id": "Q08",
+      "roles": "P05_left",
+      "stage": "E3",
+      "target": "outside"
+    },
+    {
+      "fit_config_hash": "49687d062b99e1409bd2a9b5be516ad5a3920c808af07f8f855d759783cf075c",
+      "input_code": "D+",
+      "model_id": "Q08",
+      "roles": "P05_right",
+      "stage": "E3",
+      "target": "outside"
+    },
+    {
+      "fit_config_hash": "e3fd4b5cad4dfeaaab3974ee024f41a5e35ba8d7006771aa4aa9ca5a733afaec",
+      "input_code": "D_matched",
+      "model_id": "Q08",
+      "roles": "P06_left",
+      "stage": "E4",
+      "target": "outside"
+    },
+    {
+      "fit_config_hash": "b47d1a95de4644fb877cb6905d4ce144544105b8af2ca519ece125074bd426e7",
+      "input_code": "R_time",
+      "model_id": "Q08",
+      "roles": "P06_right",
+      "stage": "E4",
+      "target": "outside"
+    },
+    {
+      "fit_config_hash": "82fda91c031010f6249f1ae54ec1a834df7a192fba9ad3ce531cc5e56d8560c5",
+      "input_code": "R_time",
+      "model_id": "Q06",
+      "roles": "P07_left",
+      "stage": "E5",
+      "target": "outside"
+    },
+    {
+      "fit_config_hash": "ed5644c12f4d2235309eb38c567f5e15bd290492420bd310495578bf71e5a60d",
+      "input_code": "K_time",
+      "model_id": "Q06",
+      "roles": "P07_right",
+      "stage": "E5",
+      "target": "outside"
+    }
+  ],
+  "prior_lock_file_sha256": "776eddbe1365b47f954356ee2ed255c1bbaf1aa7a92e754aef10631d9584bcb3",
+  "prior_lock_sha256": "6ae0cf0d7e54ef556de75508d55aac9debf481a69d4fbcd8c7d4892b47017888",
+  "prior_lock_status": "FROZEN_PENDING_INDEPENDENT_REVIEW",
+  "rank1_track_winners_missing_from_prior_frozen_csv": [
+    {
+      "fit_config_hash": "cf5d3bda81d2c7de0d413346a0afb2fab76965c953ba1e5a07fe26e1d0c5d48f",
+      "input_code": "D+",
+      "model_id": "Q04",
+      "stage": "E3",
+      "target": "zone_id",
+      "track": "aligned_sequence_D+"
+    },
+    {
+      "fit_config_hash": "fb822c918cc37bdd4e858f72f1e7c741acbdbd8b80f25c084157d7b6276cd5ae",
+      "input_code": "R_time",
+      "model_id": "Q08",
+      "stage": "E4",
+      "target": "zone_id",
+      "track": "original_time_RK"
+    },
+    {
+      "fit_config_hash": "3bd8c3a008b51935d9d63f07068573ecb811b8d59c02a692f02bb82e6a6aea84",
+      "input_code": "D+",
+      "model_id": "Q09",
+      "stage": "E3",
+      "target": "outside",
+      "track": "aligned_sequence_D+"
+    },
+    {
+      "fit_config_hash": "63aac08ae19e5a6a61052b5bcfd49f741c2d41d3daf040854aeb9e2e495a8939",
+      "input_code": "R_time",
+      "model_id": "Q07",
+      "stage": "E4",
+      "target": "outside",
+      "track": "original_time_RK"
+    }
+  ],
+  "reason": "Independent review found the prior frozen CSV listed 18 conditions but omitted some rank-1 candidates recorded in candidate_track_winners. The lock must include all track winners for each target, both members of each selected matched pair, both baselines, and a deterministic outcome-independent fit_config_hash for every E1–E5 condition.",
+  "recorded_at_utc": "2026-11-10T06:20:13.814193+00:00",
+  "stage": "E6 freeze amendment",
+  "test_labels_read": false,
+  "test_metrics_generated": 0,
+  "test_predictions_generated": 0
+}

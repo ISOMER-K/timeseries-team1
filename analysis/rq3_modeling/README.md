@@ -2,7 +2,7 @@
 
 > **저장 위치:** `analysis/rq3_modeling/README.md`<br>
 > **개발 브랜치:** `cm`<br>
-> **상태:** E0 소스 감사 완료, 고정 Validation/Test manifest 누락으로 `BLOCKED_MISSING_DATA`; 모델 학습·평가 결과 없음
+> **상태:** E0–E6 고정 Validation 실험 완료; E7의 단 한 번의 Test target 평가가 paired-report 오류로 중단됨. 333개 target row를 한 번 읽었고 metric은 파일로 저장하지 않았으며 재평가 금지
 > **진행 원칙:** 로컬 Jupyter Notebook 중심 → 소형 기준 모델 → 표현 통제 실험 → 모델 계열 확장 → 독립 경기 최종 평가 → 로컬 Git commit **(push 금지)**
 
 ## 0. 핵심 요약
@@ -93,7 +93,7 @@ RQ2 인수인계에서 FS→BR*는 중앙값 약 133ms(29.97fps 기준 양 끝 �
 | **C** | Context-only | 투구 전 볼카운트·타석 방향 등 허용된 맥락 | 포즈 없이 어느 정도 예측? |
 | **S** | Static | PKH→FS 구간의 사전에 고정된 한 프레임 (예: 검출 FS 시점)의 관절 자세 | 한 장면만으로 가능한가? |
 | **U** | Unordered | 같은 구간 framewise geometry의 평균·SD·범위·분위수 등 **순서에 의존하지 않는** 요약 | 여러 프레임 관측 자체의 이점? |
-| **T** | Temporal summary | U+각도 순변화/속도 요약/실제 PKH→FS duration 등; **geometry 변화만**과 **timing 추가** 별도 ablation | 움직임과 실제 시간의 추가 가치? |
+| **T** | Temporal summary | U+각도 per-observation 변화 요약; seconds-based rate와 실제 PKH→FS duration은 `T_full`에 별도 추가 | 움직임 변화와 실제 시간의 추가 가치? |
 | **D** | DTW-aligned geometry | **FS까지 제한하고 Train에서 재구성한** 참조로 정렬된 각도·거리 시퀀스 | 동작 형태의 예측력? |
 | **D+** | D + real timing | D와 동일한 geometry에 원래 duration/warp timing 추가 | 정렬 표현에 시간 추가 효과? |
 | **R** | Real-time geometry | 원래 timestamp/delta_t와 함께 각도·거리 순서를 보존한 가변 길이 시퀀스 | 실제 시간축 표현의 이점? |
@@ -102,6 +102,8 @@ RQ2 인수인계에서 FS→BR*는 중앙값 약 133ms(29.97fps 기준 양 끝 �
 **표현 구분:** S/U/T/Q는 시간 정보 수준(단일 프레임/순서 없음/시간 요약/순서 있는 시퀀스), C/D/D+/R/K는 구체적 입력 표현이다. D/D+/R/K는 모두 **Q에 해당할 수 있다.** R/K가 RQ2의 핵심 가설보다 무조건 우월한 표현이라는 뜻이 아니다.
 
 **기본 ablation:** `C`, `C+S`, `C+U`, `C+U+T_geometry`, `C+U+duration`, `C+T_full` / `D`, `D+duration`, `R`, `K` / 각 Q에 `C`를 동일 방식으로 융합하는 버전. Pose-only 대조군도 구성한다. `U+T_geometry`와 `U+duration`을 분리하여 시간 효과와 형태 변화 효과를 구분한다.
+
+**E2 정의:** `T_geometry`는 초 단위 변화율이나 명시적 duration을 넣지 않는 per-observation-step 변화 요약이다. 변화량 합계와 표본 요약은 관측 프레임 수/결측 패턴에 영향 받을 수 있으므로, 완전한 duration 독립성으로 해석하지 않는다. 초 단위 rates와 source duration은 `T_full`에만 포함한다.
 
 ## 6. 연구 실험 E0–E7: 순서와 성공 조건
 
@@ -117,6 +119,8 @@ RQ2 인수인계에서 FS→BR*는 중앙값 약 133ms(29.97fps 기준 양 끝 �
 | **E7** | Frozen selection → Test once | 선정된 소수 대표 모델 + baselines | 고정 Test 13경기 독립 평가, 불확실성 | 선택/설정/해시 봉인 후 1회 실행 |
 
 실험의 시간축 비교는 **동일 데이터를 사용하는 짝지은 비교**를 원칙으로 한다. 똑같은 검증 투구가 없으면 표현 효과를 단정하지 않는다. Test는 E7에서만 열린다.
+
+E7 refit 전에 실행되는 dependency probe는 `selection_lock.json`의 frozen model IDs에서 필요한 estimator libraries를 계산한다. 실행 환경에는 해당 모델 패키지가 설치돼 있어야 하며, 임시 target을 쓴 경우 E2와 E3 package target을 모두 `PYTHONPATH`에 포함한다. 누락된 패키지는 reservation이나 Test feature loading 전에 차단된다.
 
 ### 6.1 전통적 기준 및 모델 후보 (총 29개 registry entry)
 
@@ -160,7 +164,7 @@ RQ2 인수인계에서 FS→BR*는 중앙값 약 133ms(29.97fps 기준 양 끝 �
 | Q06 | Small TCN | 여러 길이의 시간 의존성 | 필수 |
 | Q07 | Small GRU | 시간 순서의 누적 정보 | 필수 |
 | Q08 | Small LSTM | 다른 순환 구조 검증 | 권장 |
-| Q09 | InceptionTime (small) | 다중 시간 scale | 선택 |
+| Q09 | InceptionTime-inspired single small member | 다중 시간 scale | 선택 |
 | Q10 | Transformer Encoder (tiny) | 먼 시점 간 attention; 표본 부족 주의 | 선택 |
 | Q11 | ST-GCN (small) | 관절 연결+시간 관계; 정확한 skeleton mapping 필요 | 선택 |
 
@@ -219,10 +223,10 @@ analysis/rq3_modeling/
 │   ├── 02_baselines.ipynb            # B0–B3
 │   ├── 03_tabular_SUT.ipynb          # T01–T14, C/S/U/T, ablation
 │   ├── 04_sequence_D_Dplus.ipynb     # Q01–Q11 중 해당 모델, D vs D+
-│   ├── 05_real_time_R_K.ipynb       # D vs R, R vs K, padding/time check
-│   ├── 06_validation_compare.ipynb   # 모든 모델/입력 비교, 선정·불확실성
+│   ├── 05_realtime_R.ipynb           # D vs R, R vs K, padding/time check
+│   ├── 06_exploratory_selection.ipynb # Validation 비교, game-bootstrap, freeze
 │   ├── 07_final_test.ipynb           # selection_lock 검증 후 Test 단 한 번
-│   └── 08_research_summary.ipynb     # RQ1→RQ2→RQ3 결론, 한계, 후속 연구
+│   └── 08_research_summary.ipynb     # RQ3 stage status, limitations, E7 failure report
 ├── src/
 │   ├── paths.py, io.py, schemas.py, split.py, targets.py
 │   ├── lineage.py, leakage.py, qc.py, cutoff.py
@@ -246,53 +250,80 @@ analysis/rq3_modeling/
 
 | 단계 | 상태 | 확인된 범위 |
 |---|---|---|
-| E0 | `BLOCKED_MISSING_DATA` | 보관된 Train manifest와 후보 v2 전달본의 스키마·해시·Train ID 연결 및 이벤트 프레임 대응을 감사했다. 고정 Validation/Test manifest와 승인/version 기록은 찾지 못했다. |
-| E1–E7 | `BLOCKED_PREDECESSOR` | E0가 통과하지 않아 baseline, 모델, validation 선택 및 test 평가를 구현·실행하지 않았다. |
-| E8 | `PARTIAL_REPORTING_ONLY` | 출처/데이터 감사, E0 상태 보고, 세 개의 실행된 gate/QC notebook을 준비했다. RQ3 예측 결과는 없다. |
+| E0 | `PASSED` | 사용자 확정 split, source hash/ID join, 이벤트 매핑, Train·Validation target mapping 및 1,544개 prefix post-FS mutation 검사가 통과했다. |
+| E1 | `PASSED` | B0–B3를 Train/Validation에서 실행했다. 16/16 model-target-input 조합 완료, Test 라벨·예측 0. |
+| E2 | `PASSED` | 100/100 T01–T14 fits (78 core); Validation paired comparisons 60; Test 사용 0. |
+| E3 | `PASSED_WITH_AMENDMENT` | Independent review approved 40/40 replay fits; 7,596 valid probability vectors; primary metrics/classes match, 12 log-loss differences ≤1.2655276e-8 within documented 2e-8 posthoc tolerance; Test use 0. |
+| E4 | `PASSED` | 24/24 final conditions; 12 Q05/Q06 mask-corrected replays; same Train/Validation cohort; E3 comparisons revalidated within documented log-loss tolerance; Test use 0. |
+| E5 | `PASSED` | 18 fixed fits; Q06/Q07 R/K time ablation and Q11 K_time; E3 comparisons revalidated within documented log-loss tolerance; Test use 0. |
+| E6 | `PASSED` | 7 paired group sets, 10,000-replicate game-cluster bootstrap, QC/padding-only controls, posthoc 3-seed NN stability; 22 baseline, all-track-winner, and matched-pair conditions frozen. |
+| E7 | `FAILED_AFTER_TARGET_ACCESS_PAIR_ASSEMBLY` | Attempts 1–3 stopped before target access. Attempt 4 passed 118 preflight tests and the frozen-model dependency probe; all 22 frozen conditions completed Train+Validation refit and persisted 7,110 predictions without truth columns. The runner then read the approved 333 Test target rows once and computed 22 candidate metric objects in memory, but failed pairing P05/zone_id because the first D+ candidate was Q04 while the frozen pair winner is Q06. No metric/per-class/confusion/paired/refit-log/summary table was persisted or exposed. The post-target amendment records hashes and counts; rescoring is prohibited. |
+| E8 | `PASSED_REPORTING_ONLY` | Notebook 08 and the final report document E0–E6 Validation evidence plus the E7 failure state. Notebook 08 contains no Test metric values and confirms that no rescore is permitted. |
 
-registry의 29개 후보는 모두 `BLOCKED_MISSING_DATA`, `NOT_IMPLEMENTED`, 시도 0회다. 이는 모델이 구현되거나 시험됐다는 뜻이 아니다. 기록된 미완료 원인은 두 고정 holdout 파일(`validation_manifest_v1.csv`, `test_manifest_v1.csv`)의 부재, split 승인/version 증빙 부재, 이름이 지정된 non-affine 전달본과 후보 전달본 사이의 승인된 동일성 증빙 부재다. 임의 split이나 새 데이터를 만들지 않았다.
+43/10/13 games, 1,040/249/333 pitches, 총 66 games/1,622 pitches를 확인했다. pitch, video, game ID는 split 간 겹치지 않는다. 전부 source `decimate_2`와 12개 role-joint 순서, frame step 2를 확인했다. 감지 FS가 있는 투구는 Train 1,012, Validation 211, Test 321이다. 나머지 78개(28/38/12)는 대체 이벤트를 만들지 않고 FS cutoff 분석에서 제외한다. Train/Validation eligible set에는 13개 zone과 두 inside/outside 값이 모두 있다.
 
-전체 `labels_context.csv`는 코호트 감사와 Train ID 대조를 위해 읽었다. Train 이외 target 값은 집계·기록·사용하지 않았고, Test manifest에 연결한 target 분석, 예측 및 점수는 만들지 않았다. 후보 v2 문서의 `docs/results_README.md:15,62`는 실제 원문에서 `affine_method = none` 및 `A_uncal` 표기를 확인하지만, 이것만으로 그 전달본이 사용자 확인 경로에 있는 승인된 비보정 전달본이라고 판단하지 않았다. 수신 ZIP의 Train manifest ID는 후보 v2 파일에 모두 연결됐으나, 전체 전달본의 승인된 identity가 확인된 것은 아니다.
+후보 v2의 승인 source hashes(`features_scalar.csv`, `labels_context.csv`, `s1_selection.csv`)가 확정 split 기록과 일치하고, dedicated ZIP의 Train manifest 바이트도 split directory와 일치한다. E0에서는 Test manifest membership columns만 읽었으며, Test target values와 Test class support는 읽거나 계산하지 않았다. 이후 E7의 단일 최종 시도에서 승인된 Test target row 333개가 한 번 접근됐다. Train 및 Validation targets는 mapping 검사와 eligible support에만 사용했다.
 
-### 감사된 자료와 해시
+원본 v1 raw keypoint 파일은 candidate delivery에 포함되지 않아 `manifest_ids.csv`에 기록된 per-pitch raw SHA-256과의 bytewise 대조는 못 했다. 후보의 D05/config, s2 source, logs, clean `xy_raw` schema/mapping, `decimate_2` 설정 및 approved source hashes는 내부적으로 일치한다. 다른 재추출본은 사용하지 않았다. 이 제한은 `reports/data_audit.json`에 남겼다.
 
-수신 ZIP SHA-256은 `26a8623fa1e6128e81c1b63cbd51f0651ac12d3a464f666b33e3bbc5e710b91a`, ZIP 내 `train_manifest_v1.csv` SHA-256은 `74bee1012771bdda117179a15efb9d7f82002d7a0c65bdce08031ff5363a9fc5`다. ZIP 및 저장소에서 Validation/Test manifest와 고정 split 승인/version 기록은 발견되지 않았다.
+전체 클립 `frame_keep`, `interpolated`, `xy`, `xy_unsmoothed`, `pose.A`, full-motion features 또는 `L_source=game_median`은 새 prefix 입력에 쓰지 않는다. 원래 PKH/onset/FS 이벤트는 승인된 RQ2 handoff가 정한 회고적 event metadata로 보존하며, pose 값은 FS에서 crop한 뒤 per-pitch로 QC·보간·정규화한다. 1,544개 prefix에서 post-FS 좌표/confidence/timestamp/frame-index를 바꿔도 feature-ready prefix 결과는 전혀 달라지지 않았다. Recursive lineage는 아직 증명되지 않았고 `speed`/`angular_velocity`는 다음 modeling path에서 제거하거나 prefix 안에서 재계산해야 한다.
 
-| 후보 v2 자료 | SHA-256 |
-|---|---|
-| `pose.npz` | `c208c224b453293117fd7cb75311639b69ea3d46b4b1f528c38234c423ad56f5` |
-| `features_ts_nosmooth.npz` | `733e074526742c657a33420cadf38c2293c4ca6c7c0f56d9199d12fbeb8f03f3` |
-| `feature_dictionary.csv` | `31512618fc431f433a77d2b21bef3044ca07cf17196c1939ee86ecf3abe09067` |
-| `s4_events.csv` | `f246c2adee79cf5b1b71bf28187db5203232148649356c24a32fa4715d294c7a` |
-| `labels_context.csv` | `245e800b18631cd3437a1f59f38279a4e498595a2870d6734594291e97328df7` |
-| `docs/results_README.md` | `ca9a31132982134f0d655cee6c8fce35dbac2d3ee84bdeb25f9f337ef70be91d` |
+### 모델 registry와 다음 단계
 
-현재 감사에서 label video ID와 pose/framewise-feature ID를 교집합한 feature cohort는 1,622 pitch / 66 distinct games(`game_pk` 기준)로 계산됐다. Train 고정 manifest는 1,040 pitch / 43 games다. 모든 Train pitch가 labels, events, pose, unsmoothed framewise features의 ID에 연결됐다. Train 13-zone raw label 매핑은 1,040/1,040 일치한다. PKH 원본 프레임·시각 매핑은 1,040/1,040이며, FS 프레임 매핑은 값이 있는 1,012/1,012와 일치하고 28개 Train pitch에는 FS 값이 없다. Validation/Test 수치나 class support는 계산하지 않았다.
+E1–E6 results/status records are in the registry: DONE 29, FAILED 0, BLOCKED_DEPENDENCY 0; total E1–E6 fit attempts: 266. E7 additionally refit the 22 frozen conditions on Train+Validation, but its failure occurred before a refit log could be persisted. The E6 selection lock remains archived and unchanged; the post-access code correction is documented separately.
 
-Feature dictionary 직접 필드는 검토했지만 recursive lineage를 검증할 완전한 의존성 그래프는 없다. 미래 모델링 시 13개 `speed`/`angular_velocity` framewise 그룹은 제외하거나 FS prefix 안에서 causal하게 재계산해야 한다. 현재 코드의 leakage 검사들은 standalone contract helper 범위뿐이며, 실행 모델 pipeline에 연결되지 않았다. `dtw_prefix.py`는 template ID가 Train 범위인지 검사하는 helper이고 실제 DTW 또는 template fitting을 구현하지 않았다.
+### 노트북, 검증과 재실행
 
-### Notebook·검증 기록
+Notebooks `00_environment_and_plan.ipynb` through `06_exploratory_selection.ipynb` ran in fresh Python 3.12 kernels; Notebook 06 shows P01–P07 game-cluster bootstrap intervals, QC/padding controls and seed-stability diagnostics. Notebook 07 was the pre-run gated entrypoint. Notebook 08 executed cleanly after the final E7 failure and reports only Validation evidence, hashes/counts, and the no-rescore status. See `reports/notebook_execution.json`.
 
-현재 생성·실행한 노트북은 `00_environment_and_plan.ipynb`, `01_data_split_qc.ipynb`, `02_baselines.ipynb`다. 마지막 파일은 이름과 달리 gate-only이며 baseline을 구현하지 않았다. 01은 Train-only zone support와 event mapping QA 그림 두 개를 출력한다. E0 차단 상태이므로 03–08은 placeholder로 만들지 않았다. `reports/notebook_execution.json`은 실행 환경·셀 수·오류 수를 기록한다.
+감사·pytest Python은 `numpy`, `pandas`, `PyYAML`, `pytest`가 필요하고 notebook kernel은 `jupyter_client`, `ipykernel`, `matplotlib`, `IPython`이 필요하다. E2 모델 의존성은 `configs/e2_requirements.txt`에 고정돼 있으며 Python 3.12 환경의 임시 target에 설치한다. LightGBM macOS arm64 wheel은 `libomp.dylib` 디렉터리가 필요한 경우 `TIMESERIES_RQ3_OMP_LIBRARY_DIR`로 지정한다. 실행 Python과 target은 `TIMESERIES_RQ3_E2_PYTHON` 및 `TIMESERIES_RQ3_E2_TARGET`로 지정할 수 있다. 결과에는 Python/라이브러리 버전과 lock hash만 기록하며 머신별 경로는 저장하지 않는다. E3 model dependencies are pinned in `configs/e3_requirements.txt`; E4 uses the same isolated model target plus the preinstalled PyTorch runtime.
 
-`nbformat`/`nbclient`은 사용 가능한 환경에서 찾지 못했다. `pip install --target /private/tmp/rq3-notebook-deps nbformat nbclient ipykernel matplotlib` 설치 시도는 PyPI 연결에서 `nodename nor servname provided, or not known` 오류로 실패했다. 대신 설치된 `jupyter_client`의 Python 3.12 환경에서 JSON 노트북 code cell을 새 로컬 kernel로 순차 실행하고, 오류 없이 출력과 그림을 노트북에 저장했다. 전체 E0 검사 24개는 pytest로 통과했다.
+E1의 multinomial logistic은 `scikit-learn`이 모든 확인 환경에 없어서 NumPy damped-Newton으로 구현했다. 목적함수 gradient/Hessian finite-difference 테스트와 별도 SciPy 비교를 수행했다. SciPy L-BFGS-B와 synthetic output 확률 최대 차이는 `1.62e-9`였고 세부값은 `reports/e1_solver_validation.json`에 기록했다. E1 notebook kernel에는 NumPy·Matplotlib·IPython·Jupyter client가 필요하고, pandas/scikit-learn은 E1 model fit에 필요하지 않다. E1은 Train/Validation만 사용하고 통과한 E0 source hashes를 확인한다.
 
-감사·pytest Python 환경에는 Python, `numpy`, `pandas`, `PyYAML`, `pytest`가 필요하다. Notebook runner/kernel 환경에는 `jupyter_client`, `ipykernel`, `matplotlib`, `IPython`이 필요하다. 이번 실행은 서로 다른 환경을 사용했다: 감사·pytest는 Python 3.13.13 (`numpy 2.4.6`, `pandas 2.3.3`, `PyYAML 6.0.3`, `pytest 8.4.2`), 노트북은 Python 3.12.13 (`jupyter_client 8.10.0`, `matplotlib` 설치 환경)이다. `reports/run_manifest.json`과 `reports/notebook_execution.json`에 각각 실행 정보를 기록했다.
-
-저장소 루트에서 재실행하는 명령:
+저장소 루트에서 재실행:
 
 ```bash
-AUDIT_PYTHON="/path/to/python-with-numpy-pandas-pyyaml-pytest"
-NOTEBOOK_PYTHON="/path/to/python-with-jupyter-client-ipykernel-matplotlib-ipython"
-PYTHONPATH=analysis/rq3_modeling/src "$AUDIT_PYTHON" analysis/rq3_modeling/scripts/run_e0_audit.py \
+export TIMESERIES_RQ3_DELIVERY="/path/to/TimeSeriesProject_v2"
+export TIMESERIES_RQ3_SPLIT_DIRECTORY="/path/to/Gerrit_Cole_FF_split_v1"
+export TIMESERIES_RQ3_SPLIT_ARCHIVE="/path/to/Gerrit_Cole_FF_split_v1.zip"
+PYTHONPATH=analysis/rq3_modeling/src /path/to/python-with-numpy-pandas-pyyaml-pytest \
+  analysis/rq3_modeling/scripts/run_fixed_e0_audit.py \
   --delivery-root "$TIMESERIES_RQ3_DELIVERY" \
+  --split-directory "$TIMESERIES_RQ3_SPLIT_DIRECTORY" \
   --split-archive "$TIMESERIES_RQ3_SPLIT_ARCHIVE"
-"$AUDIT_PYTHON" analysis/rq3_modeling/scripts/build_e0_notebooks.py
-"$NOTEBOOK_PYTHON" analysis/rq3_modeling/scripts/execute_e0_notebooks.py --timeout 120
-"$AUDIT_PYTHON" -m pytest analysis/rq3_modeling/tests -q
+PYTHONPATH=analysis/rq3_modeling/src /path/to/python-with-numpy-pandas-pyyaml-pytest \
+  analysis/rq3_modeling/scripts/build_e0_notebooks.py
+TIMESERIES_RQ3_DELIVERY="$TIMESERIES_RQ3_DELIVERY" \
+TIMESERIES_RQ3_SPLIT_DIRECTORY="$TIMESERIES_RQ3_SPLIT_DIRECTORY" \
+  /path/to/python-with-jupyter-client-ipykernel-matplotlib-ipython \
+  analysis/rq3_modeling/scripts/execute_e0_notebooks.py --timeout 120
+PYTHONPATH=analysis/rq3_modeling/src /path/to/python-with-numpy-pandas-pyyaml-pytest \
+  analysis/rq3_modeling/scripts/build_e1_notebook.py
+TIMESERIES_RQ3_DELIVERY="$TIMESERIES_RQ3_DELIVERY" \
+TIMESERIES_RQ3_SPLIT_DIRECTORY="$TIMESERIES_RQ3_SPLIT_DIRECTORY" \
+  /path/to/python-with-numpy-matplotlib-ipython-jupyter-client \
+  analysis/rq3_modeling/scripts/execute_e1_notebook.py --timeout 180
+/path/to/python-with-numpy-pandas-pyyaml-pytest -m pytest analysis/rq3_modeling/tests -q
 ```
 
-`TIMESERIES_RQ3_DELIVERY`는 확인을 위해 감사한 후보 전달본 경로이고 `TIMESERIES_RQ3_SPLIT_ARCHIVE`는 수신 ZIP 경로다. 감사 명령은 read-only source audit이며 모델 학습/예측을 하지 않는다. Validation/Test split과 승인/identity 증빙이 확보되어 E0 전체 gate가 통과하기 전에는 다음 단계 실험을 실행하지 않는다.
+E2 재실행은 E1이 통과한 뒤에만 허용된다. 아래 명령은 pinned 모델 의존성을 저장소 외부의 임시 target에 설치하고 Notebook 03을 새 Python 3.12 kernel로 실행한다. `TIMESERIES_RQ3_OMP_LIBRARY_DIR`은 기존 `libomp.dylib`가 있는 디렉터리를 가리키며, LightGBM이 해당 라이브러리를 이미 찾을 수 있으면 생략할 수 있다.
+
+```bash
+export TIMESERIES_RQ3_E2_PYTHON="${TIMESERIES_RQ3_E2_PYTHON:-$(command -v python3.12)}"
+export TIMESERIES_RQ3_E2_TARGET="${TIMESERIES_RQ3_E2_TARGET:-${TMPDIR:-/tmp}/rq3_e2_packages}"
+# Set this only when the LightGBM wheel needs an OpenMP library directory.
+# export TIMESERIES_RQ3_OMP_LIBRARY_DIR="/path/to/libomp-directory"
+"$TIMESERIES_RQ3_E2_PYTHON" -m pip install --target="$TIMESERIES_RQ3_E2_TARGET" \
+  -r analysis/rq3_modeling/configs/e2_requirements.txt
+export PYTHONPATH="$TIMESERIES_RQ3_E2_TARGET${PYTHONPATH:+:$PYTHONPATH}"
+"$TIMESERIES_RQ3_E2_PYTHON" analysis/rq3_modeling/scripts/build_e2_notebook.py
+"$TIMESERIES_RQ3_E2_PYTHON" analysis/rq3_modeling/scripts/execute_e2_notebook.py \
+  --delivery-root "$TIMESERIES_RQ3_DELIVERY" \
+  --split-directory "$TIMESERIES_RQ3_SPLIT_DIRECTORY" \
+  --package-target "$TIMESERIES_RQ3_E2_TARGET"
+```
+
+E0 audit is read-only against external data and writes only under `analysis/rq3_modeling/`. The report generator records the current branch and candidate/split hashes. It does not fit or predict.
 
 **왜 Notebook + .py 혼합인가?** Notebook은 결과를 바로 눈으로 보고 교수님께 설명하기 좋다. 하지만 모델/전처리 함수를 여러 Notebook 셀에 복붙하면 재현·디버깅·누수 점검이 어려워진다. 공통 코드는 `src/`로 분리하고 Notebook에는 Markdown 설명·설정·실행 호출·표/그림만 배치한다. `.ipynb`는 저장 전 커다란 DataFrame/배열 출력·민감정보·실수로 포함된 Base64 이미지를 점검한다. 짧은 핵심 그림은 저장 가능하되 원시 대용량 결과는 별도 파일에 둔다.
 
@@ -355,16 +386,16 @@ jupyter lab analysis/rq3_modeling/notebooks
 ## 12. 완료 정의(Definition of Done)
 
 - [x] `cm` 로컬 브랜치에서 작업 확인; checkout 전 `main`, clean working tree, local `cm` branch 존재 상태를 기록
-- [ ] 최신 v2 자료 + 전체 43/10/13 split 파일 실제 확인 및 hash 기록
+- [x] 최신 v2 자료 + 전체 43/10/13 split 파일 실제 확인 및 hash 기록 (원본 v1 raw-byte identity는 미검증으로 보고)
 - [x] helper-level QA 테스트 실행: 중복 ID, label mapping, FS prefix, post-FS dependency, pre-pitch context, train-only fitting scope, time/mask, paired comparison
-- [ ] E0–E7 실험 코드와 E0–E6 validation 결과(실행 가능 범위) 및 E7 일회 평가
-- [x] **29개 모델 registry**에 각각 상태·미실행 사유 기재 (모두 `BLOCKED_MISSING_DATA`, 미구현, 시도 0)
-- [ ] 13-zone과 inside/outside의 baseline, per-zone 지표, 원인 분리 ablation 및 CI 출력
+- [x] E0–E8 단계별 Notebook·공통 모듈 구현 및 실행 결과 기록; E7 일회 Test 평가를 시도했으나 target access 후 paired-report 오류로 종료됨
+- [x] **29개 모델 registry**에 상태·사유 기재 (E0–E6; 29 DONE / 0 FAILED / 0 BLOCKED_DEPENDENCY)
+- [x] 13-zone과 inside/outside의 baseline, per-zone 지표, 원인 분리 ablation 및 Validation game-bootstrap CI를 Notebook/보고서에 출력; E7 Test metric은 저장하지 못함
 - [x] E0 그림·표·환경·source hash·직접 feature dictionary metadata·Train QC 제외 사유 저장 (모델 seed와 recursive lineage는 미생성/미검증)
 - [x] README의 실제 실행 방법, 완료/미완료, 결과 해석과 한계 갱신
 - [x] `.ipynb`의 Markdown과 그래프를 사람이 읽을 수 있게 정리하고 전체 code cell 순차 실행 확인
-- [ ] stage 대상 검증(`git diff --cached --stat`), 대용량/raw 데이터 제외
-- [ ] **`cm` 브랜치에 로컬 commit 완료** (`git commit ...`)
+- [x] stage 대상 검증(`git diff --cached --stat`): 206개 경로 모두 `analysis/rq3_modeling/` 아래; raw pose/model artifact 제외
+- [x] **`cm` 브랜치에 로컬 commit 완료**; push, PR, remote 변경 없음
 - [x] **`git push`, PR, remote 변경은 하지 않음**
 
-> **진행 현황 체크:** 체크된 항목은 이번 E0 감사 범위에서 실행·기록된 작업이다. E0가 차단되어 E1 이후의 구현과 성능 결과는 없으며, stage 검토와 local commit은 아직 수행하지 않았다.
+> **진행 현황 체크:** E0–E6 고정 Validation 실험 및 탐색적 selection lock이 완료됐다. E7 시도 1은 header 검사, 시도 2는 E4 fit 계약, 시도 3은 CatBoost 의존성에서 Test target access 전에 중단됐다. 시도 4는 22개 frozen 조건의 refit 및 7,110개 truth 없는 prediction을 저장한 뒤 Test target row 333개를 한 번 읽었으나 P05/zone_id pair 조립에서 실패했다. metric 객체 22개는 메모리에서 계산됐지만 score 값은 노출·저장하지 않았고 metric/refit/pair/summary 보고서도 쓰이지 않았다. 기존 lock/예약/auth/prediction/target-access marker를 보존했고, 재평가는 허용되지 않는다. 고정 selection은 변경하지 않았으며 pair resolver 수정은 synthetic 테스트만 통과했다. Notebook 08은 이 실패 상태만 보고한다. 최종 독립 검토와 전체 pytest(119 passed), staged diff 검토를 통과했다. commit은 `cm` 로컬 브랜치에만 생성했고 원격 변경은 없다.

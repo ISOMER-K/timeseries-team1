@@ -1,0 +1,8 @@
+{
+  "command": "python -m pytest analysis/rq3_modeling/tests -q",
+  "passed": true,
+  "return_code": 0,
+  "stderr": "",
+  "stdout": "........................................................................ [ 61%]\n..............................................                           [100%]\n118 passed in 5.66s\n",
+  "test_targets_opened": false
+}

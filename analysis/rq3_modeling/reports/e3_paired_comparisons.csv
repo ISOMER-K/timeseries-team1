@@ -1,0 +1,21 @@
+stage,model_id,target,left_input,right_input,n_validation_games,mean_game_macro_f1_delta,min_game_macro_f1_delta,max_game_macro_f1_delta,inference_claim
+E3,Q01,zone_id,D,D+,10,0.00015793697979932936,-0.05908706677937446,0.045066045066045064,descriptive only; no inferential test
+E3,Q01,outside,D,D+,10,0.052283902101617284,-0.14289570079043762,0.32323232323232326,descriptive only; no inferential test
+E3,Q02,zone_id,D,D+,10,0.0035698030899269295,-0.026772247360482657,0.05128205128205128,descriptive only; no inferential test
+E3,Q02,outside,D,D+,10,-0.0047194414118027495,-0.34285714285714286,0.13854679802955666,descriptive only; no inferential test
+E3,Q03,zone_id,D,D+,10,-0.007385907077202623,-0.025138260432378084,0.008097165991902834,descriptive only; no inferential test
+E3,Q03,outside,D,D+,10,-0.054147675995502076,-0.14153961980048935,0.038961038961038946,descriptive only; no inferential test
+E3,Q04,zone_id,D,D+,10,0.017362823860799563,-0.05128205128205128,0.057692307692307696,descriptive only; no inferential test
+E3,Q04,outside,D,D+,10,-0.02084149465139016,-0.21010101010101018,0.33333333333333326,descriptive only; no inferential test
+E3,Q05,zone_id,D,D+,10,-0.011416607685957533,-0.0890814313891237,0.05128205128205128,descriptive only; no inferential test
+E3,Q05,outside,D,D+,10,-0.015052411306389749,-0.25,0.1832549634273772,descriptive only; no inferential test
+E3,Q06,zone_id,D,D+,10,-0.02066157774064419,-0.11209087808278091,0.05128205128205128,descriptive only; no inferential test
+E3,Q06,outside,D,D+,10,-0.021654109460681165,-0.25,0.1568181818181818,descriptive only; no inferential test
+E3,Q07,zone_id,D,D+,10,-0.029686430303839207,-0.08846153846153844,0.03671109592162223,descriptive only; no inferential test
+E3,Q07,outside,D,D+,10,0.04903962792065799,-0.14202565521023935,0.29166666666666663,descriptive only; no inferential test
+E3,Q08,zone_id,D,D+,10,-0.008940134777238852,-0.05128205128205128,0.04277758440654368,descriptive only; no inferential test
+E3,Q08,outside,D,D+,10,-0.023134567572229908,-0.1527777777777778,0.08966861598440545,descriptive only; no inferential test
+E3,Q09,zone_id,D,D+,10,0.01815129315129315,-0.038461538461538464,0.05641025641025642,descriptive only; no inferential test
+E3,Q09,outside,D,D+,10,0.1292952587897298,-0.22499999999999998,0.6349206349206349,descriptive only; no inferential test
+E3,Q10,zone_id,D,D+,10,-0.012255812986463136,-0.042735042735042736,0.012718992922612839,descriptive only; no inferential test
+E3,Q10,outside,D,D+,10,-0.03603433283607603,-0.19318181818181818,0.12037037037037035,descriptive only; no inferential test

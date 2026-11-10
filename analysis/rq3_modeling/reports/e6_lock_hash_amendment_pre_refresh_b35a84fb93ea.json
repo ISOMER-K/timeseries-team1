@@ -1,0 +1,21 @@
+{
+  "amendment": "E6 lock code-hash refresh",
+  "b2_context_contract_amendment_sha256": "fa6557e91becdef23e792ab805882a6df563b443f9779c0ca7dcb06022adefd3",
+  "candidate_rows_or_fit_config_hashes_changed": false,
+  "final_model_registry_sha256": "e079907eed813e23d3494d5756594a905aa92c9d311e05ce2ca1618f5c1ed43b",
+  "frozen_candidate_count": 22,
+  "frozen_candidates_sha256": "4b8efa9f40c03409627ce283e203e802af9a82b732236ffddc1369cb5660ba6f",
+  "prior_code_hash_refresh_amendment_path": "reports/e6_lock_hash_amendment_pre_refresh_969316b4e126.json",
+  "prior_code_hash_refresh_amendment_sha256": "969316b4e126e23fed937694a2acf258ae2b19cf8618e6f8b0f22227253868e4",
+  "prior_lock_file_sha256": "6c08f0f38cb5bcdd380fab49bf644e89d1aa71bafb7757b299bc259492f30e80",
+  "prior_lock_path": "reports/selection_lock_pre_code_hash_refresh_1ec7a700611a.json",
+  "prior_lock_payload_sha256": "1ec7a700611a72ad2ba63d520ad8c6bd4d44eb291b2c40cbe166853c77295864",
+  "prior_model_registry_sha256": "e079907eed813e23d3494d5756594a905aa92c9d311e05ce2ca1618f5c1ed43b",
+  "reason": "Refresh all locked source hashes against the final E6 files without changing Validation outcomes or frozen settings.",
+  "superseded_code_hash_refresh_amendment_path": "reports/e6_lock_hash_amendment_pre_b2_context_contract.json",
+  "superseded_code_hash_refresh_amendment_sha256": "1076b0e16745aebf950e1b5dc48aa88b294a8df7f82da99dc17852929c574734",
+  "test_labels_predictions_metrics_accessed": false,
+  "test_metrics": 0,
+  "test_predictions": 0,
+  "validation_scores_or_metrics_changed": false
+}

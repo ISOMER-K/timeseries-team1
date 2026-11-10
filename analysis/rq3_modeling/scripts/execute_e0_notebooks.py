@@ -27,7 +27,6 @@ NOTEBOOKS = ROOT / "notebooks"
 TARGETS = (
     "00_environment_and_plan.ipynb",
     "01_data_split_qc.ipynb",
-    "02_baselines.ipynb",
 )
 
 
@@ -124,6 +123,13 @@ def main():
         client_version = importlib.metadata.version("jupyter_client")
     except importlib.metadata.PackageNotFoundError:
         client_version = None
+    manifest_path = ROOT / "reports/notebook_execution.json"
+    previous = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
+    by_name = {item["notebook"]: item for item in previous.get("notebooks", [])}
+    by_name.update({item["notebook"]: item for item in executed})
+    order = {name: index for index, name in enumerate(("00_environment_and_plan.ipynb", "01_data_split_qc.ipynb", "02_baselines.ipynb"))}
+    run_manifest_path = ROOT / "reports/run_manifest.json"
+    run_manifest = json.loads(run_manifest_path.read_text(encoding="utf-8")) if run_manifest_path.is_file() else {}
     execution_manifest = {
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
         "runner_python": platform.python_version(),
@@ -132,11 +138,14 @@ def main():
         "jupyter_client": client_version,
         "nbclient_available": importlib.util.find_spec("nbclient") is not None,
         "nbformat_available": importlib.util.find_spec("nbformat") is not None,
-        "notebooks": executed,
-        "model_fits": 0,
-        "test_predictions": 0,
+        "notebooks": sorted(by_name.values(), key=lambda item: order.get(item["notebook"], 99)),
+        "model_fits": run_manifest.get("model_fits", 0),
+        "validation_scores": run_manifest.get("validation_scores", 0),
+        "test_predictions": run_manifest.get("test_predictions", 0),
+        "test_target_values_parsed": run_manifest.get("test_target_values_parsed", 0),
+        "e1_status": run_manifest.get("experiment_status"),
     }
-    (ROOT / "reports/notebook_execution.json").write_text(
+    manifest_path.write_text(
         json.dumps(execution_manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )

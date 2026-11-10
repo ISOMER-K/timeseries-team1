@@ -1,0 +1,173 @@
+{
+  "amendment_kind": "E7_PRETARGET_DEPENDENCY_ABORT",
+  "attempt": 3,
+  "attempt_lock_sha256": "a22a17f0c0e3b7cb9157fc530ded66ac7b369f663bb0a1a5b504734558dfc296",
+  "attempt_status": "FAILED_BEFORE_TARGET_ACCESS; missing frozen-model dependency; no Test scores persisted",
+  "authorization1_sha256": "f867c59829476eaf8f5bb0846a0738de37b20712f22b45a9510ef4c80c0dd99f",
+  "authorization2_sha256": "5440e3b9e185a7fa10531b35d76a66e0dbe5c8c3b43e839ca1731a5e7afc3230",
+  "counts": {
+    "in_memory_targetless_conditions": 13,
+    "persisted_test_input_audit_rows": 0,
+    "persisted_test_metric_rows": 0,
+    "persisted_test_paired_metric_rows": 0,
+    "persisted_test_predictions": 0,
+    "persisted_test_refit_log_rows": 0,
+    "persisted_test_summaries": 0,
+    "target_access_markers": 0,
+    "test_target_cells_parsed": 0,
+    "test_target_rows_iterated": 0,
+    "test_target_values_read": 0
+  },
+  "exception_type": "ModuleNotFoundError",
+  "failure_condition": {
+    "input_code": "C+U+T_geometry",
+    "model_id": "T13",
+    "stage": "E2",
+    "target": "outside"
+  },
+  "failure_location": "src/e2_pipeline.py while constructing frozen E2/T13 estimator for target outside",
+  "failure_message": "No module named 'catboost'",
+  "failure_module": "catboost",
+  "failure_stage": "E2._model_spec.T13",
+  "fit_abort_amendment_sha256": "674480071cebb66bf582ef6b2e9c1fe1014049900e768aa636228db0cdd8688e",
+  "header_abort_amendment_sha256": "b103bfad71537a6503bc590115da009c280facfa5f2d68c4078c164f36920f69",
+  "in_memory_targetless_conditions": [
+    {
+      "input_code": "NONE",
+      "model_id": "B1",
+      "stage": "E1",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "C",
+      "model_id": "B2",
+      "stage": "E1",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "C+U+T_geometry",
+      "model_id": "T05",
+      "stage": "E2",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "D+",
+      "model_id": "Q04",
+      "stage": "E3",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "R_time",
+      "model_id": "Q08",
+      "stage": "E4",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "D",
+      "model_id": "Q06",
+      "stage": "E3",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "D+",
+      "model_id": "Q06",
+      "stage": "E3",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "D_matched",
+      "model_id": "Q06",
+      "stage": "E4",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "R_time",
+      "model_id": "Q06",
+      "stage": "E4",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "R_time",
+      "model_id": "Q07",
+      "stage": "E5",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "K_time",
+      "model_id": "Q07",
+      "stage": "E5",
+      "target": "zone_id"
+    },
+    {
+      "input_code": "NONE",
+      "model_id": "B1",
+      "stage": "E1",
+      "target": "outside"
+    },
+    {
+      "input_code": "C",
+      "model_id": "B2",
+      "stage": "E1",
+      "target": "outside"
+    }
+  ],
+  "initial_attempt_lock_sha256": "ada3e51c798e1977eb0fafc9dd33d36481e75f3ee98a0cc19a8bc838c70b7a1a",
+  "initial_reviewed_lock_sha256": "1544261ce4e98ef998954591af34e4aa61a5a1fe01d2b48c9f27169b2895536d",
+  "opened_test_feature_cohorts": [
+    {
+      "feature_fields": [
+        "balls",
+        "strikes",
+        "outs_when_up",
+        "inning",
+        "stand",
+        "p_throws",
+        "inning_topbot"
+      ],
+      "game_count": 13,
+      "input": "E1 allowlisted context",
+      "pitch_count": 333,
+      "source_files": [
+        "data/labels/labels_context.csv"
+      ],
+      "targets_read": false
+    },
+    {
+      "game_count": 13,
+      "input": "E2 detected-FS scalar representation rebuilt from prefix data",
+      "pitch_count": 321,
+      "source_files": [
+        "data/runs/gerrit_cole_v2/s4_events.csv",
+        "data/runs/gerrit_cole_v2/clean/<video_id>.npz"
+      ],
+      "targets_read": false
+    },
+    {
+      "game_count": 13,
+      "input": "E3/E4/E5 detected-FS geometry and realtime prefix representations",
+      "pitch_count": 321,
+      "source_files": [
+        "data/runs/gerrit_cole_v2/s4_events.csv",
+        "data/runs/gerrit_cole_v2/clean/<video_id>.npz"
+      ],
+      "targets_read": false
+    }
+  ],
+  "original_reservation_sha256": "07a8a978b5fa8157817b674e0c883854f36809c9f349779b6e2d854cdcccf6d8",
+  "persisted_test_metrics": false,
+  "persisted_test_paired_metrics": false,
+  "persisted_test_predictions": false,
+  "persisted_test_refit_log": false,
+  "preflight_report_sha256": "ec7975cd46b779d265a36886c1c2f98eeaf437c11ed361fe15e72267ef644f80",
+  "retry1_reservation_sha256": "9830bb6d1c0c40a1710a12e80dbc575902d1da7349ca44e31da36ccbc15578fa",
+  "retry2_reservation_sha256": "0a1ca076206cfac784d887c3614238a3a1af3175c077d2e9731b3acb0226c32c",
+  "retry3_authorized": false,
+  "reviewer_note": "root-independent-review-E6-lock-2026-11-10",
+  "source_selection_lock_file_sha256": "d696771c0d13b861ecca9df93282f1f4a36bc2ebca50a5fd973343cfe22b1609",
+  "source_selection_lock_path": "reports/selection_lock_pre_dependency_abort_recovery.json",
+  "source_selection_lock_sha256": "a22a17f0c0e3b7cb9157fc530ded66ac7b369f663bb0a1a5b504734558dfc296",
+  "test_features_opened": true,
+  "test_labels_or_performance_scores_viewed": false,
+  "test_target_access_marker_created": false,
+  "test_targets_read": false
+}

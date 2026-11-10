@@ -1,0 +1,20 @@
+{
+  "additional_post_lock_source_fixes": [
+    "Refresh all 41 exact lock code hashes after final E6 registry and source state.",
+    "Resolve amendment artifact paths safely when stored with or without the reports/ prefix."
+  ],
+  "amendment": "E6 lock code-hash refresh",
+  "candidate_rows_or_fit_config_hashes_changed": false,
+  "final_model_registry_sha256": "e079907eed813e23d3494d5756594a905aa92c9d311e05ce2ca1618f5c1ed43b",
+  "frozen_candidate_count": 22,
+  "frozen_candidates_sha256": "e133bc5e263bbba87554c1069b4f412cec66ba2f1334ec745b5ab7421d83ed5f",
+  "prior_lock_file_sha256": "67b861fc0e411621dfa9d3f00ec6c258ab661d1a1b9c74480e2c3c305dceacaf",
+  "prior_lock_path": "reports/selection_lock_pre_code_hash_refresh.json",
+  "prior_lock_payload_sha256": "142909a176f5b9ba933048f4927f6b91583c3ec7e6214df22fee9516c7d2e97a",
+  "prior_model_registry_sha256": "c17322de9bf4b5f8c3c7b98fce83d79aaaeb1c08c8c2610f21ed78cf0580bdf5",
+  "reason": "The original lock captured model_registry.yaml before E6 attempt counts were finalized. After E6 completion, report-path resolution and lock-source code were finalized; this refresh records the final hashes. Frozen candidates, Validation outcomes, and Test-access state are unchanged.",
+  "test_labels_predictions_metrics_accessed": false,
+  "test_metrics": 0,
+  "test_predictions": 0,
+  "validation_scores_or_metrics_changed": false
+}
