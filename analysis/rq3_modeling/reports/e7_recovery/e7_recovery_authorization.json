@@ -1,0 +1,32 @@
+{
+  "authorization_status": "APPROVED_FOR_ONE_TECHNICAL_RECOVERY",
+  "authorization_type": "E7_EXISTING_PREDICTION_RECOVERY",
+  "authorization_basis": "Explicit user instruction in this conversation on 2026-11-10 to recover E7 scoring from the existing frozen predictions.",
+  "approved_by": "User, via direct instruction in this conversation",
+  "authorization_scope": "One-time technical scoring of the already persisted and hash-verified E7 predictions against the 333 approved Test pitch labels after the no-label preflight passed.",
+  "target_scope": "labels_context.csv rows joined by pitch_uid for the exact 333 pitches in the hash-verified E7 prediction artifact; read game_pk, zone_source_raw, zone_id, field_status",
+  "recovery_scoring_authorized": true,
+  "authorized_target_rows": 333,
+  "fit_refit_predict_permitted": false,
+  "retry_permitted": false,
+  "model_feature_hyperparameter_changes_permitted": false,
+  "independent_evaluation": false,
+  "original_rescore_permitted": false,
+  "preflight_sha256": "8a534bab15c2f3c17b41f35b45fe6d3ec6c55e93c9f4c17f5f40bb8d7841824b",
+  "prediction_sha256": "312338106d64fbed5bb4f1dac5e8b33f6210404312ba767459bedcd9bec8d995",
+  "selection_lock_file_sha256": "18d84665e4db63ca1dbbdc824f702cb01002cf2c58ca695cebbf26b4ad771204",
+  "selection_lock_payload_sha256": "8c0dc84320e55671a9fe0208a162095dfc8cd02cb7274c2daf6962c6a198bd35",
+  "frozen_candidates_sha256": "4b8efa9f40c03409627ce283e203e802af9a82b732236ffddc1369cb5660ba6f",
+  "test_pitch_game_map_sha256": "bbc3385b6f4f3bf628a52a62dbba6056e3626001ae26e83cc28de0825ef16b72",
+  "fs_prefix_pitch_ids_sha256": "ccf30ee0b54b0385d6376c38403fb19675af1182853306b5e87ae01aaf292865",
+  "failure_amendment_sha256": "2d2ecd15ec1943ce8908b8077a897b1c8db2d0f6ef8236fa85c38c0690e0cf98",
+  "original_target_access_marker_sha256": "7836b2cd684359dfeb2f40a95ca02d7f7e4ae23ecc08e6c304030de7bb5385c1",
+  "scope_restrictions": [
+    "Read the existing prediction and probability values only.",
+    "Do not fit, refit, or create predictions.",
+    "Do not change candidates, features, hyperparameters, or selection.",
+    "Join targets by pitch_uid and verify game_pk; write reports only under reports/e7_recovery/.",
+    "Preserve the original E7 failure amendment, prediction artifact, selection lock, and access marker byte-for-byte.",
+    "Record this as technical recovery, not an independent evaluation."
+  ]
+}

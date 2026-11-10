@@ -2,7 +2,7 @@
 
 > **저장 위치:** `analysis/rq3_modeling/README.md`<br>
 > **개발 브랜치:** `cm`<br>
-> **상태:** E0–E6 고정 Validation 실험 완료; E7의 단 한 번의 Test target 평가가 paired-report 오류로 중단됨. 333개 target row를 한 번 읽었고 metric은 파일로 저장하지 않았으며 재평가 금지
+> **상태:** E0–E6 고정 Validation 실험 완료. 원래 E7 Test 시도는 paired-report 오류로 중단됐다. 기존 targetless prediction을 사용하는 별도 기술 복구는 별도 scoped authorization으로 완료했으며, 원래 amendment의 `rescore_permitted=false`는 그대로 유지한다. 복구 점수는 독립 평가로 취급하지 않는다.
 > **진행 원칙:** 로컬 Jupyter Notebook 중심 → 소형 기준 모델 → 표현 통제 실험 → 모델 계열 확장 → 독립 경기 최종 평가 → 로컬 Git commit **(push 금지)**
 
 ## 0. 핵심 요약
@@ -257,8 +257,11 @@ analysis/rq3_modeling/
 | E4 | `PASSED` | 24/24 final conditions; 12 Q05/Q06 mask-corrected replays; same Train/Validation cohort; E3 comparisons revalidated within documented log-loss tolerance; Test use 0. |
 | E5 | `PASSED` | 18 fixed fits; Q06/Q07 R/K time ablation and Q11 K_time; E3 comparisons revalidated within documented log-loss tolerance; Test use 0. |
 | E6 | `PASSED` | 7 paired group sets, 10,000-replicate game-cluster bootstrap, QC/padding-only controls, posthoc 3-seed NN stability; 22 baseline, all-track-winner, and matched-pair conditions frozen. |
-| E7 | `FAILED_AFTER_TARGET_ACCESS_PAIR_ASSEMBLY` | Attempts 1–3 stopped before target access. Attempt 4 passed 118 preflight tests and the frozen-model dependency probe; all 22 frozen conditions completed Train+Validation refit and persisted 7,110 predictions without truth columns. The runner then read the approved 333 Test target rows once and computed 22 candidate metric objects in memory, but failed pairing P05/zone_id because the first D+ candidate was Q04 while the frozen pair winner is Q06. No metric/per-class/confusion/paired/refit-log/summary table was persisted or exposed. The post-target amendment records hashes and counts; rescoring is prohibited. |
-| E8 | `PASSED_REPORTING_ONLY` | Notebook 08 and the final report document E0–E6 Validation evidence plus the E7 failure state. Notebook 08 contains no Test metric values and confirms that no rescore is permitted. |
+| E7 | `FAILED_AFTER_TARGET_ACCESS_PAIR_ASSEMBLY` | Attempts 1–3 stopped before target access. Attempt 4 passed 118 preflight tests and the frozen-model dependency probe; all 22 frozen conditions completed Train+Validation refit and persisted 7,110 predictions without truth columns. The runner then read the approved 333 Test target rows once and computed 22 candidate metric objects in memory, but failed pairing P05/zone_id because the first D+ candidate was Q04 while the frozen pair winner is Q06. No original E7 metric/per-class/confusion/paired/refit-log/summary table was persisted or exposed. The immutable amendment still says `rescore_permitted=false`. |
+| E7 recovery | `COMPLETED_EXISTING_PREDICTION_TECHNICAL_RECOVERY` | 별도 scoped authorization으로 기존 7,110 predictions만 복구 점수화했다. `e7_metrics.csv`에는 26행(333-pitch E1 context 4행, 공통 321-pitch FS cohort 22행), `e7_confusion_matrices.csv`에는 195행, `e7_paired_comparisons.csv`에는 P05/P06/P07 × 두 target의 6행이 있다. Pair는 동일 321 pitches/13 games에서 10,000회 whole-game bootstrap을 사용했다. fit/refit/new predict는 없었고, 원래 amendment의 `rescore_permitted=false`는 변경하지 않았다. |
+| E8 | `PASSED_REPORTING_ONLY` | Notebook 08은 원래 E7 pairing failure와 별도 technical recovery를 구분해 보고한다. 원래 E7 metric table은 0행이고 recovery metrics는 별도 26행이다. Notebook은 reports만 읽었으며 Test label 원본이나 prediction CSV를 열지 않았다. |
+
+복구 출력은 context-only E1 4개 조건의 full 333-pitch 결과, 모든 22개 frozen condition의 공통 321-pitch FS-prefix 결과(그중 E1 4개는 같은 FS ID로 제한), 그리고 같은 321개 pitch/13경기의 P05/P06/P07 paired bootstrap 6행을 별도로 기록한다. Confusion matrix는 fixed class order의 195행이며 support가 0인 class도 유지한다. 복구는 별도 authorization/access marker를 사용하고, 기존 E7 failure amendment와 `rescore_permitted=false`를 바꾸지 않는다.
 
 43/10/13 games, 1,040/249/333 pitches, 총 66 games/1,622 pitches를 확인했다. pitch, video, game ID는 split 간 겹치지 않는다. 전부 source `decimate_2`와 12개 role-joint 순서, frame step 2를 확인했다. 감지 FS가 있는 투구는 Train 1,012, Validation 211, Test 321이다. 나머지 78개(28/38/12)는 대체 이벤트를 만들지 않고 FS cutoff 분석에서 제외한다. Train/Validation eligible set에는 13개 zone과 두 inside/outside 값이 모두 있다.
 
@@ -270,11 +273,11 @@ analysis/rq3_modeling/
 
 ### 모델 registry와 다음 단계
 
-E1–E6 results/status records are in the registry: DONE 29, FAILED 0, BLOCKED_DEPENDENCY 0; total E1–E6 fit attempts: 266. E7 additionally refit the 22 frozen conditions on Train+Validation, but its failure occurred before a refit log could be persisted. The E6 selection lock remains archived and unchanged; the post-access code correction is documented separately.
+E1–E6 results/status records are in the registry: DONE 29, FAILED 0, BLOCKED_DEPENDENCY 0; total E1–E6 fit attempts: 266. The original E7 run refit the 22 frozen conditions on Train+Validation, but its failure occurred before a refit log could be persisted. The E6 selection lock remains archived and unchanged; the post-access code correction is documented separately. Existing-prediction recovery has a separate authorization/access path and does not revise the original failure amendment.
 
 ### 노트북, 검증과 재실행
 
-Notebooks `00_environment_and_plan.ipynb` through `06_exploratory_selection.ipynb` ran in fresh Python 3.12 kernels; Notebook 06 shows P01–P07 game-cluster bootstrap intervals, QC/padding controls and seed-stability diagnostics. Notebook 07 was the pre-run gated entrypoint. Notebook 08 executed cleanly after the final E7 failure and reports only Validation evidence, hashes/counts, and the no-rescore status. See `reports/notebook_execution.json`.
+Notebooks `00_environment_and_plan.ipynb` through `06_exploratory_selection.ipynb` ran in fresh Python 3.12 kernels; Notebook 06 shows P01–P07 game-cluster bootstrap intervals, QC/padding controls and seed-stability diagnostics. Notebook 07 was the pre-run gated entrypoint. Notebook 08 was rebuilt and executed after the recovery reports were written. It preserves the original failure status and no-rescore flag, reports the separate 26-row recovery metrics and six paired comparisons, and reads reports only. See `reports/notebook_execution.json` and `reports/e8_summary.json`.
 
 감사·pytest Python은 `numpy`, `pandas`, `PyYAML`, `pytest`가 필요하고 notebook kernel은 `jupyter_client`, `ipykernel`, `matplotlib`, `IPython`이 필요하다. E2 모델 의존성은 `configs/e2_requirements.txt`에 고정돼 있으며 Python 3.12 환경의 임시 target에 설치한다. LightGBM macOS arm64 wheel은 `libomp.dylib` 디렉터리가 필요한 경우 `TIMESERIES_RQ3_OMP_LIBRARY_DIR`로 지정한다. 실행 Python과 target은 `TIMESERIES_RQ3_E2_PYTHON` 및 `TIMESERIES_RQ3_E2_TARGET`로 지정할 수 있다. 결과에는 Python/라이브러리 버전과 lock hash만 기록하며 머신별 경로는 저장하지 않는다. E3 model dependencies are pinned in `configs/e3_requirements.txt`; E4 uses the same isolated model target plus the preinstalled PyTorch runtime.
 
@@ -388,9 +391,9 @@ jupyter lab analysis/rq3_modeling/notebooks
 - [x] `cm` 로컬 브랜치에서 작업 확인; checkout 전 `main`, clean working tree, local `cm` branch 존재 상태를 기록
 - [x] 최신 v2 자료 + 전체 43/10/13 split 파일 실제 확인 및 hash 기록 (원본 v1 raw-byte identity는 미검증으로 보고)
 - [x] helper-level QA 테스트 실행: 중복 ID, label mapping, FS prefix, post-FS dependency, pre-pitch context, train-only fitting scope, time/mask, paired comparison
-- [x] E0–E8 단계별 Notebook·공통 모듈 구현 및 실행 결과 기록; E7 일회 Test 평가를 시도했으나 target access 후 paired-report 오류로 종료됨
+- [x] E0–E8 단계별 Notebook·공통 모듈 구현 및 실행 결과 기록; 원래 E7 시도는 pair-report 오류로 끝났고, 별도 authorized recovery와 Notebook 08 reporting을 완료함
 - [x] **29개 모델 registry**에 상태·사유 기재 (E0–E6; 29 DONE / 0 FAILED / 0 BLOCKED_DEPENDENCY)
-- [x] 13-zone과 inside/outside의 baseline, per-zone 지표, 원인 분리 ablation 및 Validation game-bootstrap CI를 Notebook/보고서에 출력; E7 Test metric은 저장하지 못함
+- [x] 13-zone과 inside/outside의 baseline, per-zone 지표, 원인 분리 ablation 및 Validation game-bootstrap CI를 Notebook/보고서에 출력; 원래 E7 metric rows 0을 보존하고 별도 recovery 26 rows를 기록함 (`rescore_permitted=false` 유지)
 - [x] E0 그림·표·환경·source hash·직접 feature dictionary metadata·Train QC 제외 사유 저장 (모델 seed와 recursive lineage는 미생성/미검증)
 - [x] README의 실제 실행 방법, 완료/미완료, 결과 해석과 한계 갱신
 - [x] `.ipynb`의 Markdown과 그래프를 사람이 읽을 수 있게 정리하고 전체 code cell 순차 실행 확인
@@ -398,4 +401,4 @@ jupyter lab analysis/rq3_modeling/notebooks
 - [x] **`cm` 브랜치에 로컬 commit 완료**; push, PR, remote 변경 없음
 - [x] **`git push`, PR, remote 변경은 하지 않음**
 
-> **진행 현황 체크:** E0–E6 고정 Validation 실험 및 탐색적 selection lock이 완료됐다. E7 시도 1은 header 검사, 시도 2는 E4 fit 계약, 시도 3은 CatBoost 의존성에서 Test target access 전에 중단됐다. 시도 4는 22개 frozen 조건의 refit 및 7,110개 truth 없는 prediction을 저장한 뒤 Test target row 333개를 한 번 읽었으나 P05/zone_id pair 조립에서 실패했다. metric 객체 22개는 메모리에서 계산됐지만 score 값은 노출·저장하지 않았고 metric/refit/pair/summary 보고서도 쓰이지 않았다. 기존 lock/예약/auth/prediction/target-access marker를 보존했고, 재평가는 허용되지 않는다. 고정 selection은 변경하지 않았으며 pair resolver 수정은 synthetic 테스트만 통과했다. Notebook 08은 이 실패 상태만 보고한다. 최종 독립 검토와 전체 pytest(119 passed), staged diff 검토를 통과했다. commit은 `cm` 로컬 브랜치에만 생성했고 원격 변경은 없다.
+> **진행 현황 체크:** E0–E6 고정 Validation 실험 및 탐색적 selection lock이 완료됐다. 원래 E7 최종 시도는 22개 frozen 조건의 refit 및 7,110개 truth 없는 prediction을 저장한 뒤 Test target row 333개를 한 번 읽었으나 P05/zone_id에서 Q04/D+가 선택되어 실패했다. 원래 metric table은 저장·노출되지 않았고 amendment의 `rescore_permitted=false`는 유지된다. 이후 별도 scoped authorization으로 기존 prediction 기반 기술 복구를 1회 완료했다. 복구는 26 metrics (full 333 context 4, shared 321 FS 22), 195 confusion rows, 6 same-pitch/game paired comparisons를 생성했으며 새 fit/refit/predict는 하지 않았다. Notebook 08을 재생성·실행해 원래 실패와 별도 복구를 함께 표시한다. E7 original failure와 recovery 결과는 구분해 해석하고, 복구는 독립 평가로 주장하지 않는다. 최종 독립 검토와 전체 pytest(132 passed), staged diff 검토 및 `cm` 로컬 commit은 기존 기록이다. 원격 변경은 없다.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -43,6 +44,34 @@ def main() -> None:
         raise RuntimeError("E8 must preserve the one-time Test-access prohibition")
     if summary["e7"]["persisted_metric_tables"] != 0:
         raise RuntimeError("E8 may not claim a persisted Test metric table")
+    if summary["e7"].get("persisted_metric_rows") != 0:
+        raise RuntimeError("E8 must keep original E7 persisted metric rows at zero")
+
+    recovery_audit_path = REPORTS / "e7_recovery/recovery_audit.json"
+    recovery_audit = _read_json(recovery_audit_path) if recovery_audit_path.is_file() else None
+    recovery_summary = summary.get("e7_recovery", {"status": "NOT_RUN", "metrics_rows": 0, "paired_rows": 0})
+    if recovery_audit is not None:
+        metrics_path = REPORTS / "e7_recovery/e7_metrics.csv"
+        confusion_path = REPORTS / "e7_recovery/e7_confusion_matrices.csv"
+        paired_path = REPORTS / "e7_recovery/e7_paired_comparisons.csv"
+        with metrics_path.open("r", encoding="utf-8-sig", newline="") as source:
+            metric_rows = list(csv.DictReader(source))
+        with paired_path.open("r", encoding="utf-8-sig", newline="") as source:
+            paired_rows = list(csv.DictReader(source))
+        with confusion_path.open("r", encoding="utf-8-sig", newline="") as source:
+            confusion_rows = list(csv.DictReader(source))
+        if recovery_audit.get("original_rescore_permitted") is not False:
+            raise RuntimeError("E8 must preserve the original E7 no-rescore amendment")
+        if recovery_audit.get("independent_evaluation") is not False:
+            raise RuntimeError("E8 must identify E7 recovery as technical rescoring, not an independent evaluation")
+        if (len(metric_rows) != 26 or len(paired_rows) != 6 or len(confusion_rows) != 195 or
+                recovery_summary.get("metrics_rows") != 26 or recovery_summary.get("paired_rows") != 6):
+            raise RuntimeError("E8 recovery summary does not match the persisted recovery reports")
+        if (recovery_summary.get("original_e7_metric_rows_persisted") != 0 or
+                recovery_summary.get("confusion_matrix_rows") != 195):
+            raise RuntimeError("E8 must distinguish original E7 metric rows from separate recovery reports")
+        if recovery_summary.get("original_rescore_permitted") is not False:
+            raise RuntimeError("E8 recovery summary must retain rescore_permitted=false for the original attempt")
 
     manifest = _read_json(MANIFEST) if MANIFEST.is_file() else {}
     by_name = {item["notebook"]: item for item in manifest.get("notebooks", [])}
@@ -58,11 +87,17 @@ def main() -> None:
         "e7_preflight_test_count": amendment["preflight_test_count"],
         "e7_candidate_metric_objects_computed_in_memory": amendment["candidate_metric_objects_computed_in_memory"],
         "e7_test_metric_rows_persisted": 0,
+        "e7_original_metric_rows_persisted": summary["e7"]["persisted_metric_rows"],
         "e7_test_metric_values_exposed": False,
         "e7_rescore_permitted": False,
         "e7_prediction_sha256": amendment["prediction_artifact_sha256"],
         "e7_target_access_marker_sha256": amendment["target_access_marker_sha256"],
-        "e7_notebook_test_access": "Notebook 08 read the failure amendment only; no Test score values were displayed",
+        "e7_notebook_test_access": "Notebook 08 read the failure amendment and recovery reports only; it did not open Test labels or predictions",
+        "e7_recovery_status": recovery_summary.get("status", "NOT_RUN"),
+        "e7_recovery_metrics_rows": recovery_summary.get("metrics_rows", 0),
+        "e7_recovery_paired_rows": recovery_summary.get("paired_rows", 0),
+        "e7_recovery_confusion_matrix_rows": recovery_summary.get("confusion_matrix_rows", 0),
+        "e7_recovery_is_independent_evaluation": False,
         "e8_status": "PASSED_REPORTING_ONLY",
         "e8_notebook_status": "PASSED_CLEAN_EXECUTION",
         "e8_code_cells_executed": cells_executed,
@@ -80,6 +115,10 @@ def main() -> None:
         "target_rows_accessed_once": manifest["e7_test_target_values_parsed"],
         "prediction_rows_persisted": manifest["e7_test_predictions"],
         "metric_rows_persisted": 0,
+        "original_e7_metric_rows_persisted": manifest["e7_original_metric_rows_persisted"],
+        "recovery_metric_rows_persisted": manifest["e7_recovery_metrics_rows"],
+        "recovery_confusion_matrix_rows": manifest["e7_recovery_confusion_matrix_rows"],
+        "recovery_paired_rows": manifest["e7_recovery_paired_rows"],
         "rescore_permitted": False,
     }, ensure_ascii=False, indent=2))
 

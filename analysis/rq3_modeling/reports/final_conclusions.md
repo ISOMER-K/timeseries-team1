@@ -1,4 +1,4 @@
-# RQ3 conclusions (E0–E6 Validation complete; E7 evaluation consumed with no persisted metrics)
+# RQ3 conclusions (E0–E6 Validation complete; original E7 attempt failed; recovery separately gated)
 
 E0 verified the user-confirmed fixed split, source joins and cutoff reconstruction. Candidate source hashes and split manifests match the approved decision. Original v1 raw-keypoint bytes were absent for bytewise comparison; no alternate re-extraction was used.
 
@@ -31,10 +31,31 @@ E5 `PASSED` completed 18/18 fixed fits on the same 1,012 Train and 211 Validatio
 
 E6 `PASSED` completed 40 Validation pair rows across all seven registry comparisons P01–P07, with 10,000 whole-game cluster bootstrap resamples per row over the common 211 pitches/10 games. It also completed 4 Q06 QC-only/padding-only fits and 4 extra-seed refits; the three-seed diagnostics were selected posthoc from existing E5 Validation macro-F1 and remain exploratory. The original README supplied metric/interpretation principles but no numeric threshold or `selection_rules.yaml`; those operational rules were added after prior Validation results were visible, and are not described as preregistered. The resulting E7 candidate lock contains 22 unique model-target-input conditions, including B1/B2 and matched D/D+, D_matched/R_time, and R_time/K_time pairs. E6 did not read Test labels or create Test predictions or metrics.
 
-## E7 one-time Test attempt
+## E7 original one-time Test attempt
 
-The one authorized final attempt refit all 22 frozen conditions on Train+Validation and persisted 7,110 targetless predictions. The prediction artifact contains no truth column. The runner then read the 333 approved Test target rows once and computed candidate metrics in memory, but stopped at P05/zone_id pair assembly because it chose Q04/D+ instead of the Q06 model frozen for that comparison. No metric values were exposed, and no Test metric, per-class, confusion, paired-comparison, refit-log, input-audit, or summary table was persisted. The failure and artifact hashes are recorded in `e7_post_target_failure_amendment.json`; `rescore_permitted=false`.
+The original authorized final attempt refit all 22 frozen conditions on Train+Validation and persisted 7,110 targetless predictions. The prediction artifact contains no truth column. The runner then read the 333 approved Test target rows once and computed candidate metrics in memory, but stopped at P05/zone_id pair assembly: it selected Q04/D+ (the first D+ candidate) instead of the frozen Q06/D versus Q06/D+ pair. No metric values were exposed, and no original E7 Test metric, per-class, confusion, paired-comparison, refit-log, input-audit, or summary table was persisted. The failure and artifact hashes are recorded in `e7_post_target_failure_amendment.json`; its `rescore_permitted=false` value remains unchanged.
 
 The pair resolver was corrected after target access to use the model IDs in the frozen `matched_pair_winners` table. The synthetic regression covers Q04/D+ preceding the selected Q06 D/D+ pair. This change did not alter candidate selection or E6 results and was not rerun against Test. The pre-run lock is archived; its originally reviewed code hashes describe the code used for the consumed attempt.
 
-E8 Notebook 08 reports the E0–E6 Validation evidence and the E7 technical failure without displaying Test score values. The prediction file, one-time target-access marker, reservation, authorization, and immutable amendments remain preserved.
+## E7 separately gated existing-prediction recovery
+
+A standalone recovery CLI defaults to no-label preflight. It verified the original prediction SHA and row count, the 22 frozen conditions, per-condition pitch/game identity, the common 321-pitch FS-prefix set, and exact P05/P06/P07 winners. Because the Test manifest directory is unavailable in this workspace, full identity is anchored to the four identical E1 prediction ID/game maps and the immutable prior E7 access record's 333-row count and marker hash. Preflight passed with 7,110 predictions, 333 pitches/13 games, and a shared 321-pitch/13-game FS cohort.
+
+Scoring ran once under the separate authorization JSON in `reports/e7_recovery/`. The recovery used only the existing prediction/probability CSV, joined the authorized target rows by `pitch_uid`, checked `game_pk`, observed status and existing `zone_id`, and derived labels through the existing encoders. It accessed 333 targets once under a distinct exclusive access marker. The outputs contain 26 metric rows: four full-333 E1 context rows and 22 rows on the shared 321-pitch FS cohort (including E1 baselines restricted to those IDs). The confusion report has 195 fixed-class rows, including absent classes; the paired report has six P05/P06/P07 × both-target comparisons on identical 321 pitches and 13 games using 10,000 whole-game bootstrap replicates. No fit/refit/new predict occurred. This is technical rescoring of existing predictions, not a new independent evaluation, and does not change the original amendment's `rescore_permitted=false`.
+
+Paired differences are right-minus-left macro-F1; intervals are 95% whole-game bootstrap percentiles:
+
+| Pair / target / winner | Δ macro-F1 | 95% CI |
+|---|---:|---:|
+| P05 · outside · Q08 | +0.0047 | [−0.0431, +0.0469] |
+| P05 · zone_id · Q06 | −0.0125 | [−0.0381, +0.0142] |
+| P06 · outside · Q08 | −0.0469 | [−0.1073, +0.0153] |
+| P06 · zone_id · Q06 | +0.0281 | [+0.0055, +0.0521] |
+| P07 · outside · Q06 | −0.0014 | [−0.0596, +0.0438] |
+| P07 · zone_id · Q07 | −0.0102 | [−0.0395, +0.0186] |
+
+These post-selection comparisons are descriptive, use only 13 games, and have no multiplicity adjustment; they do not support a confirmatory performance claim.
+
+`reports/e7_recovery/README.md` and `recovery_audit.json` record the exact original failure cause: P05/zone_id assembled Q04/D+ rather than the frozen Q06/D vs Q06/D+ pair, so no original E7 metric tables were persisted. They keep the recovery authorization, access marker, and output hashes separate from the immutable failure amendment.
+
+E8 Notebook 08 was rebuilt and executed after recovery. It reads the original failure amendment and recovery report tables only; it does not open Test labels or the prediction CSV. E8 summary and `notebook_execution.json` distinguish `e7_test_metric_rows_persisted=0` for the original failed attempt from 26 separately persisted recovery metric rows. The original prediction file, target-access marker, reservation, authorization, and immutable amendments remain preserved.

@@ -1,0 +1,69 @@
+{
+  "audit_payload_sha256_excluding_digest": "56b02021fd61f8bb39870a66a534094a22d58ae5be999f8daaae108e6129e671",
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261110,
+  "cohort_rows": {
+    "fs_prefix_321": 22,
+    "full_test_333": 4
+  },
+  "failure_amendment_sha256": "2d2ecd15ec1943ce8908b8077a897b1c8db2d0f6ef8236fa85c38c0690e0cf98",
+  "fit_refit_performed": false,
+  "frozen_candidates_sha256": "4b8efa9f40c03409627ce283e203e802af9a82b732236ffddc1369cb5660ba6f",
+  "independent_evaluation": false,
+  "new_predictions_created": false,
+  "original_failure": {
+    "assembled_candidate": {
+      "input_code": "D+",
+      "model_id": "Q04"
+    },
+    "cause": "Pair assembly selected Q04/D+ (the first D+ candidate) instead of the frozen Q06/D versus Q06/D+ pair.",
+    "comparison_id": "P05",
+    "failure_amendment_sha256": "2d2ecd15ec1943ce8908b8077a897b1c8db2d0f6ef8236fa85c38c0690e0cf98",
+    "frozen_pair_winner": {
+      "left_input": "D",
+      "model_id": "Q06",
+      "right_input": "D+"
+    },
+    "original_metric_tables_persisted": false,
+    "original_metric_values_exposed": false,
+    "rescore_permitted": false,
+    "target": "zone_id"
+  },
+  "original_failure_preserved": true,
+  "original_rescore_permitted": false,
+  "original_target_access_marker_sha256": "7836b2cd684359dfeb2f40a95ca02d7f7e4ae23ecc08e6c304030de7bb5385c1",
+  "output_sha256": {
+    "README.md": "355be0815e9ae2fff5ad70816c8c872f36660116325a138b745e532d089c4d26",
+    "e7_confusion_matrices.csv": "0f27ee54c020236c9e0517e7242346705f43ca785e7e53b116c2e5a4a825b36f",
+    "e7_metrics.csv": "83ed48e79ccad42f249de7bc720df7c69d0665ca1c2dcc40b6d4a5fa5c8e6396",
+    "e7_paired_comparisons.csv": "438de460b78fdd79bb29057f9918eea4a093efcfc0afe8a4f267ccd036ccdfc1"
+  },
+  "paired_comparison_rows": 6,
+  "paired_game_count": 13,
+  "paired_pitch_count": 321,
+  "prediction_sha256": "312338106d64fbed5bb4f1dac5e8b33f6210404312ba767459bedcd9bec8d995",
+  "preflight_counts": {
+    "conditions": 22,
+    "fs_prefix_games": 13,
+    "fs_prefix_pitches": 321,
+    "full_test_games": 13,
+    "full_test_pitches": 333,
+    "prediction_rows": 7110
+  },
+  "preflight_sha256": "8a534bab15c2f3c17b41f35b45fe6d3ec6c55e93c9f4c17f5f40bb8d7841824b",
+  "recovery_access_marker_sha256": "d7c5afe05755bf8f62006c50f99b3ec9e5665076df7dde4f7db43f594fb39994",
+  "recovery_authorization_sha256": "4db550b6e18fe767b46c8df6fc371a555e7c314f5dd889acbc189e14ef9b58f3",
+  "recovery_status": "COMPLETED_EXISTING_PREDICTION_TECHNICAL_RECOVERY",
+  "recovery_type": "E7_EXISTING_PREDICTION_RECOVERY",
+  "retries_permitted": false,
+  "selection_lock_file_sha256": "18d84665e4db63ca1dbbdc824f702cb01002cf2c58ca695cebbf26b4ad771204",
+  "source_outside_column_read": false,
+  "target_access_columns_read": [
+    "pitch_uid",
+    "game_pk",
+    "zone_source_raw",
+    "zone_id",
+    "field_status"
+  ],
+  "target_access_rows": 333
+}
