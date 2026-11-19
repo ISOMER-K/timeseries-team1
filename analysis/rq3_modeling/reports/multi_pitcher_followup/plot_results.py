@@ -21,6 +21,15 @@ COLORS = {
     ("Q06", "D+"): "#e45756", ("Q06", "R_time"): "#72b7b2",
     ("Q07", "K_time"): "#b279a2",
 }
+DISPLAY_NAMES = {
+    ("B1", "NONE"): "Training class-frequency baseline",
+    ("B2", "C"): "Pre-pitch context logistic regression",
+    ("T05", "C+U+T_geometry"): "Context + pose-summary Naive Bayes",
+    ("Q06", "D"): "DTW-aligned geometry TCN",
+    ("Q06", "D+"): "DTW geometry + time TCN",
+    ("Q06", "R_time"): "Original-time geometry TCN",
+    ("Q07", "K_time"): "Joint-coordinate sequence GRU",
+}
 
 
 def read_csv(name: str) -> list[dict[str, str]]:
@@ -31,8 +40,7 @@ def read_csv(name: str) -> list[dict[str, str]]:
 def main() -> None:
     (ROOT / "figures").mkdir(exist_ok=True)
     metrics = read_csv("test_metrics.csv")
-    readable = ["B1 / NONE", "B2 / C", "T05 / C+U+T_geometry", "Q06 / D",
-                "Q06 / D+", "Q06 / R_time", "Q07 / K_time"]
+    readable = [DISPLAY_NAMES[condition] for condition in CONDITIONS]
     plt.rcParams.update({"font.size": 9, "axes.titlesize": 11, "figure.dpi": 150})
 
     fig, axes = plt.subplots(2, 2, figsize=(14, 10), constrained_layout=True)
@@ -97,7 +105,7 @@ def main() -> None:
             support = matrix.sum(axis=1)
             recall = np.divide(matrix, support[:, None], out=np.zeros_like(matrix), where=support[:, None] > 0)
             im = ax.imshow(recall, vmin=0, vmax=1, cmap="Blues", aspect="auto")
-            ax.set_title(f"{condition[0]} / {condition[1]}")
+            ax.set_title(DISPLAY_NAMES[condition])
             ax.set_xlabel("Predicted class")
             ax.set_ylabel("True class")
             ax.set_xticks(range(13), range(13), fontsize=7)
@@ -121,7 +129,7 @@ def main() -> None:
             for i in range(2):
                 for j in range(2):
                     ax.text(j, i, str(matrix[i, j]), ha="center", va="center", fontsize=9)
-            ax.set_title(f"{player}\n{condition[0]} / {condition[1]}", fontsize=8)
+            ax.set_title(f"{player}\n{DISPLAY_NAMES[condition]}", fontsize=8)
             ax.set_xticks([0, 1], ["inside", "outside"], rotation=45, ha="right", fontsize=7)
             ax.set_yticks([0, 1], ["inside", "outside"], fontsize=7)
             if row == 1:
@@ -146,7 +154,7 @@ def main() -> None:
                 series.sort(key=lambda result: int(result["epoch"]))
                 ax.plot([int(result["epoch"]) for result in series],
                         [float(result["train_loss"]) for result in series],
-                        color=COLORS[condition], label=f"{condition[0]} / {condition[1]}")
+                        color=COLORS[condition], label=DISPLAY_NAMES[condition])
             ax.set_title(f"{player} · {'13-zone' if target == 'zone_id' else 'Inside/Outside'}")
             ax.set_xlabel("Epoch")
             ax.set_ylabel("Weighted Train cross-entropy")

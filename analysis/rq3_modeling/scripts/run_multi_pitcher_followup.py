@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exploratory Ohtani/Darvish RQ3 follow-up using frozen inputs and game splits.
+"""Exploratory multi-pitcher RQ3 follow-up using frozen inputs and game splits.
 
 The runner consumes isolated, externally enriched dataset copies plus the
 existing preprocessing outputs.  It does not alter the input archives.  Test
@@ -141,9 +141,9 @@ def _finite(value) -> float | None:
     return number if math.isfinite(number) else None
 
 
-def _game_split(game_pk: str) -> str:
+def _game_split(game_pk: str, salt: str = "rq3_external_group_split_v1") -> str:
     bucket = int.from_bytes(hashlib.sha256(
-        f"rq3_external_group_split_v1:{game_pk}".encode("utf-8")
+        f"{salt}:{game_pk}".encode("utf-8")
     ).digest()[:8], "big") % 100
     if bucket < 70:
         return "train"
@@ -168,6 +168,37 @@ def _source_line(source_record_id: str, expected_file: Path) -> int:
     if value < 2:
         raise ValueError(f"invalid Statcast CSV line number: {source_record_id!r}")
     return value
+
+
+def _read_source_line_map(path: Path) -> dict[str, int]:
+    """Read target-blind pitch_uid -> official Statcast CSV row mappings."""
+    mapping = {}
+    with Path(path).open("r", encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if not reader.fieldnames or not {"pitch_uid", "source_line"}.issubset(reader.fieldnames):
+            raise ValueError(f"{path.name} must contain pitch_uid and source_line")
+        for row in reader:
+            uid = str(row["pitch_uid"]).strip()
+            line = int(row["source_line"])
+            if not uid or line < 2 or uid in mapping:
+                raise ValueError(f"invalid or duplicate source-line mapping: {uid!r} -> {line}")
+            mapping[uid] = line
+    return mapping
+
+
+def _read_excluded_game_pks(path: Path) -> set[str]:
+    """Read game groups whose targets were already accessed in an earlier Test."""
+    games = set()
+    with Path(path).open("r", encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if not reader.fieldnames or "game_pk" not in reader.fieldnames:
+            raise ValueError(f"{path.name} must contain game_pk")
+        for row in reader:
+            game = _normal(row.get("game_pk"))
+            if not game or game in games:
+                raise ValueError(f"invalid or duplicate excluded game_pk: {game!r}")
+            games.add(game)
+    return games
 
 
 def _read_targets_by_source_line(
@@ -235,8 +266,14 @@ def _build_player_records(name: str, source: dict) -> tuple[list[dict], dict]:
     root = Path(source["dataset_root"])
     pre = Path(source["preprocess_root"])
     statcast = Path(source["statcast_csv"])
-    if not all(path.exists() for path in (root, pre, statcast)):
-        raise FileNotFoundError(f"missing input for {name}: {root}, {pre}, {statcast}")
+    source_line_map_path = Path(source["source_line_map"]) if source.get("source_line_map") else None
+    prior_test_exclusion_path = (
+        Path(source["prior_test_exclusion_file"]) if source.get("prior_test_exclusion_file") else None
+    )
+    required_paths = [root, pre, statcast]
+    required_paths += [path for path in (source_line_map_path, prior_test_exclusion_path) if path]
+    if not all(path.exists() for path in required_paths):
+        raise FileNotFoundError(f"missing input for {name}: {required_paths}")
 
     candidate_rows = _read_selected_csv(
         root / "raw/manifest.csv",
@@ -293,6 +330,10 @@ def _build_player_records(name: str, source: dict) -> tuple[list[dict], dict]:
         "game_pk", "at_bat_number", "pitch_number", "pitcher", "pitch_type", "game_date",
     )
     statcast_lines = {}
+    mapped_lines = _read_source_line_map(source_line_map_path) if source_line_map_path else None
+    excluded_prior_test_games = (
+        _read_excluded_game_pks(prior_test_exclusion_path) if prior_test_exclusion_path else set()
+    )
     with statcast.open("r", encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream)
         header = next(reader, None)
@@ -314,23 +355,34 @@ def _build_player_records(name: str, source: dict) -> tuple[list[dict], dict]:
         if not pitch or not label:
             audit["excluded_missing_catalog_metadata"] += 1
             continue
-        if label.get("label_source") != "statcast" or label.get("label_status") != "observed":
-            audit["excluded_target_join_not_observed"] += 1
+        if _normal(pitch.get("game_pk")) in excluded_prior_test_games:
+            audit["excluded_game_with_previously_accessed_test_labels"] += 1
             continue
-        if not label.get("source_record_id"):
+        if mapped_lines is not None:
+            if uid not in mapped_lines:
+                audit["excluded_statcast_identity_no_exact_match"] += 1
+                continue
+            source_record_id = f"{statcast.name}#line={mapped_lines[uid]}"
+        else:
+            if label.get("label_source") != "statcast" or label.get("label_status") != "observed":
+                audit["excluded_target_join_not_observed"] += 1
+                continue
+            source_record_id = label.get("source_record_id")
+        if not source_record_id:
             audit["excluded_missing_statcast_source_pointer"] += 1
             continue
         if joins[uid].get("mlb_statsapi_play_by_play", {}).get("join_status") != "matched_exact":
             audit["excluded_statsapi_identity_not_exact"] += 1
             continue
-        statcast_status = joins[uid].get("baseballsavant_statcast", {}).get("join_status")
-        if statcast_status not in {"matched_exact", "matched_crosschecked"}:
-            audit["excluded_statcast_join_not_accepted"] += 1
-            continue
+        if mapped_lines is None:
+            statcast_status = joins[uid].get("baseballsavant_statcast", {}).get("join_status")
+            if statcast_status not in {"matched_exact", "matched_crosschecked"}:
+                audit["excluded_statcast_join_not_accepted"] += 1
+                continue
         if _normal(pitch.get("play_id")) != _normal(candidate["play_id"]):
             audit["excluded_play_id_mismatch"] += 1
             continue
-        line_number = _source_line(label["source_record_id"], statcast)
+        line_number = _source_line(source_record_id, statcast)
         official = statcast_lines.get(line_number)
         if official is None:
             audit["excluded_statcast_source_line_missing"] += 1
@@ -381,7 +433,7 @@ def _build_player_records(name: str, source: dict) -> tuple[list[dict], dict]:
             "pitcher_mlbam_id": _normal(pitch.get("pitcher_mlbam_id")),
             "at_bat_number": _normal(pitch.get("at_bat_number")),
             "pitch_number": _normal(pitch.get("pitch_number")),
-            "source_record_id": label["source_record_id"],
+            "source_record_id": source_record_id,
             "source_version": label.get("source_version"),
             "source_fps": source_fps,
             "carry_flags": selected[candidate["video_id"]].get("carry_flags", ""),
@@ -394,7 +446,11 @@ def _build_player_records(name: str, source: dict) -> tuple[list[dict], dict]:
 
     if not eligible_meta:
         raise ValueError(f"{name} has no eligible sample after the frozen identity/event filters")
-    game_splits = {game: _game_split(game) for game in sorted({row["game_pk"] for row in eligible_meta})}
+    split_salt = str(source.get("split_salt", "rq3_external_group_split_v1"))
+    game_splits = {
+        game: _game_split(game, split_salt)
+        for game in sorted({row["game_pk"] for row in eligible_meta})
+    }
     for row in eligible_meta:
         row["split"] = game_splits[row["game_pk"]]
     if len(game_splits) < 3 or set(game_splits.values()) != {"train", "validation", "test"}:
@@ -403,17 +459,20 @@ def _build_player_records(name: str, source: dict) -> tuple[list[dict], dict]:
     # Lock the model shortlist, game assignments and source identity before
     # loading any target values for this follow-up.
     game_lock = [{"game_pk": game, "split": split} for game, split in sorted(game_splits.items())]
-    source_hashes = {
-        str(path.name): _sha256(path) for path in (
-            root / "raw/manifest.csv", root / "catalog/pitches.parquet",
-            root / "catalog/labels.parquet", root / "catalog/joins.parquet",
-            pre / "s1_selection.csv", pre / "s3_events.csv", statcast,
-        )
-    }
+    source_paths = [
+        root / "raw/manifest.csv", root / "catalog/pitches.parquet",
+        root / "catalog/labels.parquet", root / "catalog/joins.parquet",
+        pre / "s1_selection.csv", pre / "s3_events.csv", statcast,
+    ]
+    if source_line_map_path:
+        source_paths.append(source_line_map_path)
+    if prior_test_exclusion_path:
+        source_paths.append(prior_test_exclusion_path)
+    source_hashes = {str(path.name): _sha256(path) for path in source_paths}
     lock = {
         "status": "FROZEN_BEFORE_FOLLOWUP_TEST_SCORING",
         "player": name,
-        "split_rule": "sha256('rq3_external_group_split_v1:' + game_pk) first 8 bytes modulo 100; <70 train, <85 validation, otherwise test",
+        "split_rule": f"sha256('{split_salt}:' + game_pk) first 8 bytes modulo 100; <70 train, <85 validation, otherwise test",
         "game_assignments": game_lock,
         "eligible_pitch_uids": sorted(row["pitch_uid"] for row in eligible_meta),
         "conditions": [dict(item) for item in CONDITIONS],
@@ -429,6 +488,11 @@ def _build_player_records(name: str, source: dict) -> tuple[list[dict], dict]:
         "model_config": {"seed": 42, "epochs": 20, "batch_size": 64, "max_sequence_length": 32,
                          "dtw_template_length": 32, "dtw_medoid_candidates": 64, "dtw_dba_iterations": 2},
         "input_hashes": source_hashes,
+        "prior_test_exposure_exclusion": {
+            "game_pk_count": len(excluded_prior_test_games),
+            "game_pks": sorted(excluded_prior_test_games),
+            "reason": "whole games containing previously accessed E7 or superseded pilot Test pitches were excluded before this run's split lock, fitting, predictions, and target access",
+        },
         "pooled_target_support_was_inspected_before_split_lock": True,
         "interpretation": "exploratory only; the pooled source-coverage audit inspected zone counts before this follow-up split was locked",
     }
@@ -712,8 +776,9 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     source_manifest = json.loads(args.sources_json.read_text(encoding="utf-8"))
     players = source_manifest.get("players", [])
-    if {row.get("name") for row in players} != {"Ohtani", "Darvish"}:
-        raise ValueError("source manifest must contain exactly Ohtani and Darvish")
+    names = [row.get("name") for row in players]
+    if not players or any(not name for name in names) or len(names) != len(set(names)):
+        raise ValueError("source manifest must contain one or more uniquely named players")
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
 
@@ -776,7 +841,7 @@ def main(argv=None) -> int:
         locks.append(lock)
     global_lock = {
         "status": "FROZEN_BEFORE_FOLLOWUP_TEST_SCORING",
-        "followup": "Ohtani and Yu Darvish exploratory RQ3 transfer",
+        "followup": "multi-pitcher exploratory RQ3 comparison",
         "shortlist_basis": "subset of previously frozen Cole E6 families/representations; no new-pitcher Test result informed the shortlist",
         "conditions": [dict(item) for item in CONDITIONS],
         "targets": list(TARGET_NAMES),
@@ -937,6 +1002,7 @@ def main(argv=None) -> int:
         "input_quality_exclusions_sha256": _sha256(output / "input_quality_exclusions.csv"),
         "test_predictions_sha256": _sha256(output / "test_predictions_target_free.csv"),
         "test_target_access": "Test zones were read after all target-free model predictions were written",
+        "prior_test_exposure_exclusion": "all games containing any previously accessed E7 Test pitch or superseded pilot Test pitch were excluded before the new split, fit, and target access",
         "prior_exposure": "Pooled zone counts had been inspected during official-source coverage preflight before the follow-up split lock; results are exploratory",
         "test_retraining_or_tuning_after_score": False,
         "model_conditions": [dict(row) for row in CONDITIONS],

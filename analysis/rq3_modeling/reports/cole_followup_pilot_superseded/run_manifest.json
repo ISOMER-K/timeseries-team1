@@ -1,0 +1,62 @@
+{
+  "status": "COMPLETED_BUT_SUPERSEDED_DUE_TO_PRIOR_TEST_EXPOSURE_OVERLAP",
+  "runtime_python": "3.12.13 | packaged by Anaconda, Inc. | (main, Mar 19 2026, 20:12:32) [Clang 20.1.8 ]",
+  "runtime_platform": "darwin",
+  "source_manifest_sha256": "61c436cf99129270f84ada8cbe5dacde9c71aaad4430f594730d635232426198",
+  "selection_lock_sha256": "8f1ae0e539fcb3e7a0f9734d581426f4649c8993c03833574729857bf6a38f17",
+  "input_quality_exclusions_sha256": "c68f538d76ee014cb8e1d42f6c45edbbb0bdae27d411975e7a49d902f1ddd99d",
+  "test_predictions_sha256": "f26ea647f0796d9220bb3235349a9d61e0f256595fc5e92254011ae6fba96e61",
+  "test_target_access": "Test zones were read after all target-free model predictions were written",
+  "prior_exposure": "Pooled zone counts had been inspected during official-source coverage preflight before the follow-up split lock; results are exploratory",
+  "test_retraining_or_tuning_after_score": false,
+  "model_conditions": [
+    {
+      "model_id": "B1",
+      "input_code": "NONE",
+      "family": "frequency baseline"
+    },
+    {
+      "model_id": "B2",
+      "input_code": "C",
+      "family": "context multinomial logistic"
+    },
+    {
+      "model_id": "T05",
+      "input_code": "C+U+T_geometry",
+      "family": "Gaussian Naive Bayes"
+    },
+    {
+      "model_id": "Q06",
+      "input_code": "D",
+      "family": "small TCN"
+    },
+    {
+      "model_id": "Q06",
+      "input_code": "D+",
+      "family": "small TCN"
+    },
+    {
+      "model_id": "Q06",
+      "input_code": "R_time",
+      "family": "small TCN"
+    },
+    {
+      "model_id": "Q07",
+      "input_code": "K_time",
+      "family": "small GRU"
+    }
+  ],
+  "test_metrics_rows": 14,
+  "test_per_class_rows": 105,
+  "test_confusion_rows": 1211,
+  "eligible_for_three_pitcher_comparison": false,
+  "superseded_reason": {
+    "old_e7_test_pitches_in_pilot_train": 103,
+    "old_e7_test_pitches_in_pilot_validation": 78,
+    "old_e7_test_pitches_in_pilot_test": 114,
+    "old_e7_test_games": 13,
+    "pilot_test_games": 31,
+    "pilot_test_games_overlapping_old_e7_test_games": 5,
+    "action": "preserved for audit; all 39 union games excluded before the corrected final Cole split and refit"
+  }
+}

@@ -1,0 +1,15 @@
+player,model_id,input_code,target,fit_seconds,status,notes
+Gerrit Cole,B1,NONE,zone_id,0.0,DONE,Train+Validation class-frequency prior; no Test labels used
+Gerrit Cole,B1,NONE,outside,0.0,DONE,Train+Validation class-frequency prior; no Test labels used
+Gerrit Cole,B2,C,zone_id,1.9023,DONE,PBP pre-pitch context; custom NumPy logistic converged=True; iterations=6
+Gerrit Cole,B2,C,outside,0.0029,DONE,PBP pre-pitch context; custom NumPy logistic converged=True; iterations=4
+Gerrit Cole,T05,C+U+T_geometry,zone_id,0.0047,DONE,GaussianNB var_smoothing=1e-9; context/pose missing values fit on Train+Validation only
+Gerrit Cole,T05,C+U+T_geometry,outside,0.0016,DONE,GaussianNB var_smoothing=1e-9; context/pose missing values fit on Train+Validation only
+Gerrit Cole,Q06,D,zone_id,2.6437,DONE,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Gerrit Cole,Q06,D,outside,1.4644,DONE,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Gerrit Cole,Q06,D+,zone_id,1.512,DONE,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Gerrit Cole,Q06,D+,outside,1.4937,DONE,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Gerrit Cole,Q06,R_time,zone_id,3.0203,DONE,Train+Validation-only scaler; original-time order; padded max=32; Q06 fixed 20 epochs
+Gerrit Cole,Q06,R_time,outside,3.0299,DONE,Train+Validation-only scaler; original-time order; padded max=32; Q06 fixed 20 epochs
+Gerrit Cole,Q07,K_time,zone_id,1.905,DONE,Train+Validation-only scaler; original-time order; padded max=32; Q07 fixed 20 epochs
+Gerrit Cole,Q07,K_time,outside,1.657,DONE,Train+Validation-only scaler; original-time order; padded max=32; Q07 fixed 20 epochs

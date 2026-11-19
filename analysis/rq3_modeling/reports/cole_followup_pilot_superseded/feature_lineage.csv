@@ -1,0 +1,15 @@
+player,model_id,input_code,target,n_input_features,test_support,fit_scope,notes
+Gerrit Cole,B1,NONE,zone_id,0,634,Train+Validation only,Train+Validation class-frequency prior; no Test labels used
+Gerrit Cole,B1,NONE,outside,0,634,Train+Validation only,Train+Validation class-frequency prior; no Test labels used
+Gerrit Cole,B2,C,zone_id,22,634,Train+Validation only,PBP pre-pitch context; custom NumPy logistic converged=True; iterations=6
+Gerrit Cole,B2,C,outside,22,634,Train+Validation only,PBP pre-pitch context; custom NumPy logistic converged=True; iterations=4
+Gerrit Cole,T05,C+U+T_geometry,zone_id,226,634,Train+Validation only,GaussianNB var_smoothing=1e-9; context/pose missing values fit on Train+Validation only
+Gerrit Cole,T05,C+U+T_geometry,outside,226,634,Train+Validation only,GaussianNB var_smoothing=1e-9; context/pose missing values fit on Train+Validation only
+Gerrit Cole,Q06,D,zone_id,17,634,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Gerrit Cole,Q06,D,outside,17,634,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Gerrit Cole,Q06,D+,zone_id,19,634,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Gerrit Cole,Q06,D+,outside,19,634,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Gerrit Cole,Q06,R_time,zone_id,80,634,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q06 fixed 20 epochs
+Gerrit Cole,Q06,R_time,outside,80,634,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q06 fixed 20 epochs
+Gerrit Cole,Q07,K_time,zone_id,87,634,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q07 fixed 20 epochs
+Gerrit Cole,Q07,K_time,outside,87,634,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q07 fixed 20 epochs

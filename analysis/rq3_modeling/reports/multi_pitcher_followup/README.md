@@ -13,56 +13,56 @@ Metrics below are rounded to 3 decimals for display; `test_metrics.csv` holds th
 
 Zone class IDs 0–12 correspond, in order, to raw Statcast zones `(1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14)`.
 
-| Player | Model | Input | Target | Input features | Test n | Accuracy | Macro F1 | Balanced accuracy | Log loss | Macro F1 95% game-bootstrap CI |
+| 선수 | 모델 | 입력 표현 | 예측 목표 | 입력 변수 수 | Test 투구 수 | Accuracy | Macro F1 | Balanced Accuracy | Log Loss | Macro F1 95% 경기 Bootstrap 구간 |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---|
-| Ohtani | B1 | NONE | zone_id | 0 | 167 | 0.281 | 0.034 | 0.077 | 2.137 | [0.025, 0.041] |
-| Ohtani | B1 | NONE | outside | 0 | 167 | 0.677 | 0.404 | 0.500 | 0.630 | [0.378, 0.423] |
-| Ohtani | B2 | C | zone_id | 22 | 167 | 0.317 | 0.074 | 0.095 | 2.198 | [0.051, 0.090] |
-| Ohtani | B2 | C | outside | 22 | 167 | 0.677 | 0.404 | 0.500 | 0.610 | [0.378, 0.423] |
-| Ohtani | T05 | C+U+T_geometry | zone_id | 226 | 167 | 0.012 | 0.008 | 0.054 | 25.014 | [0.000, 0.021] |
-| Ohtani | T05 | C+U+T_geometry | outside | 226 | 167 | 0.605 | 0.491 | 0.500 | 2.224 | [0.406, 0.566] |
-| Ohtani | Q06 | D | zone_id | 17 | 167 | 0.090 | 0.059 | 0.095 | 2.529 | [0.035, 0.073] |
-| Ohtani | Q06 | D | outside | 17 | 167 | 0.515 | 0.485 | 0.492 | 0.698 | [0.382, 0.565] |
-| Ohtani | Q06 | D+ | zone_id | 19 | 167 | 0.060 | 0.034 | 0.076 | 2.568 | [0.015, 0.049] |
-| Ohtani | Q06 | D+ | outside | 19 | 167 | 0.527 | 0.488 | 0.491 | 0.694 | [0.400, 0.556] |
-| Ohtani | Q06 | R_time | zone_id | 80 | 167 | 0.174 | 0.059 | 0.079 | 2.461 | [0.025, 0.106] |
-| Ohtani | Q06 | R_time | outside | 80 | 167 | 0.479 | 0.478 | 0.533 | 0.718 | [0.388, 0.551] |
-| Ohtani | Q07 | K_time | zone_id | 87 | 167 | 0.078 | 0.048 | 0.059 | 2.553 | [0.024, 0.066] |
-| Ohtani | Q07 | K_time | outside | 87 | 167 | 0.581 | 0.538 | 0.540 | 0.688 | [0.447, 0.616] |
-| Darvish | B1 | NONE | zone_id | 0 | 181 | 0.331 | 0.038 | 0.077 | 2.209 | [0.034, 0.042] |
-| Darvish | B1 | NONE | outside | 0 | 181 | 0.657 | 0.397 | 0.500 | 0.643 | [0.375, 0.417] |
-| Darvish | B2 | C | zone_id | 22 | 181 | 0.320 | 0.057 | 0.088 | 2.213 | [0.044, 0.072] |
-| Darvish | B2 | C | outside | 22 | 181 | 0.669 | 0.444 | 0.520 | 0.615 | [0.399, 0.489] |
-| Darvish | T05 | C+U+T_geometry | zone_id | 226 | 181 | 0.055 | 0.041 | 0.087 | 16.427 | [0.018, 0.061] |
-| Darvish | T05 | C+U+T_geometry | outside | 226 | 181 | 0.558 | 0.460 | 0.471 | 1.903 | [0.412, 0.504] |
-| Darvish | Q06 | D | zone_id | 17 | 181 | 0.050 | 0.026 | 0.045 | 2.532 | [0.007, 0.043] |
-| Darvish | Q06 | D | outside | 17 | 181 | 0.580 | 0.487 | 0.495 | 0.673 | [0.406, 0.551] |
-| Darvish | Q06 | D+ | zone_id | 19 | 181 | 0.066 | 0.036 | 0.061 | 2.524 | [0.021, 0.049] |
-| Darvish | Q06 | D+ | outside | 19 | 181 | 0.602 | 0.535 | 0.535 | 0.681 | [0.467, 0.598] |
-| Darvish | Q06 | R_time | zone_id | 80 | 181 | 0.072 | 0.038 | 0.090 | 2.562 | [0.012, 0.071] |
-| Darvish | Q06 | R_time | outside | 80 | 181 | 0.641 | 0.391 | 0.487 | 0.659 | [0.369, 0.411] |
-| Darvish | Q07 | K_time | zone_id | 87 | 181 | 0.105 | 0.087 | 0.118 | 2.531 | [0.048, 0.123] |
-| Darvish | Q07 | K_time | outside | 87 | 181 | 0.586 | 0.508 | 0.511 | 0.674 | [0.427, 0.578] |
+| Ohtani | 학습 표본 클래스 비율 기준선 | 입력 없음 (Train+Validation의 정답 비율) | 13개 위치 구역 | 0 | 167 | 0.281 | 0.034 | 0.077 | 2.137 | [0.025, 0.041] |
+| Ohtani | 학습 표본 클래스 비율 기준선 | 입력 없음 (Train+Validation의 정답 비율) | 스트라이크존 안/밖 | 0 | 167 | 0.677 | 0.404 | 0.500 | 0.630 | [0.378, 0.423] |
+| Ohtani | 투구 전 경기 상황 로지스틱 회귀 | 투구 전 경기 상황 22개 | 13개 위치 구역 | 22 | 167 | 0.317 | 0.074 | 0.095 | 2.198 | [0.051, 0.090] |
+| Ohtani | 투구 전 경기 상황 로지스틱 회귀 | 투구 전 경기 상황 22개 | 스트라이크존 안/밖 | 22 | 167 | 0.677 | 0.404 | 0.500 | 0.610 | [0.378, 0.423] |
+| Ohtani | 경기 상황·포즈 요약 나이브 베이즈 | 경기 상황·포즈·관절 기하 요약 226개 | 13개 위치 구역 | 226 | 167 | 0.012 | 0.008 | 0.054 | 25.014 | [0.000, 0.021] |
+| Ohtani | 경기 상황·포즈 요약 나이브 베이즈 | 경기 상황·포즈·관절 기하 요약 226개 | 스트라이크존 안/밖 | 226 | 167 | 0.605 | 0.491 | 0.500 | 2.224 | [0.406, 0.566] |
+| Ohtani | DTW 정렬 기하 시계열 TCN | 32프레임 × 17채널 | 13개 위치 구역 | 17 | 167 | 0.090 | 0.059 | 0.095 | 2.529 | [0.035, 0.073] |
+| Ohtani | DTW 정렬 기하 시계열 TCN | 32프레임 × 17채널 | 스트라이크존 안/밖 | 17 | 167 | 0.515 | 0.485 | 0.492 | 0.698 | [0.382, 0.565] |
+| Ohtani | DTW 정렬 기하·시간 시계열 TCN | 32프레임 × 19채널 | 13개 위치 구역 | 19 | 167 | 0.060 | 0.034 | 0.076 | 2.568 | [0.015, 0.049] |
+| Ohtani | DTW 정렬 기하·시간 시계열 TCN | 32프레임 × 19채널 | 스트라이크존 안/밖 | 19 | 167 | 0.527 | 0.488 | 0.491 | 0.694 | [0.400, 0.556] |
+| Ohtani | 원래 시간축 기하 시계열 TCN | 32프레임 × 80채널 | 13개 위치 구역 | 80 | 167 | 0.174 | 0.059 | 0.079 | 2.461 | [0.025, 0.106] |
+| Ohtani | 원래 시간축 기하 시계열 TCN | 32프레임 × 80채널 | 스트라이크존 안/밖 | 80 | 167 | 0.479 | 0.478 | 0.533 | 0.718 | [0.388, 0.551] |
+| Ohtani | 관절 좌표 시계열 GRU | 32프레임 × 87채널 | 13개 위치 구역 | 87 | 167 | 0.078 | 0.048 | 0.059 | 2.553 | [0.024, 0.066] |
+| Ohtani | 관절 좌표 시계열 GRU | 32프레임 × 87채널 | 스트라이크존 안/밖 | 87 | 167 | 0.581 | 0.538 | 0.540 | 0.688 | [0.447, 0.616] |
+| Darvish | 학습 표본 클래스 비율 기준선 | 입력 없음 (Train+Validation의 정답 비율) | 13개 위치 구역 | 0 | 181 | 0.331 | 0.038 | 0.077 | 2.209 | [0.034, 0.042] |
+| Darvish | 학습 표본 클래스 비율 기준선 | 입력 없음 (Train+Validation의 정답 비율) | 스트라이크존 안/밖 | 0 | 181 | 0.657 | 0.397 | 0.500 | 0.643 | [0.375, 0.417] |
+| Darvish | 투구 전 경기 상황 로지스틱 회귀 | 투구 전 경기 상황 22개 | 13개 위치 구역 | 22 | 181 | 0.320 | 0.057 | 0.088 | 2.213 | [0.044, 0.072] |
+| Darvish | 투구 전 경기 상황 로지스틱 회귀 | 투구 전 경기 상황 22개 | 스트라이크존 안/밖 | 22 | 181 | 0.669 | 0.444 | 0.520 | 0.615 | [0.399, 0.489] |
+| Darvish | 경기 상황·포즈 요약 나이브 베이즈 | 경기 상황·포즈·관절 기하 요약 226개 | 13개 위치 구역 | 226 | 181 | 0.055 | 0.041 | 0.087 | 16.427 | [0.018, 0.061] |
+| Darvish | 경기 상황·포즈 요약 나이브 베이즈 | 경기 상황·포즈·관절 기하 요약 226개 | 스트라이크존 안/밖 | 226 | 181 | 0.558 | 0.460 | 0.471 | 1.903 | [0.412, 0.504] |
+| Darvish | DTW 정렬 기하 시계열 TCN | 32프레임 × 17채널 | 13개 위치 구역 | 17 | 181 | 0.050 | 0.026 | 0.045 | 2.532 | [0.007, 0.043] |
+| Darvish | DTW 정렬 기하 시계열 TCN | 32프레임 × 17채널 | 스트라이크존 안/밖 | 17 | 181 | 0.580 | 0.487 | 0.495 | 0.673 | [0.406, 0.551] |
+| Darvish | DTW 정렬 기하·시간 시계열 TCN | 32프레임 × 19채널 | 13개 위치 구역 | 19 | 181 | 0.066 | 0.036 | 0.061 | 2.524 | [0.021, 0.049] |
+| Darvish | DTW 정렬 기하·시간 시계열 TCN | 32프레임 × 19채널 | 스트라이크존 안/밖 | 19 | 181 | 0.602 | 0.535 | 0.535 | 0.681 | [0.467, 0.598] |
+| Darvish | 원래 시간축 기하 시계열 TCN | 32프레임 × 80채널 | 13개 위치 구역 | 80 | 181 | 0.072 | 0.038 | 0.090 | 2.562 | [0.012, 0.071] |
+| Darvish | 원래 시간축 기하 시계열 TCN | 32프레임 × 80채널 | 스트라이크존 안/밖 | 80 | 181 | 0.641 | 0.391 | 0.487 | 0.659 | [0.369, 0.411] |
+| Darvish | 관절 좌표 시계열 GRU | 32프레임 × 87채널 | 13개 위치 구역 | 87 | 181 | 0.105 | 0.087 | 0.118 | 2.531 | [0.048, 0.123] |
+| Darvish | 관절 좌표 시계열 GRU | 32프레임 × 87채널 | 스트라이크존 안/밖 | 87 | 181 | 0.586 | 0.508 | 0.511 | 0.674 | [0.427, 0.578] |
 
-**What these numbers show.** The 13-zone results are weak for every condition: observed Macro F1 spans 0.008–0.074 for Ohtani and 0.026–0.087 for Darvish. The largest descriptive 13-zone values are B2/C for Ohtani (0.074) and Q07/K_time for Darvish (0.087). For Inside/Outside, the largest descriptive Macro F1 is Q07/K_time for Ohtani (0.538; interval 0.447–0.616) and Q06/D+ for Darvish (0.535; 0.467–0.598). These are summaries of the frozen Test run, not a post-Test model selection.
+**What these numbers show.** The 13-zone results are weak for every condition: observed Macro F1 spans 0.008–0.074 for Ohtani and 0.026–0.087 for Darvish. The largest descriptive 13-zone values are 투구 전 경기 상황 로지스틱 회귀 for Ohtani (0.074) and 관절 좌표 시계열 GRU for Darvish (0.087). For Inside/Outside, the largest descriptive Macro F1 is 관절 좌표 시계열 GRU for Ohtani (0.538; interval 0.447–0.616) and DTW 정렬 기하·시간 시계열 TCN for Darvish (0.535; 0.467–0.598). These are summaries of the frozen Test run, not a post-Test model selection.
 
-Accuracy can look much higher than Macro F1 because the class balance favors the majority class: for example, Ohtani's B1/NONE Inside/Outside Accuracy is 0.677 while Macro F1 is 0.404. The 13-zone matrix also shows B1/NONE predicting the most common class for every pitch. T05/C+U+T_geometry produced very high 13-zone Log Loss (25.014 Ohtani, 16.427 Darvish), indicating very poor probability quality in this run; those values are retained as observed.
+Accuracy can look much higher than Macro F1 because the class balance favors the majority class: for example, Ohtani's 학습 표본 클래스 비율 기준선 Inside/Outside Accuracy is 0.677 while Macro F1 is 0.404. The 13-zone matrix also shows 학습 표본 클래스 비율 기준선 predicting the most common class for every pitch. 경기 상황·포즈 요약 나이브 베이즈 produced very high 13-zone Log Loss (25.014 Ohtani, 16.427 Darvish), indicating very poor probability quality in this run; those values are retained as observed.
 
 Game intervals are wide for several sequence conditions, and each Test split contains only 12 Ohtani games and 15 Darvish games. Rare zone classes have very small support. The results do not establish generalization to future seasons, other pitchers, or a live prediction setting.
 
 ## Inputs and model conditions
 
-The 7-condition shortlist was fixed from the existing Cole RQ3 candidate families before calculating Ohtani/Darvish Test metrics. Every condition ran on both tasks: 13-zone class prediction (`zone_id`) and binary inside/outside (`outside`, inside = raw Statcast zones 1–9; outside = 11–14).
+The 7-condition shortlist was fixed from the existing Cole RQ3 candidate families before calculating Ohtani/Darvish Test metrics. Every condition ran on both tasks: 13-zone class prediction (13개 위치 구역) and binary inside/outside (스트라이크존 안/밖, inside = raw Statcast zones 1–9; outside = 11–14).
 
-| Model / input | Per-pitch input | Fit / output |
+| Model | Per-pitch input | Fit / output |
 |---|---|---|
-| B1 / NONE | No pitch features | Train+Validation class-frequency probability baseline. |
-| B2 / C | 22 pre-pitch context columns: count, outs, inning, score, binary base occupancy, batter stance, pitcher throws, and top/bottom | Train+Validation-fitted multinomial logistic model. |
-| T05 / C+U+T_geometry | 226-vector: 22 context values plus existing E2 unordered pose summaries U and per-step geometry-change T features (12 role joints, 2D points first converted to 17 distance/angle/torso channels) | Train+Validation-only imputation and Gaussian Naive Bayes. |
-| Q06 / D | 32 × 17 DTW-aligned geometry tensor | DTW medoid/template and scaler fitted on Train+Validation only; small TCN. |
-| Q06 / D+ | 32 × 19: same aligned geometry plus elapsed seconds and source duration | Same Train+Validation-only DTW path/template and small TCN. |
-| Q06 / R_time | 32 × 80: 17 geometry + elapsed and frame delta time + 12 confidence channels + validity/interpolation/observation masks and padding mask | Original 30 fps order retained; small TCN. |
-| Q07 / K_time | 32 × 87: 12 joints × (x,y) + elapsed and frame delta time + confidence and the same masks | Original 30 fps order retained; small GRU. |
+| 학습 표본 클래스 비율 기준선 | No pitch features | Train+Validation class-frequency probability baseline. |
+| 투구 전 경기 상황 로지스틱 회귀 | 22 pre-pitch context columns: count, outs, inning, score, binary base occupancy, batter stance, pitcher throws, and top/bottom | Train+Validation-fitted multinomial logistic model. |
+| 경기 상황·포즈 요약 나이브 베이즈 | 226-vector: context plus existing E2 pose summaries and joint geometry-change summaries | Train+Validation-only imputation and Gaussian Naive Bayes. |
+| DTW 정렬 기하 시계열 TCN | 32 × 17 DTW-aligned geometry tensor | Train+Validation-only DTW template/scaler and small TCN. |
+| DTW 정렬 기하·시간 시계열 TCN | 32 × 19: aligned geometry plus elapsed time and source duration | Same Train+Validation-only DTW template/scaler and small TCN. |
+| 원래 시간축 기하 시계열 TCN | 32 × 80: original-order geometry, timing, confidence, and validity masks | Original 30 fps order; small TCN. |
+| 관절 좌표 시계열 GRU | 32 × 87: 12 joint coordinates, timing, confidence, and validity masks | Original 30 fps order; small GRU. |
 
 Variable-length PKH-to-FS prefixes contain 5–32 frames; temporal sequences are padded to 32 without truncation. The full-clip automatic PKH/FS detector is retrospective and has no manual event adjudication, so these outputs are not evidence of a real-time detector or forecast.
 
@@ -106,7 +106,7 @@ Detailed tables:
 - `per_class_metrics.csv`: precision/recall/F1/support for every fixed class.
 - `confusion_matrices.csv`: exact confusion counts (class order 0–12 for zone; 0 inside / 1 outside for binary).
 - `game_bootstrap_ci.csv`: 95% game-cluster intervals for Accuracy, Macro F1, Balanced Accuracy, and Log Loss.
-- `paired_comparisons.csv`: paired, same-pitch, same-game bootstrap comparisons for the predeclared B1/B2, D/D+, and R_time/K_time pairs.
+- `paired_comparisons.csv`: paired, same-pitch, same-game bootstrap comparisons for the predeclared frequency baseline/context model, DTW geometry/geometry-plus-time models, and original-time TCN/GRU pairs.
 - `test_predictions_target_free.csv`: saved predictions and class probabilities with no truth column.
 - `test_access_audit.csv`: target-access order and target counts.
 - `selection_lock.json`: fixed model list, group assignments, candidate IDs, rules, and input hashes.

@@ -13,6 +13,10 @@ RQ1에서 관찰된 2D 투구 동작의 변동이 반드시 구역(zone) 정보�
 
 **실험 결과가 개선되지 않아도 유효한 연구 결과다.** 개선이 없으면 관찰 범위·표본·카메라·이벤트 정의·2D 관측 한계를 설명한다. 여러 투수·3D 복원은 후속 연구이지, 현재 Cole 테스트 성능을 보고 무제한 시도하는 절차가 아니다.
 
+## 0.1 별도 3선수 후속 비교
+
+Ohtani·Yu Darvish·Gerrit Cole의 7개 모델 조건 × 2개 목표 결과는 [사람이 읽는 비교표](reports/three_pitcher_comparison/README.md)에서 확인한다. 이 표는 기존 Cole E7 Test 평가와 구분되는 탐색적 후속 실험이다. Cole의 독립성 감사 및 수정 코호트는 [Cole 후속 보고서](reports/cole_followup/README.md)에, 비교에서 제외된 파일럿은 [감사 기록](reports/cole_followup_pilot_superseded/README.md)에 남겼다. 원래 E7 분할·정답 접근·복구 기록은 수정하지 않았다.
+
 ## 1. 선행 연구와 근거 문서 (먼저 읽기)
 
 1. `docs/project_design.md`, `docs/project_design_detailed.md`, `docs/team_execution_checklist.md` — 원래의 0. 원본·DTW 대응 보존 → 1. Feature Engineering → 2. RQ1 → 3. RQ2 → 4. RQ3 설계 및 역할.
