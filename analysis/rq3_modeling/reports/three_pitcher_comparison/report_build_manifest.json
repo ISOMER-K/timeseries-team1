@@ -1,0 +1,171 @@
+{
+  "created_utc": "2026-11-19T13:57:07.673692+00:00",
+  "purpose": "human-readable aggregation of already persisted three-pitcher RQ3 follow-up outputs",
+  "builder_script": {
+    "path": "scripts/build_three_pitcher_comparison.py",
+    "sha256": "1dba1b588c29c7f0dc343f97f14c6a477277635c3b0c4cfdd169bd98d8c78ff0"
+  },
+  "models_refit": false,
+  "predictions_generated": false,
+  "test_labels_read": false,
+  "test_scores_recalculated": false,
+  "input_files": [
+    {
+      "path": "reports/cole_followup/confusion_matrices.csv",
+      "sha256": "a38e205c69376b0f180e51ed2b15929297d54647f26d989e49b819400bf68742",
+      "rows": 1211
+    },
+    {
+      "path": "reports/cole_followup/feature_lineage.csv",
+      "sha256": "d46bcbb5d10ea4b5fd217234feb5ba041c4fd7c9d42882a57c49e9791d43d623",
+      "rows": 14
+    },
+    {
+      "path": "reports/cole_followup/fit_log.csv",
+      "sha256": "76b054f95efe4879ea8dcd4458cc7aa50049beaa611cd8f2bd2c152bc8eb3e96",
+      "rows": 14
+    },
+    {
+      "path": "reports/cole_followup/game_bootstrap_ci.csv",
+      "sha256": "f3dfdcae4f2c2ef11a4fa95916ee8f8701c820be33d19c4382adfcf9acbca35b",
+      "rows": 56
+    },
+    {
+      "path": "reports/cole_followup/paired_comparisons.csv",
+      "sha256": "b7ecdc35197c4bfae7e23ede83e925022bd615b5e977e83f2f9d65a3b7300301",
+      "rows": 6
+    },
+    {
+      "path": "reports/cole_followup/per_class_metrics.csv",
+      "sha256": "e348851b5bc4fca3a4e45d586d6b46a6542756e6e6e49712c48f1e66b9e86946",
+      "rows": 105
+    },
+    {
+      "path": "reports/cole_followup/run_manifest.json",
+      "sha256": "a96ea2afde7253eee1a563b8771b4335b3883b99a4655e26efd3795a768de798",
+      "rows": null
+    },
+    {
+      "path": "reports/cole_followup/selection_lock.json",
+      "sha256": "7e5e771ab0fa5fe2114874b75e040916367bcef6d9be8a0f6a00207290b8b45c",
+      "rows": null
+    },
+    {
+      "path": "reports/cole_followup/split_support.csv",
+      "sha256": "ba21ebf09b355ca788aee1cecbfff1a4a10329daca85687c09ae7dddc39588c3",
+      "rows": 3
+    },
+    {
+      "path": "reports/cole_followup/test_metrics.csv",
+      "sha256": "ebd84d5287eeb6ec0fe3ffb0013cdde489c3ec29c358f68f4311c5396564b5ec",
+      "rows": 14
+    },
+    {
+      "path": "reports/cole_followup/training_loss.csv",
+      "sha256": "deb5c941fdae6a752888999c60654a8797f0327406233853abd71aeb70d99f25",
+      "rows": 160
+    },
+    {
+      "path": "reports/multi_pitcher_followup/confusion_matrices.csv",
+      "sha256": "e10b7175579c84ee579ce629d07e0f3d07b526a1ad071bc98e40ff380f4d4643",
+      "rows": 2422
+    },
+    {
+      "path": "reports/multi_pitcher_followup/feature_lineage.csv",
+      "sha256": "b618f146843f5e2dc233445d87e422c523c6e6511d9c40a060e73c9604e35d4a",
+      "rows": 28
+    },
+    {
+      "path": "reports/multi_pitcher_followup/fit_log.csv",
+      "sha256": "5d07b50b1d49c947e95f5d95c4ee00d713befffe357720aa38821e065b61cd84",
+      "rows": 28
+    },
+    {
+      "path": "reports/multi_pitcher_followup/game_bootstrap_ci.csv",
+      "sha256": "4b0e4c5ed88218494909141bbf02123b5b2cc4abfd528ace40ba8fcdde61a5eb",
+      "rows": 112
+    },
+    {
+      "path": "reports/multi_pitcher_followup/paired_comparisons.csv",
+      "sha256": "ddef6539a79006d3fc35273cfb2801c3684dc6f083ec90e37169b2dd3694ba54",
+      "rows": 12
+    },
+    {
+      "path": "reports/multi_pitcher_followup/per_class_metrics.csv",
+      "sha256": "ebb6b8ffd1410ff52aae4a698195d046eb88b6c2292c157b424fcc4cf5287b86",
+      "rows": 210
+    },
+    {
+      "path": "reports/multi_pitcher_followup/run_manifest.json",
+      "sha256": "a9e43ced42e211f661532dfba9e40e498d8f42e357fae91f85151164a9c27417",
+      "rows": null
+    },
+    {
+      "path": "reports/multi_pitcher_followup/split_support.csv",
+      "sha256": "fb634ebb8bdc21d339b1867e9d217c79a817b73bb61a723cb74d9870dcd163cb",
+      "rows": 6
+    },
+    {
+      "path": "reports/multi_pitcher_followup/test_metrics.csv",
+      "sha256": "6935a21e582338fb32ea240dd366f57c4a7df1e26a080a733dffdc3e75c30fef",
+      "rows": 28
+    },
+    {
+      "path": "reports/multi_pitcher_followup/training_loss.csv",
+      "sha256": "bffe94b0e6da6e984c15950df2c4e93dc84c3d31f67b33ad124ad45fa53366c7",
+      "rows": 320
+    }
+  ],
+  "output_files": [
+    {
+      "path": "three_pitcher_results.csv",
+      "sha256": "ed7c20d6e0fe66f2231fde6b041876da0e2b9611a25926bcda698a66957b721a",
+      "rows": 42
+    },
+    {
+      "path": "three_pitcher_per_class_metrics.csv",
+      "sha256": "7a24085d6bfaec1497eefe089847809be5c92e6c6f4a6f44c1e966aebbf37f7e",
+      "rows": 315
+    },
+    {
+      "path": "three_pitcher_confusion_matrices.csv",
+      "sha256": "7b01eefde0da6207992b40b1bc6965e42a03f5571f4fdcc2de3add29c2a29e15",
+      "rows": 3633
+    },
+    {
+      "path": "three_pitcher_game_bootstrap_ci.csv",
+      "sha256": "c7380b8487752cf9e7347e0ae0378d9ed9fa49db583ce57f15703d14248d074b",
+      "rows": 168
+    },
+    {
+      "path": "three_pitcher_paired_comparisons.csv",
+      "sha256": "037694af3efe674e592fea19a170497a724a2d51bacf008a7b3ef9ece3c4cec7",
+      "rows": 18
+    },
+    {
+      "path": "three_pitcher_training_loss.csv",
+      "sha256": "f56a7d867c1dc79d82a96c6fb035d23919fc5341c8543dd9b424115d5f99de69",
+      "rows": 480
+    },
+    {
+      "path": "three_pitcher_fit_lineage.csv",
+      "sha256": "1882c493b82a75f16e3ba0656fdce62db876912c15737f0e6c64689d32ad367a",
+      "rows": 42
+    },
+    {
+      "path": "split_summary.csv",
+      "sha256": "6ec1ace3fceda62b469a99e2d3bd77aebfe8548e7bca90936e72e58b984aa0ba",
+      "rows": 9
+    },
+    {
+      "path": "model_input_guide.csv",
+      "sha256": "5c5c33c9ad3aee3d376e816de9bb6ba71974b586d4404373ff9820a93f7455b8",
+      "rows": 7
+    },
+    {
+      "path": "README.md",
+      "sha256": "4b0d3ac16a4cb75000b7858035dd775e33c6256bec51935f33b5ea6ae8724cee",
+      "rows": null
+    }
+  ]
+}
