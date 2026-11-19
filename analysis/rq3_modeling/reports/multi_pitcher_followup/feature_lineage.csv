@@ -1,0 +1,29 @@
+player,model_id,input_code,target,n_input_features,test_support,fit_scope,notes
+Ohtani,B1,NONE,zone_id,0,167,Train+Validation only,Train+Validation class-frequency prior; no Test labels used
+Ohtani,B1,NONE,outside,0,167,Train+Validation only,Train+Validation class-frequency prior; no Test labels used
+Ohtani,B2,C,zone_id,22,167,Train+Validation only,PBP pre-pitch context; custom NumPy logistic converged=True; iterations=7
+Ohtani,B2,C,outside,22,167,Train+Validation only,PBP pre-pitch context; custom NumPy logistic converged=True; iterations=5
+Ohtani,T05,C+U+T_geometry,zone_id,226,167,Train+Validation only,GaussianNB var_smoothing=1e-9; context/pose missing values fit on Train+Validation only
+Ohtani,T05,C+U+T_geometry,outside,226,167,Train+Validation only,GaussianNB var_smoothing=1e-9; context/pose missing values fit on Train+Validation only
+Ohtani,Q06,D,zone_id,17,167,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Ohtani,Q06,D,outside,17,167,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Ohtani,Q06,D+,zone_id,19,167,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Ohtani,Q06,D+,outside,19,167,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Ohtani,Q06,R_time,zone_id,80,167,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q06 fixed 20 epochs
+Ohtani,Q06,R_time,outside,80,167,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q06 fixed 20 epochs
+Ohtani,Q07,K_time,zone_id,87,167,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q07 fixed 20 epochs
+Ohtani,Q07,K_time,outside,87,167,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q07 fixed 20 epochs
+Darvish,B1,NONE,zone_id,0,181,Train+Validation only,Train+Validation class-frequency prior; no Test labels used
+Darvish,B1,NONE,outside,0,181,Train+Validation only,Train+Validation class-frequency prior; no Test labels used
+Darvish,B2,C,zone_id,22,181,Train+Validation only,PBP pre-pitch context; custom NumPy logistic converged=True; iterations=6
+Darvish,B2,C,outside,22,181,Train+Validation only,PBP pre-pitch context; custom NumPy logistic converged=True; iterations=4
+Darvish,T05,C+U+T_geometry,zone_id,226,181,Train+Validation only,GaussianNB var_smoothing=1e-9; context/pose missing values fit on Train+Validation only
+Darvish,T05,C+U+T_geometry,outside,226,181,Train+Validation only,GaussianNB var_smoothing=1e-9; context/pose missing values fit on Train+Validation only
+Darvish,Q06,D,zone_id,17,181,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Darvish,Q06,D,outside,17,181,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Darvish,Q06,D+,zone_id,19,181,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Darvish,Q06,D+,outside,19,181,Train+Validation only,Train+Validation-only DTW template/scaler; template_length=32; TCN fixed 20 epochs
+Darvish,Q06,R_time,zone_id,80,181,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q06 fixed 20 epochs
+Darvish,Q06,R_time,outside,80,181,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q06 fixed 20 epochs
+Darvish,Q07,K_time,zone_id,87,181,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q07 fixed 20 epochs
+Darvish,Q07,K_time,outside,87,181,Train+Validation only,Train+Validation-only scaler; original-time order; padded max=32; Q07 fixed 20 epochs

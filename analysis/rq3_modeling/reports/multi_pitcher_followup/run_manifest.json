@@ -1,0 +1,52 @@
+{
+  "status": "COMPLETED_EXPLORATORY_FOLLOWUP",
+  "runtime_python": "3.12.13 | packaged by Anaconda, Inc. | (main, Mar 19 2026, 20:12:32) [Clang 20.1.8 ]",
+  "runtime_platform": "darwin",
+  "source_manifest_sha256": "0a9306b496988aaee44353752ee35cb5379b914badfd24e080df47ecb00c2509",
+  "selection_lock_sha256": "1240a9a746a8bafc8bd446114aa0fb66f2e5d614c6cfe0aa6c63defaf72c2329",
+  "input_quality_exclusions_sha256": "92b0c46e3ae40b3796edc628c0f271d2aa21cab98090d78bfa3f25b98af6428a",
+  "test_predictions_sha256": "72e43e78c3163cb24039978b441511d516143c225912aef00a112e78b98e6f68",
+  "test_target_access": "Test zones were read after all target-free model predictions were written",
+  "prior_exposure": "Pooled zone counts had been inspected during official-source coverage preflight before the follow-up split lock; results are exploratory",
+  "test_retraining_or_tuning_after_score": false,
+  "model_conditions": [
+    {
+      "model_id": "B1",
+      "input_code": "NONE",
+      "family": "frequency baseline"
+    },
+    {
+      "model_id": "B2",
+      "input_code": "C",
+      "family": "context multinomial logistic"
+    },
+    {
+      "model_id": "T05",
+      "input_code": "C+U+T_geometry",
+      "family": "Gaussian Naive Bayes"
+    },
+    {
+      "model_id": "Q06",
+      "input_code": "D",
+      "family": "small TCN"
+    },
+    {
+      "model_id": "Q06",
+      "input_code": "D+",
+      "family": "small TCN"
+    },
+    {
+      "model_id": "Q06",
+      "input_code": "R_time",
+      "family": "small TCN"
+    },
+    {
+      "model_id": "Q07",
+      "input_code": "K_time",
+      "family": "small GRU"
+    }
+  ],
+  "test_metrics_rows": 28,
+  "test_per_class_rows": 210,
+  "test_confusion_rows": 2422
+}
