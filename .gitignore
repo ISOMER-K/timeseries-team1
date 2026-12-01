@@ -241,3 +241,6 @@ __marimo__/
 # Shared extracted and preprocessed datasets
 !/data/extracted/**
 !/data/preprocessed/**
+
+# FMPT v9 Darvish delivery (827MB, unpacked from Drive "fmpt_darvish (sl포함).zip") — keep local
+/data/extracted/darvish_v9/

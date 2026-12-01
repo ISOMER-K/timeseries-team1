@@ -1,0 +1,3 @@
+comp,subset,n,games_train,games_validation,games_test,overlap_train&validation,overlap_train&test,overlap_validation&test,prior_fml_test_games_in_sample,context_missing_rows,A8_row_order_matches_C9,forbidden_cols_in_matrices,FF_identical_across_comparisons
+ff_st,include_main,1528,112,24,25,0,0,0,0,0,True,0,True
+ff_sl,include_main_same_season,857,75,17,17,0,0,0,0,0,True,0,True
