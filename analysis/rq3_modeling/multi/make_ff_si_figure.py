@@ -102,6 +102,34 @@ for comp, keep in [("cueto_ff_sl", ("FF", "SL")), ("cueto_ff_si", ("SI",))]:
 traj = dict(rows)
 phase_idx = {j: [cols.index(f"phase{p:02d}_{j}") for p in range(32)] for j, _ in JOINTS}
 
+def panel_b(ax):
+    for comp in COMP_LAB:
+        dd = stats[comp]["d"]
+        ax.plot(np.arange(1, len(dd) + 1), dd, color=COMP_COL[comp], lw=2,
+                label=f"{COMP_LAB[comp]}  (> 0.6: {int((dd > 0.6).sum())} features)")
+    ax.axhline(0.6, color="#B8BCC3", lw=0.8, ls="--")
+    ax.axhline(0.5, color="#B8BCC3", lw=0.8)
+    ax.set_xlabel("Feature rank (descending, 281 features)")
+    ax.set_ylabel("Single-feature AUC")
+    ax.set_title("B. Single-feature separability", fontsize=13, fontweight="bold")
+    ax.legend(frameon=False, fontsize=10)
+
+
+def panel_c(ax):
+    for k, comp in enumerate(COMP_LAB):
+        s = stats[comp]
+        ax.violinplot(s["null"], positions=[k], vert=False, widths=0.7, showextrema=False)["bodies"][0].set(
+            facecolor="#B8BCC3", edgecolor="none", alpha=0.7)
+        ax.plot([np.quantile(s["null"], 0.95)] * 2, [k - 0.3, k + 0.3], color="#666", lw=1, ls=":")
+        ax.plot(s["real"], k, "o", ms=10, color=COMP_COL[comp], mec="white", mew=1.5, zorder=3)
+        ax.text(s["real"] + 0.012, k + 0.22, f"{s['real']:.2f}  (p={s['p']:.2f})", fontsize=10, fontweight="bold")
+    ax.set_yticks(range(3), [COMP_LAB[c] for c in COMP_LAB])
+    ax.axvline(0.5, color="#B8BCC3", lw=0.8)
+    ax.set_xlabel("Motion model P4 AUC (game-grouped 5-fold CV)")
+    ax.set_title("C. Real AUC vs shuffled labels (grey)", fontsize=13, fontweight="bold")
+    ax.text(0.99, 0.02, "Dashed: 95th percentile of shuffled", transform=ax.transAxes, ha="right", fontsize=9.5, color="#666")
+
+
 fig = plt.figure(figsize=(17, 10))
 gs = fig.add_gridspec(2, 3, hspace=0.42, wspace=0.26)
 x = np.arange(32) / 31 * 100
@@ -119,31 +147,9 @@ for i, (j, lab) in enumerate(JOINTS):
     if i == 0:
         ax.legend(frameon=False, fontsize=10, loc="best")
 
-ax = fig.add_subplot(gs[1, 0])
-for comp in COMP_LAB:
-    dd = stats[comp]["d"]
-    ax.plot(np.arange(1, len(dd) + 1), dd, color=COMP_COL[comp], lw=2,
-            label=f"{COMP_LAB[comp]}  (> 0.6: {int((dd > 0.6).sum())} features)")
-ax.axhline(0.6, color="#B8BCC3", lw=0.8, ls="--")
-ax.axhline(0.5, color="#B8BCC3", lw=0.8)
-ax.set_xlabel("Feature rank (descending, 281 features)")
-ax.set_ylabel("Single-feature AUC")
-ax.set_title("B. Single-feature separability", fontsize=13, fontweight="bold")
-ax.legend(frameon=False, fontsize=10)
+panel_b(fig.add_subplot(gs[1, 0]))
 
-ax = fig.add_subplot(gs[1, 1])
-for k, comp in enumerate(COMP_LAB):
-    s = stats[comp]
-    ax.violinplot(s["null"], positions=[k], vert=False, widths=0.7, showextrema=False)["bodies"][0].set(
-        facecolor="#B8BCC3", edgecolor="none", alpha=0.7)
-    ax.plot([np.quantile(s["null"], 0.95)] * 2, [k - 0.3, k + 0.3], color="#666", lw=1, ls=":")
-    ax.plot(s["real"], k, "o", ms=10, color=COMP_COL[comp], mec="white", mew=1.5, zorder=3)
-    ax.text(s["real"] + 0.012, k + 0.22, f"{s['real']:.2f}  (p={s['p']:.2f})", fontsize=10, fontweight="bold")
-ax.set_yticks(range(3), [COMP_LAB[c] for c in COMP_LAB])
-ax.axvline(0.5, color="#B8BCC3", lw=0.8)
-ax.set_xlabel("Motion model P4 AUC (game-grouped 5-fold CV)")
-ax.set_title("C. Real AUC vs shuffled labels (grey)", fontsize=13, fontweight="bold")
-ax.text(0.99, 0.02, "Dashed: 95th percentile of shuffled", transform=ax.transAxes, ha="right", fontsize=9.5, color="#666")
+panel_c(fig.add_subplot(gs[1, 1]))
 
 ax = fig.add_subplot(gs[1, 2])
 for comp in COMP_LAB:
@@ -160,3 +166,14 @@ fig.suptitle("Cueto FF · SI · SL pose comparison: trajectories, per-feature AU
              fontsize=15, fontweight="bold", y=0.985)
 fig.savefig(OUT, bbox_inches="tight", facecolor="white")
 print("saved", OUT)
+
+# K3: compact two-panel version for the main talk (same numbers as G10 B and C)
+fig, axs = plt.subplots(1, 2, figsize=(15, 5.4), gridspec_kw={"wspace": 0.3})
+panel_b(axs[0])
+panel_c(axs[1])
+axs[0].set_title("A. Single-feature separability", fontsize=13, fontweight="bold")
+axs[1].set_title("B. Real AUC vs shuffled labels (grey)", fontsize=13, fontweight="bold")
+fig.suptitle("Cueto pitch pairs: single-feature AUC and permutation test (train+val games only)",
+             fontsize=15, fontweight="bold", y=1.03)
+fig.savefig(D.OUT / "figures/K3_cueto_ff_si_no_signal.png", bbox_inches="tight", facecolor="white")
+print("saved K3")

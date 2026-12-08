@@ -1,43 +1,190 @@
-# RQ3 발표 키트 (12/12 PPT 제작용)
+# RQ3 발표 키트 — 짧은 발표용 (12/12)
 
-작성 2026-12-08. 수치는 모두 `multi_v3/` 아래 CSV와 README에서 가져왔다. 그림은 `ppt_figures/`에 슬라이드 번호순으로 링크해 두었다(원본은 `figures/`). 그림 글자는 모두 영어이고 제목은 가운데 정렬이다(영어 수업).
-- **본문:** 다르빗슈 2개 비교(FF–ST, FF–SL) + 새 4개 비교(Darvish ST–SL, Cueto FF–SL·FF–SI·SL–SI)
-- **기존 다르빗슈 단독 구성안:** `../darvish_v9/final/NARRATIVE_PLAN.md`. 이 키트는 그 구성을 두 투수 6개 비교로 넓힌 것이다.
+작성: 2026-12-08 (짧은 발표용으로 다시 구성). 수치는 모두 `multi_v3/` CSV와 README에서 가져왔다.
 
-## 0. 한 문장 결론
-> 공을 놓기 전(다리 최고점 → 앞발 착지) 2D 자세만으로, **6개 구종 조합 중 4개**에서 상황 정보보다 구종을 잘 맞힌다(test AUC 0.76–0.90).
-> 반면 **직구끼리(쿠에토 포심–싱커)는 구분되지 않는다**(0.61). 방송 2D 포즈에서는 **경기 단위 정규화**가 필수다.
+**그림 위치**
+- 본 발표: `ppt_figures/main/`
+- 부록: `ppt_figures/appendix/`
 
-## 1. 슬라이드 구성 (본문 14장 + 부록)
-| # | 제목 (제안) | 핵심 메시지 | 그림 (`ppt_figures/`) |
+모두 링크이고 원본은 `figures/`에 있다. 그림 글자는 영어, 제목은 가운데 정렬이다.
+
+**발표 시간 가정**
+- 본 슬라이드 5장(표지 제외), 약 5분으로 잡았다.
+- 3분이면 S2의 그림을 빼고, S4 설명을 한 문장으로 줄인다.
+- RQ3가 팀 발표의 한 부분이면 S2–S6만 쓴다.
+
+---
+
+## 0. 핵심 주장 3개
+
+발표에서 남겨야 할 메시지는 이 3개뿐이다. 나머지는 모두 부록으로 보낸다.
+
+1. **동작만으로 구종을 맞힌다.**
+   - 공을 놓기 전 2D 자세만으로, 처음 보는 경기의 구종을 맞힌다.
+   - 6개 조합 중 4개에서 상황 정보(볼카운트·주자 등)보다 유의하게 높다.
+   - 최고는 다르빗슈 FF vs ST로, 자세 0.90 vs 상황 0.55다.
+2. **정보는 동작의 흐름에 있다.**
+   - 자세 두 장 → 궤적: 5개 조합에서 +0.05–0.14
+   - 시간(동작 길이) 추가: 거의 0
+   - 방송 영상이라 경기 단위 정규화가 필요하다 (FF–ST 0.84 → 0.90).
+3. **동작이 같으면 실패한다.**
+   - 쿠에토 포심 vs 싱커는 같은 직구 계열이라 몸 관절 자세 차이가 없다.
+   - 특징 281개 중 0.6을 넘는 것이 4개, 순열 검정 p = 0.24다.
+   - 이때는 상황(볼카운트)이 이긴다.
+
+단순한 로지스틱 회귀가 LightGBM·LSTM과 같거나 낫다. 이 점은 결론 슬라이드에 한 줄로만 넣는다.
+
+---
+
+## 1. 본 발표 슬라이드
+
+헤드라인은 슬라이드 맨 위 제목에 그대로 쓴다. 주장형 문장이다. 그림 제목은 데이터만 설명하므로 헤드라인과 겹치지 않는다.
+
+### S1. 표지
+- **Title:** Can the Body Tip the Pitch? Predicting Pitch Type from Pre-release 2D Pose
+- **Subtitle:** RQ3 · Darvish & Cueto · broadcast video
+- 팀원 이름, 날짜
+
+### S2. Question & Approach
+- **Headline:** Can we tell the pitch type before the ball is released?
+- **그림:** 왼쪽에 투구 단계 모식도를 PPT 도형으로 그린다.
+  - Peak knee height → Foot strike → (Release)
+  - 앞의 두 점 사이 구간만 "What we use"로 강조한다.
+  - 시간이 남으면 `main/S2_optional_C3_darvish_same_game.png`의 한 줄을 잘라 넣는다.
+- **Bullets (EN):**
+  - Data: broadcast video → 2D body pose (12 joints), 2 pitchers, 6 pitch-type pairs
+  - Window: peak knee height → foot strike (before release)
+  - Model: logistic regression; add inputs step by step
+  - Test: held-out games only, evaluated once (ROC-AUC, 0.5 = chance)
+  - Pose is centred on each game's average pose (removes camera/stadium differences)
+- **Script (≈50 s):**
+  > "Our question is simple: can you tell which pitch is coming from the pitcher's body alone, before the ball is released? We used broadcast video of Darvish and Cueto and extracted 2D body pose. We only look at the window from peak knee height to foot strike. We train a simple logistic regression and test it on games the model has never seen, only once. One important step: because cameras differ from game to game, we subtract each game's average pose."
+
+### S3. Main result
+- **Headline:** Pre-release pose beats game context in 4 of 6 pitch pairs
+- **그림:** `main/S3_K1_headline.png`
+- **Bullets (EN):**
+  - Best: Darvish four-seam vs sweeper — pose **0.90** vs context 0.55
+  - Pose is above chance in 5 of 6 pairs (0.76–0.90)
+  - Exception: Cueto four-seam vs sinker — context wins (0.74 vs 0.61)
+- **Script (≈60 s):**
+  > "Grey is a model that only knows the game situation: count, runners, outs, batter side. Blue is our pose model. For Darvish's four-seam versus sweeper, pose reaches 0.90, while context is barely above chance. In four of six pairs, pose is significantly better than context. The one clear exception is Cueto's four-seam versus sinker, which I'll come back to."
+
+### S4. What carries the signal
+- **Headline:** The movement trajectory adds information; timing does not
+- **그림:** `main/S4_K2_input_ladder.png`
+- **Bullets (EN):**
+  - Two key poses → full trajectory: **+0.05 to +0.14** in 5 pairs
+  - Adding movement duration: ≈ 0 (one exception, Cueto FF–SL)
+  - Game normalisation matters: Darvish FF–ST 0.84 → 0.90, FF–SL 0.65 → 0.77
+- **Script (≈50 s):**
+  > "We added inputs one at a time. A single foot-strike pose is weak. Adding the full movement path between the two key poses gives the biggest jump, the shaded area. Adding how long the motion takes adds almost nothing. So the cue is in the shape of the movement, not its speed. And without per-game normalisation, the model partly learns the camera, not the pitcher."
+
+### S5. When it fails
+- **Headline:** When two pitches share the same motion, pose cannot separate them
+- **그림:**
+  - 왼쪽 큰 그림: `main/S5a_K3_cueto_ff_si_no_signal.png`
+  - 오른쪽 작은 그림: `main/S5b_G11_cueto_count_ff_si.png`
+  - 공간이 부족하면 G11은 부록 A07로 보내고 숫자만 말한다.
+- **Bullets (EN):**
+  - Cueto four-seam vs sinker: only 4 of 281 features exceed AUC 0.6
+  - Pose model = shuffled labels (p = 0.24); other Cueto pairs p ≈ 0.01
+  - Context wins because of pitch selection by count: sinker 59% at 0-0, four-seam 94% at 2-2
+- **Script (≈60 s):**
+  > "Why does four-seam versus sinker fail? Both are fastballs, and the body moves the same way. On the left, no single body feature separates them, and the full model is no better than random labels. Cueto's other pairs are clearly separable. The difference between a four-seam and a sinker is in the grip and wrist, which 2D body joints do not capture. Instead, Cueto chooses the pitch by count. He throws sinkers early in the count and four-seamers with two strikes, so context wins here."
+
+### S6. Takeaways
+- **Headline:** Takeaways
+- **Bullets (EN):**
+  1. Pre-release 2D pose predicts pitch type in unseen games (up to AUC 0.90)
+  2. The signal is in the movement trajectory, not timing; per-game normalisation is essential
+  3. It fails when pitches share the motion (four-seam vs sinker)
+  4. A simple logistic regression matches LightGBM, MiniRocket and LSTM
+- **Limitations (작은 글씨):** same pitcher, new games only · test sets are small (16–25 games) · 2D broadcast pose has no grip or wrist detail
+- **Script (≈40 s):**
+  > "To summarise: the body does tip the pitch, but only when the pitches are thrown with different motions. The information is in the trajectory, and a simple model is enough. Our results apply to new games of the same pitcher, and test sets are small, so confirming on more pitchers is the next step."
+
+**합계:** 약 4분 20초. 표지와 전환을 넣으면 5분이다.
+
+---
+
+## 2. Appendix (질문 대비)
+
+각 슬라이드에는 헤드라인 한 줄과 그림 하나만 넣는다. 아래 표는 예상 질문 순서다.
+
+| # | 그림 (`ppt_figures/appendix/`) | Headline (EN) | 이 질문이 나오면 |
 |---|---|---|---|
-| 1 | 질문 | 공을 놓기 전 동작만으로 구종을 알 수 있나? 어떤 정보가 도움이 되나? | 투구 단계 모식도 (PPT에서 새로 그림: 다리 최고점·앞발 착지·릴리스) |
-| 2 | 데이터 | 2명, 4구종, 6개 비교. 방송 영상 2D 포즈(준호님 전처리) | 표 2-1 |
-| 3 | 설계 | 모델은 LR 하나, 입력을 한 칸씩 늘리는 사다리. 경기 단위 split, test 1회 | 표 3-1 + 절차 흐름도 (새로 그림) |
-| 4 | 핵심 결과 | 6개 중 4개가 사전 규칙을 통과했다 | `04_G1_ladder_all.png` + 표 4-1 |
-| 5 | 무엇이 정보를 더하나 | 궤적 단계 점추정은 +0.09–0.14로 같은 방향(새 비교는 CI가 0 포함). 시간은 Cueto FF–SL에서만 | `05_G8_phase_curve.png` + 표 5-1 |
-| 6 | 시간·시즌만으로는? | 시간만 0.42–0.57, 시즌만 0.46–0.60이다. 구분력은 동작의 *모양*에서 나온다 | `06_G3_baselines.png` |
-| 7 | 상황 모델이 강한 이유 = 볼카운트 | 다르빗슈 SL·쿠에토 SI는 볼카운트에 따라 비율이 크게 바뀐다(지혜님 분석과 같은 방향) | `07_G5_count_ablation.png`, `07_G11_cueto_count_ff_si.png`, 지혜님 히트맵 |
-| 8 | 왜 정규화가 필요한가 | 경기·시즌 신호를 지우면 ST–SL P2 +0.17*, 해를 끼친 비교는 없다 | `08_G2_before_after.png` |
-| 9 | 모델을 바꾸면 | LightGBM·MiniRocket·LSTM이 대부분 LR을 넘지 못한다. 예외는 Cueto FF–SL MiniRocket 0.92* | `09_G9_models.png` |
-| 10 | 0.8 미만은 왜? | FF–SL은 test가 작고, ST–SL·SL–SI는 신호가 중간 크기, FF–SI는 신호가 없다. 데이터를 늘려도 +0.03–0.06 | `10_G14_learning_curve.png` + 표 10-1 |
-| 11 | 자세 차이는 얼마나 큰가 | 쿠에토 안에서 FF–SI의 자세 차이가 가장 작고, SL만 따로 벗어난다 | `11_C1_cueto_mean_pose_strip.png`, `11_C0_difference_size_all_pairs.png` |
-| 12 | 포심–싱커는 왜 안 되나 | 특징 하나로 0.6을 넘는 게 281개 중 4개, 순열 검정 p = 0.24, 어떤 모델·설정도 0.6 미만 | `12_G10_cueto_ff_si_evidence.png` |
-| 13 | 반론 점검: 세트포지션? | 자세로 주자 유무를 0.90–0.97로 맞히지만, 주자 없는 투구만 써도 구종 AUC는 같거나 높다 | `13_G15_runners.png` |
-| 14 | 한계와 결론 | 같은 투수의 새 경기까지만. test가 작다(16–25경기). 확증은 새 데이터에서 | – |
+| A01 | (표) 아래 표 2-1 | Data by pitch pair | "데이터가 얼마나 되나?" |
+| A02 | `A02_G1_ladder_all.png` | Full input ladder for all six pairs | "칸마다 수치는?" |
+| A03 | `A03_G2_before_after.png` | Game normalisation improves AUC without hurting any pair | "정규화가 정말 필요한가?" |
+| A04 | `A04_G9_models.png` | Complex models do not beat logistic regression | "딥러닝은?" |
+| A05 | `A05_G14_learning_curve.png` | More data adds only +0.03–0.06 | "데이터가 적어서 아닌가? 0.8을 못 넘는 이유는?" |
+| A06 | `A06_G15_runners.png` | Results hold when only bases-empty pitches are used | "주자가 있으면 세트포지션이라 자세가 바뀌지 않나?" |
+| A07 | `A07_G5_count_ablation.png` (+ 지혜님 볼카운트 그림) | Context strength comes from the ball-strike count | "상황 모델은 왜 강한가?" |
+| A08 | `A08_G3_baselines.png` | Timing or season alone cannot predict pitch type | "시간·시즌 차이 아닌가?" |
+| A09 | `A09_G8_phase_curve.png` | Pitch information is spread over the whole motion | "언제부터 갈리나?" |
+| A10 | `A10_C0_difference_size_all_pairs.png` | How large are the pose differences? | "자세 차이 자체는 얼마나?" |
+| A11 | `A11_C1_cueto_mean_pose_strip.png`, `A11_C1_darvish_mean_pose_strip.png` | Mean pose by pitch type | "실제로 어떻게 다른가?" |
+| A12 | `A12_G10_cueto_ff_si_evidence.png` | Full four-seam vs sinker diagnosis | "FF–SI를 더 자세히" |
+| A13 | `A13_G13_sensitivity.png` | Sensitivity checks (feature set, DTW, window, cohort) | "다른 설정이면?" |
+| A14 | `A14_G6_trajectories_*.png` | Joint-angle trajectories | "어느 관절?" |
+| A15 | `A15_G7_effect_size.png` | Effect size by joint × phase | "어느 관절·시점?" |
+| A16 | `A16_G4_prev_pitch_delta.png` | Previous pitch adds nothing | "직전 구종을 쓰면?" |
+| A17 | `A17_C3_cueto_same_game.png` | Example pitches from one game | "예시를 보여달라" |
 
-**부록 (질문 대비)**
-| 그림 | 내용 |
+시간이 부족하면 A01–A07만 만든다. A08–A17은 질문이 나오면 그림 파일을 바로 연다.
+
+---
+
+## 3. 예상 질문과 답 (EN, 한두 문장)
+
+- **Is the sample too small?**
+  > "Learning curves add only 0.03–0.06 from 40% to 100% of the data, and four-seam vs sinker stays at chance even when matched in size to a pair that works (A05)."
+- **Why not deep learning?**
+  > "LSTM and MiniRocket did not beat logistic regression except one pair; with 300–1,300 pitches a simple model is enough (A04)."
+- **Set position with runners on?**
+  > "Pose does detect runners, but using only bases-empty pitches gives the same or higher AUC (A06)."
+- **Is the context model just class imbalance?**
+  > "No. AUC is insensitive to class ratio, and 1:1 downsampling (Darvish FF–SL) gives the same result. Context works because pitch choice depends on the count (A07)."
+- **Why below 0.8 for some pairs?**
+  > "0.8 was not a pre-set threshold. Darvish FF–SL has a small test set (dev CV 0.88); the breaking-ball pairs have a moderate signal (A05)."
+- **Does the model learn the camera?**
+  > "Raw pose can predict the season with AUC 0.999, which is why we normalise per game. After normalisation, the game average alone gives only 0.54–0.59."
+- **Generalise to other pitchers?**
+  > "Not tested. We train per pitcher; our claim is new games of the same pitcher."
+- **Is this pre-registered?**
+  > "Yes for the four new pairs and model comparisons (plans hashed before testing). Darvish normalisation was added after the first test and is labelled post hoc."
+
+---
+
+## 4. 12일 작업 순서 (1시간)
+
+| 시간 | 할 일 | 나(Claude)에게 할 질문 |
+|---|---|---|
+| 0–5분 | 팀 템플릿을 열고 슬라이드 6장 + 부록 7장의 빈 틀을 만든다 | — |
+| 5–15분 | S2를 만든다. 투구 단계 모식도는 도형 3개와 화살표, 강조 박스로 그린다 | "S2 모식도 도형 배치 다시 알려줘" |
+| 15–30분 | S3–S5에 그림을 넣고 헤드라인·bullet을 붙여넣는다 | "S5 두 그림 배치 어떻게?" / "bullet 더 짧게" |
+| 30–35분 | S6 결론 | — |
+| 35–50분 | 부록 A01–A07을 만든다. 그림 하나와 헤드라인 한 줄씩 | "A01 표 영어로 만들어줘" |
+| 50–60분 | 대본을 읽으며 시간을 재고, 숫자를 이 문서와 대조한다 | "대본 4분으로 줄여줘" / "예상 질문 연습" |
+
+**미리 받아둘 것:** 지혜님 볼카운트 그림 원본(A07). 한국어면 영어 라벨 버전을 요청한다.
+
+---
+
+## 5. 표기 원칙
+| 결과 | 표기 |
 |---|---|
-| `A1_G6_trajectories_darvish.png` / `A1_G6_trajectories_cueto.png` | 정렬 궤적 |
-| `A2_G7_effect_size.png` | 시점 × 관절 효과크기 |
-| `A3_G4_prev_pitch_delta.png` | 직전 구종 추가 효과 (없음) |
-| `A4_G13_sensitivity.png` | 민감도 (C9, DTW, 릴리스까지 구간, 코호트) |
-| `A5_C3_cueto_same_game.png` / `A5_C3_darvish_same_game.png` | 같은 경기 대표 투구의 관절 위치 |
-| `A6_C1_darvish_mean_pose_strip.png` | 다르빗슈 ST·SL 평균 자세 |
-| 다르빗슈 단독 그림 | `../darvish_v9/final/figures/` (F1–F6, S1–S5, A1–A3). 이 그림들은 한국어라 쓰려면 영어로 다시 그려야 한다 |
+| 새 4개 비교의 사다리, 추가 모델 | 사전 등록 (`PLAN.md`, `PLAN_models2.md`, test 1회) |
+| 다르빗슈 FF–ST·FF–SL 정규화와 새 split | 사후 등록 |
+| 진단, 학습곡선, 주자 점검, 자세 차이, 민감도, FF–SI 순열 검정 | 탐색적 (train+val만) |
 
-## 2. 표 (그대로 슬라이드에 옮길 수치)
+"Confirmed / proven"이라는 말은 쓰지 않는다. "We found / suggests"라고 쓴다.
+
+---
+
+## 6. 수치 표 (부록·질문 대비)
+
 
 **표 2-1 데이터**
 | 비교 | 학습(train) | 검증 | test | test 경기 |
@@ -91,41 +238,3 @@
 | Cueto SL vs SI | 0.78 | 0.77 | 0.74 → 0.77 | 신호가 중간 크기 |
 | Cueto FF vs SI | 0.61 | 0.56 | 0.52 → 0.56 | 자세 차이 없음 |
 
-## 3. 슬라이드별 말할 내용과 예상 질문
-- **4 핵심 결과:** "자세만으로 0.76–0.90, 상황보다 +0.19–0.35"(통과한 4개). FF–SI는 상황이 이긴다.
-- **5 정보:** 궤적이 더한다는 점추정은 일관되지만, 새 비교는 test가 작아 "확인하지 못함"이라고 말한다. "차이가 없다"고 하지 않는다.
-- **7 볼카운트:**
-  - 다르빗슈 FF–SL 상황 0.70 → 볼카운트 제외 0.54, 볼카운트만 0.69.
-  - 쿠에토 FF–SI도 볼카운트만으로 0.69다. 초구 SI 59%, 2‑2 FF 94%(모델 표본).
-  - 단, 전체 투구로 보면 연관이 약해진다(V 0.40 → 0.29).
-  - **예상 질문:** "모델 표본이 대표성이 있나?" → 방향은 같고 강도만 부풀려졌다(README 11.3).
-- **9 모델:**
-  - **예상 질문:** "딥러닝을 쓰면 더 좋지 않나?" → LSTM은 데이터가 작아(약 300–1,300구) LR을 넘지 못했다.
-  - MiniRocket은 Cueto FF–SL에서만 유의하게 높았다(0.92).
-- **10 0.8:** 0.8은 사전 기준이 아니다. 세 비교 모두 CI 안에 0.8이 있다. "자세 신호의 크기는 구종 조합마다 0.7–0.9"라고 말한다.
-- **12 FF–SI:**
-  - "몸 관절 2D 자세 기준으로는"이라는 범위를 붙인다.
-  - 포심과 싱커의 차이는 그립과 손목에 있는데, keypoint는 손목 위치 하나뿐이다.
-  - 릴리스까지 구간, C9, 극단값 처리도 모두 개발 CV 0.6 미만이었다.
-- **13 세트포지션:** 주자 효과는 지혜님 분석에서 −7.7%p로 작고, 주자 없는 투구만 써도 결과가 같다.
-- **14 한계:**
-  - 같은 투수의 새 경기로 일반화할 수 있을 뿐, 다른 투수로는 아니다.
-  - 쿠에토는 keypoint 추출 실패로 약 59%가 빠졌다.
-  - 쿠에토 FS 상한은 다르빗슈 값(282 ms)을 그대로 썼다.
-
-## 4. 표기 원칙 (다르빗슈와 같음)
-| 결과 | 표기 |
-|---|---|
-| 새 4개 비교의 사다리, 추가 모델, MiniRocket·LSTM | **사전 등록** (`PLAN.md`, `PLAN_models2.md`, test 1회) |
-| 다르빗슈 FF–ST·FF–SL의 정규화와 새 split | 사후 등록 (다르빗슈 README) |
-| 다르빗슈 FF–ST·FF–SL의 시간·시즌·직전 구종·볼카운트 | 사후 추가 (test를 이미 본 뒤) |
-| 진단, 학습곡선, 주자 점검, 자세 차이 크기, 민감도 | **탐색적 분석** (train+val만, 잠근 결과는 바꾸지 않음) |
-
-- "확증"이라는 말은 쓰지 않는다. 확증은 새 투수나 새 시즌에서 같은 계획으로 한다.
-
-## 5. 남은 것 (발표 전 선택)
-- 투구 단계 모식도와 절차 흐름도는 PPT에서 직접 그린다.
-- 지혜님 그림 3장(볼카운트 히트맵, 같은 볼카운트 비교, 상관 표)은 7번 슬라이드에 함께 넣는다. 원본은 지혜님께 받는다.
-- 다음 사전 등록 후보(발표 후):
-  - 쿠에토 변화구 비교에서 C9 bank나 릴리스까지 구간 사용(개발 CV FF–SL 0.71 → 0.82–0.83)
-  - Cole 데이터
