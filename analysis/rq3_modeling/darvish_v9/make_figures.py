@@ -74,23 +74,7 @@ axs[0].set_ylabel("단일 위상 ROC-AUC")
 fig.suptitle("위상별 AUC: 동작의 어느 구간에서 구종이 갈리나", fontsize=16, fontweight="bold")
 fig.tight_layout(); save(fig, "fig3_phase_curve.png")
 
-# 4 confusion
-K = pd.read_csv(R / "test/confusion_test.csv")
-fig, axs = plt.subplots(1, 2, figsize=(12, 5.5))
-for ax, (c, nm) in zip(axs, [("ff_st", "ST"), ("ff_sl", "SL")]):
-    r = K[(K.comp == c) & (K.rung == "P4")].iloc[0]
-    M = np.array([[r.tn, r.fp], [r.fn, r.tp]], float); P = M / M.sum(1, keepdims=True)
-    ax.imshow(P, cmap="Blues", vmin=0, vmax=1)
-    for i in range(2):
-        for j in range(2):
-            ax.text(j, i, f"{int(M[i,j])}\n{P[i,j]*100:.0f}%", ha="center", va="center", fontsize=20,
-                    fontweight="bold", color="white" if P[i, j] > .45 else "#222")
-    ax.set_xticks([0, 1]); ax.set_xticklabels(["FF", nm]); ax.set_yticks([0, 1]); ax.set_yticklabels(["FF", nm])
-    ax.set_xlabel("예측"); ax.set_ylabel("실제"); ax.set_title(f"FF vs {nm}  (P4, n={int(M.sum())})", fontsize=14)
-    for s in ax.spines.values(): s.set_visible(False)
-    ax.tick_params(length=0)
-fig.suptitle("P4 혼동행렬 (Test, 행 기준 %)", fontsize=16, fontweight="bold")
-fig.tight_layout(); save(fig, "fig4_confusion.png")
+# 4 confusion: removed — superseded by fig8_confusion_models.png (make_figures_extra.py), whose first column is the same LR P4 matrix
 
 # 5 sensitivity
 S = pd.read_csv(R / "val/v6_sensitivity_val.csv")

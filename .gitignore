@@ -248,3 +248,11 @@ __marimo__/
 /data/extracted/darvish_v9_stsl/
 /data/raw_zips/
 /data/work/
+
+# Heavy local deliveries / bundles — shared via Drive, not git
+/data/extracted/cueto_clean_pose/
+/data/out_zips/
+*.zip
+.DS_Store
+# Old AI-generated slide mockups (not project figures)
+/generated_images/

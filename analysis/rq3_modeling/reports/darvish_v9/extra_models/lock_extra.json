@@ -1,0 +1,143 @@
+{
+ "locked_at_utc": "2026-12-01T12:49:04+00:00",
+ "main_lock_sha256": "5c8373532e76e006988cca3134286037332c94ac9af248f11241d31463a4d8b5",
+ "bank": "A8",
+ "settings": {
+  "ff_st": {
+   "M7": {
+    "C": 1.0,
+    "cv_auc": 0.7968821705565617,
+    "n_features": 72
+   },
+   "LGBM": {
+    "params": {
+     "num_leaves": 15,
+     "min_child_samples": 50,
+     "n_estimators": 600
+    },
+    "cv_auc": 0.8218962657690072
+   },
+   "MR": {
+    "C": 0.03162277660168379,
+    "cv_auc": 0.8688247869021632,
+    "n_kernels": 10000,
+    "n_features": 9996
+   },
+   "LSTM": {
+    "hidden": 32,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch": 64,
+    "max_epochs": 150,
+    "patience": 15,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "final_epochs": 40,
+    "val_auc_per_seed_mean": 0.8149038461538461,
+    "val_auc_per_seed_sd": 0.05977542314441502
+   }
+  },
+  "ff_sl": {
+   "M7": {
+    "C": 1.0,
+    "cv_auc": 0.8203984037567584,
+    "n_features": 72
+   },
+   "LGBM": {
+    "params": {
+     "num_leaves": 7,
+     "min_child_samples": 20,
+     "n_estimators": 300
+    },
+    "cv_auc": 0.798611759736204
+   },
+   "MR": {
+    "C": 0.0031622776601683794,
+    "cv_auc": 0.804670576164828,
+    "n_kernels": 10000,
+    "n_features": 9996
+   },
+   "LSTM": {
+    "hidden": 32,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch": 64,
+    "max_epochs": 150,
+    "patience": 15,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "final_epochs": 35,
+    "val_auc_per_seed_mean": 0.721750751754093,
+    "val_auc_per_seed_sd": 0.04944103750210013
+   }
+  }
+ },
+ "lgbm_fixed": {
+  "learning_rate": 0.03,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.5,
+  "class_weight": "balanced",
+  "random_state": 20261201,
+  "n_jobs": 4,
+  "verbose": -1,
+  "deterministic": true,
+  "force_col_wise": true
+ },
+ "lstm_cfg": {
+  "hidden": 32,
+  "dropout": 0.2,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch": 64,
+  "max_epochs": 150,
+  "patience": 15
+ },
+ "pairs": [
+  [
+   "LR_P3",
+   "M7"
+  ],
+  [
+   "LGBM",
+   "LR_P4"
+  ],
+  [
+   "MR",
+   "LR_P4"
+  ],
+  [
+   "LSTM",
+   "LR_P4"
+  ],
+  [
+   "MR",
+   "LSTM"
+  ]
+ ],
+ "mr_kernels": 10000,
+ "seed": 20261201,
+ "lstm_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "m7_definition": "M2 key poses (PKH, FS) + per-feature mean/sd/min/max/q25/q50/q75 over the 32 frames; compared with LR P3 (same key poses + the 32 frames in order)",
+ "final_fit": "train+validation; M7/MR C and LGBM params from train-only CV; LSTM trained for median early-stopping epoch per seed, 5 seeds averaged",
+ "note": "Pre-specified on 2026-12-01 after the LR ladder test had been scored once; test results of these models are reported as secondary/exploratory.",
+ "config_sha256": "fdac4d09297cff9c66295832ff0821b4f871378b6e03bd0af5784f2f21f9b5f9"
+}

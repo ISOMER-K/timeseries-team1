@@ -1,0 +1,79 @@
+{
+ "locked_at_utc": "2026-12-01T13:58:47+00:00",
+ "plan_sha256": "0249f6f67932d11ef9b5526d9f6cc1a123379ae20ca7b9cf705ed68c0cd3fbf2",
+ "comp": "ff_st",
+ "settings": {
+  "M7": {
+   "C": 0.1,
+   "cv_auc": 0.8607761657251052
+  },
+  "LGBM": {
+   "params": {
+    "num_leaves": 7,
+    "min_child_samples": 50,
+    "n_estimators": 600
+   },
+   "cv_auc": 0.8683056976851165
+  },
+  "MR": {
+   "C": 0.0031622776601683794,
+   "cv_auc": 0.8558426130990938
+  },
+  "LSTM": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "final_epochs": 26,
+   "best_epochs": [
+    18,
+    44,
+    28,
+    26,
+    24
+   ],
+   "val_auc_per_seed": [
+    0.8646699584199584,
+    0.895010395010395,
+    0.8759095634095634,
+    0.884485446985447,
+    0.8623960498960498
+   ]
+  }
+ },
+ "lr_C": {
+  "B1": 0.001,
+  "P1": 10.0,
+  "P2": 100.0,
+  "P3": 0.1,
+  "P4": 0.1,
+  "P4+B1": 0.31622776601683794
+ },
+ "phase_C": 10.0,
+ "lgbm_fixed": {
+  "learning_rate": 0.03,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.5,
+  "class_weight": "balanced",
+  "random_state": 20261201,
+  "n_jobs": 4,
+  "verbose": -1,
+  "deterministic": true,
+  "force_col_wise": true
+ },
+ "lstm_cfg": {
+  "hidden": 32,
+  "dropout": 0.2,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch": 64,
+  "max_epochs": 150,
+  "patience": 15
+ },
+ "mr_kernels": 10000,
+ "config_sha256": "a87b5d121214123caf70237f2467428e93b697658212cbdb68968d620cdd4a58"
+}
