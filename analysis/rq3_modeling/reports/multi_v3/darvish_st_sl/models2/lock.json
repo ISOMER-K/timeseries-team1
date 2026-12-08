@@ -1,0 +1,47 @@
+{
+ "locked_at_utc": "2026-12-08T04:45:13+00:00",
+ "plan_sha256": "b3bf897efb94bbf646728c552ae82b4e7e63dbfc88c53a8b861dec4605021ef1",
+ "comp": "darvish_st_sl",
+ "settings": {
+  "MR": {
+   "C": 1.0,
+   "cv_auc": 0.6483844434200767
+  },
+  "LSTM": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "final_epochs": 22,
+   "best_epochs": [
+    23,
+    15,
+    22,
+    4,
+    29
+   ],
+   "val_auc_per_seed": [
+    0.6217213114754098,
+    0.6139344262295082,
+    0.6565573770491804,
+    0.5684426229508197,
+    0.625
+   ]
+  }
+ },
+ "lr_C_P4": 0.03162277660168379,
+ "lstm_cfg": {
+  "hidden": 32,
+  "dropout": 0.2,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch": 64,
+  "max_epochs": 150,
+  "patience": 15
+ },
+ "mr_kernels": 10000,
+ "config_sha256": "152ea3587bab1bd2195af8eb6fdb09ab870ac2847eb6ec1853f7048a2d3c85d4"
+}
