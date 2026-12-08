@@ -1,110 +1,139 @@
-# RQ3 발표 키트 — 짧은 발표용 (12/12)
+# Final 발표 키트 — 팀 전체 구성 + 창민 파트 (12/12)
 
-작성: 2026-12-08 (짧은 발표용으로 다시 구성). 수치는 모두 `multi_v3/` CSV와 README에서 가져왔다.
+갱신: 2026-12-08. 12/08 카톡 대화를 반영해 다시 구성했다.
+- 전체 발표는 약 5분이다.
+- 결과는 약 2분으로 짧게 하고, Findings에 2–3분을 쓴다.
+- 중간발표 피드백(목표 구체화, 시계열의 추가 가치, 시각화 늘리기)에도 답한다.
+
+수치는 모두 `multi_v3/` CSV와 README에서 가져왔다. 그림 글자는 영어이고 제목은 가운데 정렬이다.
 
 **그림 위치**
-- 본 발표: `ppt_figures/main/`
-- 부록: `ppt_figures/appendix/`
+- 본 발표 그림: `ppt_figures/main/`
+- 부록 그림: `ppt_figures/appendix/`
+- 원본: `figures/`
 
-모두 링크이고 원본은 `figures/`에 있다. 그림 글자는 영어, 제목은 가운데 정렬이다.
-
-**발표 시간 가정**
-- 본 슬라이드 5장(표지 제외), 약 5분으로 잡았다.
-- 3분이면 S2의 그림을 빼고, S4 설명을 한 문장으로 줄인다.
-- RQ3가 팀 발표의 한 부분이면 S2–S6만 쓴다.
+**일정 (카톡 합의)**
+- 창민은 12일 전까지 자기 파트를 완성해서 보낸다.
+- 12일에 동후님이 통합하고, 피드백이 오면 제출 전에 고친다.
 
 ---
 
-## 0. 핵심 주장 3개
+## 0. 역할 분배 (제안 — 팀 확인 필요)
 
-발표에서 남겨야 할 메시지는 이 3개뿐이다. 나머지는 모두 부록으로 보낸다.
+카톡 12/08 14:32–14:41에서 정한 흐름을 그대로 따랐다.
+- 발표 순서: 피처 엔지니어링 → 지혜님 통계 → 창민 모델링 결과 → Findings
+- 동후님 역할은 카톡에 명시되지 않았다. 통합 담당이라서 시작과 마무리를 맡는 것으로 **추정**했다.
 
-1. **동작만으로 구종을 맞힌다.**
-   - 공을 놓기 전 2D 자세만으로, 처음 보는 경기의 구종을 맞힌다.
-   - 6개 조합 중 4개에서 상황 정보(볼카운트·주자 등)보다 유의하게 높다.
-   - 최고는 다르빗슈 FF vs ST로, 자세 0.90 vs 상황 0.55다.
-2. **정보는 동작의 흐름에 있다.**
-   - 자세 두 장 → 궤적: 5개 조합에서 +0.05–0.14
-   - 시간(동작 길이) 추가: 거의 0
-   - 방송 영상이라 경기 단위 정규화가 필요하다 (FF–ST 0.84 → 0.90).
-3. **동작이 같으면 실패한다.**
-   - 쿠에토 포심 vs 싱커는 같은 직구 계열이라 몸 관절 자세 차이가 없다.
-   - 특징 281개 중 0.6을 넘는 것이 4개, 순열 검정 p = 0.24다.
-   - 이때는 상황(볼카운트)이 이긴다.
+| 순서 | 파트 | 슬라이드 | 시간 | 담당 | 창민이 넘길 자료 |
+|---|---|---|---|---|---|
+| 1 | 도입: 중간발표 이후 바뀐 점, 목표·평가 기준 | 1 | 0:20 | **동후** | 목표 문장 한 줄 (아래 0.1) |
+| 2 | 데이터·전처리·최종 피처 (FML과 달라진 점) | 1 | 0:30 | **준호** | 피처 설명 문장 (아래 0.2) |
+| 3 | 통계 분석 (RQ1·RQ2): 구종별 궤적 차이 | 1 | 0:30 | **지혜** | — |
+| 4 | 모델링 결과 R1: 자세 vs 상황 | 1 | 0:30 | **창민** | — |
+| 5 | 모델링 결과 R2: 무엇이 정보를 더하나 | 1 | 0:30 | **창민** | — |
+| 6 | Findings F1: 상황 성능의 정체는 볼카운트 | 1 | 0:35 | **지혜** (발표) | `F1_for_jihye_G5_count_ablation.png` + 문장 |
+| 7 | Findings F2: 같은 슬라이더, 다른 투수 | 1 | 0:35 | **창민** | — |
+| 8 | Findings F3: 직구끼리는 몸으로 구분되지 않는다 | 1 | 0:35 | **창민** | — |
+| 9 | Findings F4: 주자·세트포지션·와인드업 | 1 | 0:35 | **준호** (발표) | `F4_for_junho_G15_runners.png` + 문장 |
+| 10 | 결론·Future work | 1 | 0:20 | **동후** | 결론 3줄 (아래 0.3) |
 
-단순한 로지스틱 회귀가 LightGBM·LSTM과 같거나 낫다. 이 점은 결론 슬라이드에 한 줄로만 넣는다.
+**합계:** 10장, 약 5분.
+
+**창민이 만드는 슬라이드:** R1, R2, F2, F3 (4장)과 부록. F1·F4는 그림과 문장만 넘긴다.
+
+**Findings 각 장의 형식 (동후님 제안)**
+- 관찰
+- 데이터로 확인한 것
+- 어디까지 설명되나
+- 더 검증할 것 (future work)
+
+### 0.1 동후님께: 목표·평가 기준 문장 (중간발표 피드백 1)
+> Target: pitch type of the same pitcher (binary pairs). Metric: ROC-AUC on held-out games (0.5 = chance). Success: pose beats a context-only model (count, runners, outs, inning, batter side, score).
+
+### 0.2 준호님께: 피처 설명 문장
+동후님 질문("모션 모델과 아닌 모델의 차이 = raw motion 시계열 + 관절각 같은 geometric 데이터 유무?")에 대한 정확한 답이다.
+- **상황 모델(B1):** 자세 정보가 전혀 없다. 볼카운트, 아웃, 주자, 이닝, 타자 좌우, 점수 차만 쓴다.
+- **모션 모델(P1–P4):** 2D 포즈에서 계산한 **geometric 피처 8개**를 쓴다.
+  - 투구 팔꿈치 각도, 투구 어깨 각도, 앞 무릎 각도
+  - 몸통 기울기
+  - 몸 기준 투구 손목 x·y
+  - 어깨 폭
+  - 손목–골반 거리
+- 이 8개를 다음 형태로 넣는다 (총 281개).
+  - 다리 최고점·앞발 착지 두 시점의 값
+  - 그 사이 **32구간 시계열**
+  - 동작 시간
+- **관절 좌표(x, y) 자체를 그대로 넣지는 않는다.** 손목 위치만 몸 기준 좌표로 들어간다. 그래서 "raw motion 시계열"보다는 **"관절각 등 geometric 피처의 시계열"**이 정확한 표현이다.
+- 경기마다 평균 자세를 빼서 카메라·구장 차이를 지운다 (경기 단위 정규화).
+
+### 0.3 동후님께: 결론 3줄
+1. Pre-release 2D pose predicts pitch type in unseen games (up to AUC 0.90), better than game context in 4 of 6 pairs.
+2. The time series (movement trajectory) adds information beyond single frames; timing alone does not.
+3. Findings point to pitcher strategy (count, runners) and to what 2D body pose cannot see (grip, wrist) — next: more pitchers, hand keypoints, real-time normalisation.
 
 ---
 
-## 1. 본 발표 슬라이드
+## 1. 창민 슬라이드 (R1, R2, F2, F3)
 
-헤드라인은 슬라이드 맨 위 제목에 그대로 쓴다. 주장형 문장이다. 그림 제목은 데이터만 설명하므로 헤드라인과 겹치지 않는다.
+헤드라인은 슬라이드 맨 위 제목에 그대로 쓴다. 주장형 문장이다. 그림 제목은 데이터만 설명한다.
 
-### S1. 표지
-- **Title:** Can the Body Tip the Pitch? Predicting Pitch Type from Pre-release 2D Pose
-- **Subtitle:** RQ3 · Darvish & Cueto · broadcast video
-- 팀원 이름, 날짜
-
-### S2. Question & Approach
-- **Headline:** Can we tell the pitch type before the ball is released?
-- **그림:** 왼쪽에 투구 단계 모식도를 PPT 도형으로 그린다.
-  - Peak knee height → Foot strike → (Release)
-  - 앞의 두 점 사이 구간만 "What we use"로 강조한다.
-  - 시간이 남으면 `main/S2_optional_C3_darvish_same_game.png`의 한 줄을 잘라 넣는다.
-- **Bullets (EN):**
-  - Data: broadcast video → 2D body pose (12 joints), 2 pitchers, 6 pitch-type pairs
-  - Window: peak knee height → foot strike (before release)
-  - Model: logistic regression; add inputs step by step
-  - Test: held-out games only, evaluated once (ROC-AUC, 0.5 = chance)
-  - Pose is centred on each game's average pose (removes camera/stadium differences)
-- **Script (≈50 s):**
-  > "Our question is simple: can you tell which pitch is coming from the pitcher's body alone, before the ball is released? We used broadcast video of Darvish and Cueto and extracted 2D body pose. We only look at the window from peak knee height to foot strike. We train a simple logistic regression and test it on games the model has never seen, only once. One important step: because cameras differ from game to game, we subtract each game's average pose."
-
-### S3. Main result
+### R1. Pose vs context
 - **Headline:** Pre-release pose beats game context in 4 of 6 pitch pairs
-- **그림:** `main/S3_K1_headline.png`
+- **그림:** `main/R1_K1_headline.png`
 - **Bullets (EN):**
-  - Best: Darvish four-seam vs sweeper — pose **0.90** vs context 0.55
-  - Pose is above chance in 5 of 6 pairs (0.76–0.90)
-  - Exception: Cueto four-seam vs sinker — context wins (0.74 vs 0.61)
-- **Script (≈60 s):**
-  > "Grey is a model that only knows the game situation: count, runners, outs, batter side. Blue is our pose model. For Darvish's four-seam versus sweeper, pose reaches 0.90, while context is barely above chance. In four of six pairs, pose is significantly better than context. The one clear exception is Cueto's four-seam versus sinker, which I'll come back to."
+  - Darvish four-seam vs sweeper: pose **0.90** vs context 0.55
+  - Pose above chance in 5 of 6 pairs (0.76–0.90)
+  - Exception: Cueto four-seam vs sinker (→ Finding 3)
+- **Script (≈30 s):**
+  > "Grey is a model that only knows the game situation; blue uses only the pitcher's pose before release. In four of six pitch pairs, pose is clearly better. The best is Darvish's four-seam versus sweeper, 0.90 against 0.55. The one exception, four-seam versus sinker, is one of our findings."
 
-### S4. What carries the signal
-- **Headline:** The movement trajectory adds information; timing does not
-- **그림:** `main/S4_K2_input_ladder.png`
+### R2. What the time series adds (피드백 2에 대한 답)
+- **Headline:** The movement time series adds information; timing alone does not
+- **그림:** `main/R2_K2_input_ladder.png`
 - **Bullets (EN):**
-  - Two key poses → full trajectory: **+0.05 to +0.14** in 5 pairs
-  - Adding movement duration: ≈ 0 (one exception, Cueto FF–SL)
-  - Game normalisation matters: Darvish FF–ST 0.84 → 0.90, FF–SL 0.65 → 0.77
-- **Script (≈50 s):**
-  > "We added inputs one at a time. A single foot-strike pose is weak. Adding the full movement path between the two key poses gives the biggest jump, the shaded area. Adding how long the motion takes adds almost nothing. So the cue is in the shape of the movement, not its speed. And without per-game normalisation, the model partly learns the camera, not the pitcher."
+  - Single frame → full trajectory: **+0.05 to +0.14** in 5 pairs
+  - Adding duration: ≈ 0
+  - Timing-only and season-only models stay near chance (0.42–0.60, appendix)
+  - Complex models (LightGBM, MiniRocket, LSTM) do not beat logistic regression
+- **Script (≈30 s):**
+  > "This answers the main feedback from the midterm: what does the time series add? Adding the movement path between the two key poses gives the biggest jump. Adding how long the motion takes adds nothing, and a timing-only model is at chance. A simple logistic regression was as good as deep models."
 
-### S5. When it fails
-- **Headline:** When two pitches share the same motion, pose cannot separate them
+### F2. Same slider, two pitchers (동후님이 요청한 선수 간 비교)
+- **Headline:** Same pitch, different strategy: Darvish's slider depends on the count, Cueto's does not
+- **그림:** `main/F2_F4_slider_two_pitchers.png`
+- **Bullets (EN):**
+  - **Observation:** context predicts Darvish's slider (0.67) but not Cueto's (0.53)
+  - **Data:** Darvish throws the slider 76% when behind and 26% when ahead. Cueto's share is flat (47–59%).
+  - **Explains:** context is a pitcher's *strategy*, not a universal signal; pose works for both (0.77, 0.82)
+  - **Next:** more pitchers per pitch type; does pose variability also differ by pitcher?
+- **Script (≈35 s):**
+  > "Both pitchers throw sliders, but they use them differently. Darvish throws his slider when he is behind in the count, three times more than when ahead. Cueto's slider does not depend on the count. That is why context helps for Darvish but not for Cueto, while the pose model works for both."
+- **Note (말로만, 부록):** the same-pitch pose variability is larger for Cueto (game-normalised spread 0.24 vs 0.15 for sliders). Different joints and camera make this a rough comparison.
+
+### F3. Fastballs do not separate by body motion
+- **Headline:** Four-seam vs sinker: no body-motion signal, but a clear count strategy
 - **그림:**
-  - 왼쪽 큰 그림: `main/S5a_K3_cueto_ff_si_no_signal.png`
-  - 오른쪽 작은 그림: `main/S5b_G11_cueto_count_ff_si.png`
-  - 공간이 부족하면 G11은 부록 A07로 보내고 숫자만 말한다.
+  - 왼쪽 큰 그림: `main/F3a_K3_cueto_ff_si_no_signal.png`
+  - 오른쪽 작은 그림: `main/F3b_G11_cueto_count_ff_si.png`
 - **Bullets (EN):**
-  - Cueto four-seam vs sinker: only 4 of 281 features exceed AUC 0.6
-  - Pose model = shuffled labels (p = 0.24); other Cueto pairs p ≈ 0.01
-  - Context wins because of pitch selection by count: sinker 59% at 0-0, four-seam 94% at 2-2
-- **Script (≈60 s):**
-  > "Why does four-seam versus sinker fail? Both are fastballs, and the body moves the same way. On the left, no single body feature separates them, and the full model is no better than random labels. Cueto's other pairs are clearly separable. The difference between a four-seam and a sinker is in the grip and wrist, which 2D body joints do not capture. Instead, Cueto chooses the pitch by count. He throws sinkers early in the count and four-seamers with two strikes, so context wins here."
+  - **Observation:** pose fails only for Cueto four-seam vs sinker (0.61)
+  - **Data:** only 4 of 281 features exceed AUC 0.6; the pose model is no better than shuffled labels (p = 0.24), while his other pairs are (p ≈ 0.01)
+  - **Explains:** both are fastballs with the same arm action; the difference is likely grip and wrist, which 12 body joints do not capture
+  - **Strategy:** sinker 59% at 0-0, four-seam 94% at 2-2 → context wins (0.74)
+  - **Next:** hand and finger keypoints, higher-frame-rate video near release
+- **Script (≈35 s):**
+  > "Four-seam versus sinker is the one pair where pose fails. No single body feature separates them, and the model is as good as random labels. Both are fastballs, so the body moves the same way. The difference is probably in the grip and wrist, which our body joints cannot see. But Cueto has a clear plan: sinkers early in the count, four-seamers to finish."
 
-### S6. Takeaways
-- **Headline:** Takeaways
-- **Bullets (EN):**
-  1. Pre-release 2D pose predicts pitch type in unseen games (up to AUC 0.90)
-  2. The signal is in the movement trajectory, not timing; per-game normalisation is essential
-  3. It fails when pitches share the motion (four-seam vs sinker)
-  4. A simple logistic regression matches LightGBM, MiniRocket and LSTM
-- **Limitations (작은 글씨):** same pitcher, new games only · test sets are small (16–25 games) · 2D broadcast pose has no grip or wrist detail
-- **Script (≈40 s):**
-  > "To summarise: the body does tip the pitch, but only when the pitches are thrown with different motions. The information is in the trajectory, and a simple model is enough. Our results apply to new games of the same pitcher, and test sets are small, so confirming on more pitchers is the next step."
+### F1·F4 자료 (지혜님·준호님께 보낼 것)
+- **F1 (지혜님):** `main/F1_for_jihye_G5_count_ablation.png`
+  - 지혜님 히트맵·상관 그림과 함께 쓴다.
+  - 보낼 문장: "Context-only AUC comes almost entirely from the ball-strike count: full context ≈ count only > context without count (validation)."
+- **F4 (준호님):** `main/F4_for_junho_G15_runners.png`
+  - 준호님 와인드업 분포 그림과 함께 쓴다.
+  - 보낼 문장: "The same pose inputs detect whether runners are on base with AUC 0.90–0.97 (set position changes the motion), yet pitch-type AUC is the same or higher with bases empty."
+  - 와인드업 쪽: train에 와인드업이 많아 모델이 와인드업 동작에 맞춰졌을 가능성이 있다. 아직 검증하지 않았으므로 future work로 둔다.
 
-**합계:** 약 4분 20초. 표지와 전환을 넣으면 5분이다.
+**창민 파트 합계:** 4장, 약 2분 10초.
 
 ---
 
@@ -119,8 +148,8 @@
 | A03 | `A03_G2_before_after.png` | Game normalisation improves AUC without hurting any pair | "정규화가 정말 필요한가?" |
 | A04 | `A04_G9_models.png` | Complex models do not beat logistic regression | "딥러닝은?" |
 | A05 | `A05_G14_learning_curve.png` | More data adds only +0.03–0.06 | "데이터가 적어서 아닌가? 0.8을 못 넘는 이유는?" |
-| A06 | `A06_G15_runners.png` | Results hold when only bases-empty pitches are used | "주자가 있으면 세트포지션이라 자세가 바뀌지 않나?" |
-| A07 | `A07_G5_count_ablation.png` (+ 지혜님 볼카운트 그림) | Context strength comes from the ball-strike count | "상황 모델은 왜 강한가?" |
+| — | (본문 F4로 이동) | | |
+| — | (본문 F1로 이동) | | |
 | A08 | `A08_G3_baselines.png` | Timing or season alone cannot predict pitch type | "시간·시즌 차이 아닌가?" |
 | A09 | `A09_G8_phase_curve.png` | Pitch information is spread over the whole motion | "언제부터 갈리나?" |
 | A10 | `A10_C0_difference_size_all_pairs.png` | How large are the pose differences? | "자세 차이 자체는 얼마나?" |
@@ -130,9 +159,9 @@
 | A14 | `A14_G6_trajectories_*.png` | Joint-angle trajectories | "어느 관절?" |
 | A15 | `A15_G7_effect_size.png` | Effect size by joint × phase | "어느 관절·시점?" |
 | A16 | `A16_G4_prev_pitch_delta.png` | Previous pitch adds nothing | "직전 구종을 쓰면?" |
-| A17 | `A17_C3_cueto_same_game.png` | Example pitches from one game | "예시를 보여달라" |
+| A17 | `A17_C3_cueto_same_game.png`, `A17_C3_darvish_same_game.png` | Example pitches from one game | "예시를 보여달라" |
 
-시간이 부족하면 A01–A07만 만든다. A08–A17은 질문이 나오면 그림 파일을 바로 연다.
+시간이 부족하면 A01–A05만 만든다. A08–A17은 질문이 나오면 그림 파일을 바로 연다.
 
 ---
 
@@ -143,9 +172,9 @@
 - **Why not deep learning?**
   > "LSTM and MiniRocket did not beat logistic regression except one pair; with 300–1,300 pitches a simple model is enough (A04)."
 - **Set position with runners on?**
-  > "Pose does detect runners, but using only bases-empty pitches gives the same or higher AUC (A06)."
+  > "Pose does detect runners, but using only bases-empty pitches gives the same or higher AUC (F4)."
 - **Is the context model just class imbalance?**
-  > "No. AUC is insensitive to class ratio, and 1:1 downsampling (Darvish FF–SL) gives the same result. Context works because pitch choice depends on the count (A07)."
+  > "No. AUC is insensitive to class ratio, and 1:1 downsampling (Darvish FF–SL) gives the same result. Context works because pitch choice depends on the count (F1)."
 - **Why below 0.8 for some pairs?**
   > "0.8 was not a pre-set threshold. Darvish FF–SL has a small test set (dev CV 0.88); the breaking-ball pairs have a moderate signal (A05)."
 - **Does the model learn the camera?**
@@ -157,20 +186,15 @@
 
 ---
 
-## 4. 12일 작업 순서 (1시간)
-
+## 4. 작업 순서 (창민, 1시간 — 12일 전까지 완성해서 전달)
 | 시간 | 할 일 | 나(Claude)에게 할 질문 |
 |---|---|---|
-| 0–5분 | 팀 템플릿을 열고 슬라이드 6장 + 부록 7장의 빈 틀을 만든다 | — |
-| 5–15분 | S2를 만든다. 투구 단계 모식도는 도형 3개와 화살표, 강조 박스로 그린다 | "S2 모식도 도형 배치 다시 알려줘" |
-| 15–30분 | S3–S5에 그림을 넣고 헤드라인·bullet을 붙여넣는다 | "S5 두 그림 배치 어떻게?" / "bullet 더 짧게" |
-| 30–35분 | S6 결론 | — |
-| 35–50분 | 부록 A01–A07을 만든다. 그림 하나와 헤드라인 한 줄씩 | "A01 표 영어로 만들어줘" |
-| 50–60분 | 대본을 읽으며 시간을 재고, 숫자를 이 문서와 대조한다 | "대본 4분으로 줄여줘" / "예상 질문 연습" |
-
-**미리 받아둘 것:** 지혜님 볼카운트 그림 원본(A07). 한국어면 영어 라벨 버전을 요청한다.
-
----
+| 0–5분 | 팀 템플릿을 열고 R1·R2·F2·F3 + 부록 A01–A05의 빈 틀을 만든다 | — |
+| 5–25분 | R1·R2: 그림을 넣고 헤드라인·bullet을 붙인다 | "bullet 더 짧게" |
+| 25–40분 | F2·F3: 그림을 넣고 Findings 형식(관찰 → 데이터 → 설명 → 다음)으로 정리한다 | "F3 두 그림 배치 어떻게?" |
+| 40–50분 | 부록 A01–A05를 만든다 | "A01 표 영어로 만들어줘" |
+| 50–55분 | 지혜님(F1)·준호님(F4)·동후님(0.1–0.3)께 그림과 문장을 보낸다 | "카톡 메시지 써줘" |
+| 55–60분 | 대본을 읽으며 시간을 잰다 (창민 파트 2분 10초) | "대본 줄여줘" / "예상 질문 연습" |
 
 ## 5. 표기 원칙
 | 결과 | 표기 |
