@@ -1,0 +1,17 @@
+split,season,pitch_class,pitch_type_raw,games,games_with_class,bank_pitch_count
+train,2016,FF,FF,17,17,274
+train,2016,SL,ST,17,15,104
+train,2017,FF,FF,31,30,444
+train,2017,SL,ST,31,31,305
+train,2018,FF,FF,7,7,104
+train,2018,SL,ST,7,6,48
+train,2019,FF,FF,31,31,263
+train,2019,SL,ST,31,31,147
+train,2020,FF,FF,12,12,75
+train,2020,SL,ST,12,12,74
+train,2021,FF,FF,30,30,299
+train,2021,SL,ST,30,30,272
+validation,2022,FF,FF,30,30,334
+validation,2022,SL,ST,30,28,170
+test,2023,FF,FF,24,23,150
+test,2023,SL,ST,24,24,169

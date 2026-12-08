@@ -1,0 +1,70 @@
+# Copy to config.local.yaml and set TIMESERIES_PROJECT_ROOT and TIMESERIES_WORKSPACE.
+# The context-only baseline is fixed by the existing study design. S/U/T/Q settings
+# remain pending until RQ2 reports its feature and cutoff decisions.
+schema_version: 1
+seed: 2026
+evaluation_mode: retrospective_pre_release
+
+sources:
+  scalar_csv: ${TIMESERIES_PROJECT_ROOT}/data/runs/gerrit_cole_v2/features/features_scalar.csv
+  labels_csv: ${TIMESERIES_PROJECT_ROOT}/data/labels/labels_context.csv
+  sequence_npz: ${TIMESERIES_PROJECT_ROOT}/data/runs/gerrit_cole_v2/features/features_ts.npz
+  feature_dictionary_csv: ${TIMESERIES_PROJECT_ROOT}/data/runs/gerrit_cole_v2/features/feature_dictionary.csv
+  rq3_dictionary_csv: ${TIMESERIES_PROJECT_ROOT}/data/runs/gerrit_cole_v2/features/rq3_inputs/all_data/rq3_inputs_dictionary.csv
+  rq3_input_table_template: ${TIMESERIES_PROJECT_ROOT}/data/runs/gerrit_cole_v2/features/rq3_inputs/all_data/cutoff_{cutoff}/{family}.csv
+  manifest_csv: ${TIMESERIES_WORKSPACE}/modeling/splits/Gerrit_Cole_FF_split_v1/split_manifest_v1.csv
+  split_dir: ${TIMESERIES_WORKSPACE}/modeling/splits/Gerrit_Cole_FF_split_v1
+
+context_only:
+  source: labels_context.csv
+  features: [balls, strikes, outs_when_up, stand, p_throws, inning, inning_topbot]
+
+families:
+  S:
+    status: pending_rq2
+    cutoff: null
+    features: []
+    feature_approvals: {}
+  U:
+    status: pending_rq2
+    cutoff: null
+    features: []
+    feature_approvals: {}
+  T:
+    status: pending_rq2
+    cutoff: null
+    features: []
+    feature_approvals: {}
+  Q:
+    status: pending_rq2
+    cutoff: null
+    features: []
+    feature_approvals: {}
+    sequence_window: null
+    include_interpolated_values: null
+    append_valid_mask: true
+    append_interp_mask: false
+
+models:
+  frequency_prior:
+    alpha: 0.0
+  logistic:
+    l2: 1.0
+    learning_rate: 0.03
+    max_epochs: 400
+  lightgbm:
+    n_estimators: 200
+    learning_rate: 0.05
+    num_leaves: 15
+    early_stopping_rounds: 20
+  gru:
+    hidden_size: 32
+    epochs: 100
+    learning_rate: 0.001
+    batch_size: 32
+    patience: 12
+
+test_evaluation:
+  study_decisions_finalized: false
+  model_selection_frozen: false
+

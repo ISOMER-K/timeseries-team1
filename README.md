@@ -1,5 +1,19 @@
 # 투구 동작 시계열 프로젝트
 
+## 제출 코드 안내 (단계별 위치)
+
+| 단계 | 내용 | 위치 |
+|---|---|---|
+| 1. 데이터 추출 | 영상 → COCO-17 2D 포즈, Statcast/StatsAPI 라벨 조인, QC (`python -m timeseriesdataset.v2 --help`, `data_extraction/` 에서 실행) | `data_extraction/timeseriesdataset/`, 문서 `data_extraction/docs/`, 점검 기록 `data_extraction/reports/` |
+| 2. 전처리 | 관절 각도·품질 점검·DTW (공통) | `preprocess/`, `timeseries_pipeline/`, `analysis/*.py` |
+| 3. FML RQ3 (1차: 투구 위치 예측, Cole·Ohtani·Darvish) | 초기 파이프라인과 경기 단위 split | `analysis/rq3_modeling/fml_initial/modeling/` |
+| | E0–E7 모델 (LR, GNB, TCN, GRU 등)과 결과 | `analysis/rq3_modeling/src/`, `scripts/`, `splits/`, `reports/three_pitcher_comparison/` |
+| 4. FMPT 데이터 생성 | 구종 비교용 포즈 bank·피처 생성 (다르빗슈 v11, 쿠에토 v3 전달본에 포함된 코드) | `data_extraction/fmpt_preprocessing/` |
+| 5. FMPT RQ3 (2차: 구종 구분) | 다르빗슈 v9 입력 단계 실험, 경기 정규화, 추가 모델 | `analysis/rq3_modeling/darvish_v9/` → 결과 `reports/darvish_v9/` |
+| | 다르빗슈·쿠에토 6개 구종 쌍 비교, 발표 그림 | `analysis/rq3_modeling/multi/` → 결과 `reports/multi_v3/` |
+
+원본 영상, 포즈 npz, 전달 zip 같은 대용량 데이터는 git에 올리지 않습니다 (`.gitignore`). 팀 Drive에 있습니다.
+
 코드와 데이터를 처리 단계별로 구분합니다. 명령 예시는 프로젝트 최상위 폴더 기준입니다.
 
 ```text

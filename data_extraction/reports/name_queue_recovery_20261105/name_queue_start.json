@@ -1,0 +1,121 @@
+{
+  "started_at": "2026-11-05T01:21:21.267813+09:00",
+  "session": "pitchers_gpu_names_20261105",
+  "pane": "2053924 tmux",
+  "launcher": "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/run_pitcher_sequence_gpu_names_20261105.sh",
+  "launcher_sha256": "020e066e523133805fb4b75dc1f56fe5162a3651c54f74cad0c407742ec943cd",
+  "log": "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/pitcher_sequence_gpu_names_20261105.log",
+  "filter_basis": "source-observed normalized pitcher names + observed R suffix + FF/SI",
+  "mlbam_ids": "remain null; no numeric ID selection/assertion",
+  "preflight": [
+    {
+      "pitcher": "Shohei Ohtani",
+      "catalog_rows": 1558,
+      "pitch_types": {
+        "FF": 1418,
+        "SI": 140
+      },
+      "observed_R_rows": 1558,
+      "null_mlbam_ids": 1558,
+      "unique_video_urls": 1558,
+      "selection": {
+        "catalog_pitch_count": 1558,
+        "selected_pitch_count": 1558,
+        "catalog_video_asset_count": 1558,
+        "selected_catalog_video_asset_count": 1558,
+        "selected_video_asset_count": 1558,
+        "selected_pitch_without_video_count": 0,
+        "source_url_missing_count": 0,
+        "source_url_invalid_count": 0,
+        "orphan_video_asset_count": 0
+      },
+      "dataset_root": "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_shohei_ohtani_ff_si_20261105_names_v1_gpu"
+    },
+    {
+      "pitcher": "Yu Darvish",
+      "catalog_rows": 3599,
+      "pitch_types": {
+        "FF": 2443,
+        "SI": 1156
+      },
+      "observed_R_rows": 3599,
+      "null_mlbam_ids": 3599,
+      "unique_video_urls": 3599,
+      "selection": {
+        "catalog_pitch_count": 3599,
+        "selected_pitch_count": 3599,
+        "catalog_video_asset_count": 3599,
+        "selected_catalog_video_asset_count": 3599,
+        "selected_video_asset_count": 3599,
+        "selected_pitch_without_video_count": 0,
+        "source_url_missing_count": 0,
+        "source_url_invalid_count": 0,
+        "orphan_video_asset_count": 0
+      },
+      "dataset_root": "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_yu_darvish_ff_si_20261105_names_v1_gpu"
+    },
+    {
+      "pitcher": "Jacob deGrom",
+      "catalog_rows": 4004,
+      "pitch_types": {
+        "SI": 623,
+        "FF": 3381
+      },
+      "observed_R_rows": 4004,
+      "null_mlbam_ids": 4004,
+      "unique_video_urls": 4004,
+      "selection": {
+        "catalog_pitch_count": 4004,
+        "selected_pitch_count": 4004,
+        "catalog_video_asset_count": 4004,
+        "selected_catalog_video_asset_count": 4004,
+        "selected_video_asset_count": 4004,
+        "selected_pitch_without_video_count": 0,
+        "source_url_missing_count": 0,
+        "source_url_invalid_count": 0,
+        "orphan_video_asset_count": 0
+      },
+      "dataset_root": "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_jacob_degrom_ff_si_20261105_names_v1_gpu"
+    },
+    {
+      "pitcher": "Zack Greinke",
+      "catalog_rows": 5496,
+      "pitch_types": {
+        "SI": 826,
+        "FF": 4670
+      },
+      "observed_R_rows": 5496,
+      "null_mlbam_ids": 5496,
+      "unique_video_urls": 5496,
+      "selection": {
+        "catalog_pitch_count": 5496,
+        "selected_pitch_count": 5496,
+        "catalog_video_asset_count": 5496,
+        "selected_catalog_video_asset_count": 5496,
+        "selected_video_asset_count": 5496,
+        "selected_pitch_without_video_count": 0,
+        "source_url_missing_count": 0,
+        "source_url_invalid_count": 0,
+        "orphan_video_asset_count": 0
+      },
+      "dataset_root": "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_zack_greinke_ff_si_20261105_names_v1_gpu"
+    }
+  ],
+  "qc_settings": {
+    "KEEP_RAW_VIDEOS": true,
+    "SAVE_QC_FRAMES": false,
+    "QC_IMAGE_POLICY": "on_demand_v1"
+  },
+  "stage_hashes": {
+    "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/code/timeseriesdataset/timeseriesdataset.py": "7c3705662bf76922a83bd1315c06a703f2a6dc211b9261e6ba01cfec0cdf2402",
+    "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/verify_pitch_extraction.py": "04d6af8ac171b3f1291c1c4adf8533e261c838e15286a457524e16eef3213aff",
+    "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/prepare_name_queue_20261105.py": "9b42e55c0e310c3bd302ed490e85e16710d7f1bc18539745d6ef70d3c2f9a598"
+  },
+  "old_exit_markers": {
+    "extraction_gpu.exit_code": "0",
+    "pitcher_sequence_gpu.exit_code": "2",
+    "pitcher_sequence_gpu_resume_20261105.exit_code": "2"
+  },
+  "cole_rerun": false,
+  "local_checks": "bash -n; compileall; 188 tests passed,1 skipped(PyAV); whitespace fallback clean (no .git)"
+}

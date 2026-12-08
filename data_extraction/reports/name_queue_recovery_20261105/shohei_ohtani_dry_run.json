@@ -1,0 +1,123 @@
+{
+  "command": "extract",
+  "environment": {
+    "PICKLEBOT_CATALOG_TARGETS": "",
+    "PICKLEBOT_HANDS": "R",
+    "PICKLEBOT_LEGACY_GERRIT_COLE_FF_SI": "0",
+    "PICKLEBOT_PITCHER_IDS": "",
+    "PICKLEBOT_PITCHER_NAMES": "[\"Shohei Ohtani\"]",
+    "PICKLEBOT_PITCH_TYPES": "FF,SI",
+    "PICKLEBOT_RUN_METADATA": "0",
+    "PICKLEBOT_RUN_VIDEO_EXTRACTION": "1",
+    "PICKLEBOT_RUN_VIDEO_LINK_PREFLIGHT": "0",
+    "PICKLEBOT_SAMPLE_LIMIT": "",
+    "PICKLEBOT_SEASONS": "",
+    "PICKLEBOT_SEED": "2026",
+    "TIMESERIESDATASET_OUTPUT_ROOT": "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_shohei_ohtani_ff_si_20261105_names_v1_gpu"
+  },
+  "execution_command": [
+    "/home/dlckdals/miniconda3/envs/tsp/bin/python",
+    "-m",
+    "timeseriesdataset.v2",
+    "extract",
+    "--dataset-root",
+    "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_shohei_ohtani_ff_si_20261105_names_v1_gpu",
+    "--pitcher-names",
+    "Shohei Ohtani",
+    "--hands",
+    "R",
+    "--pitch-types",
+    "FF,SI",
+    "--seed",
+    "2026"
+  ],
+  "filters": {
+    "hands": [
+      "R"
+    ],
+    "pitch_types": [
+      "FF",
+      "SI"
+    ],
+    "pitcher_ids": null,
+    "pitcher_names": [
+      "Shohei Ohtani"
+    ],
+    "preset": null,
+    "sample_limit": null,
+    "seasons": null,
+    "seed": 2026
+  },
+  "gpu_inference": "not_started",
+  "script": "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/code/timeseriesdataset/timeseriesdataset.py",
+  "selection": {
+    "catalog_pitch_count": 1558,
+    "catalog_video_asset_count": 1558,
+    "orphan_video_asset_count": 0,
+    "selected_catalog_video_asset_count": 1558,
+    "selected_pitch_count": 1558,
+    "selected_pitch_without_video_count": 0,
+    "selected_video_asset_count": 1558,
+    "source_url_invalid_count": 0,
+    "source_url_missing_count": 0
+  },
+  "skip_reasons": {
+    "pitch_without_video_asset": 0,
+    "video_asset_invalid_source_url": 0,
+    "video_asset_missing_source_url": 0,
+    "video_asset_without_catalog_pitch": 0
+  },
+  "target_preview": [
+    {
+      "catalog_pitch_uid": "pitch-0000a6be823b531c9076abc8ec506dc0d1a06c3c76f0d9e72ee151d22bec28d7",
+      "catalog_video_asset_id": "video-f2028cc7253208e5747560012b91637b66911dff49d60e616b755717b86e7828",
+      "video_id": "play-f22e615e-e393-46b9-9940-dc9c11ce687a"
+    },
+    {
+      "catalog_pitch_uid": "pitch-0019e6bdef7d12737308d45587ae0fa12eef99809f9b175bf7e47ecc9d2983f8",
+      "catalog_video_asset_id": "video-e7cb187940754266c79dad7aefc8805f332d1ef01e484ebc691778c2cf7df9fb",
+      "video_id": "play-a219349b-4cd5-45f6-9386-94a33109ce53"
+    },
+    {
+      "catalog_pitch_uid": "pitch-0033fcc0c445ca85b56c4eeed9f91ea154a168cab9407c60af5f0ad827056a15",
+      "catalog_video_asset_id": "video-d440f2738329644dc777663365989d782accd54fd7942ad996e0368d38d732fa",
+      "video_id": "play-e22330c5-b465-4cf8-9999-3c9e94dace58"
+    },
+    {
+      "catalog_pitch_uid": "pitch-00731479330cad347f210f628b858029f8aa45c7ae21b0094b3ea16dc4cbf993",
+      "catalog_video_asset_id": "video-59d44f352c7ae442effb3b3e39df506e6c2c7e6b710cc602ebff7566fe93ccbc",
+      "video_id": "play-63e9a058-b145-4085-9d8a-631b6d72df2e"
+    },
+    {
+      "catalog_pitch_uid": "pitch-007f50c689ff03b3ae7768b5be1630cbac5b836e55ec1abff77eb95929808b55",
+      "catalog_video_asset_id": "video-f2e6ab0b5a00f5fbe96a56e0d4c273bff501d2693a0e43e3bf9d0b985ecff005",
+      "video_id": "play-5f551782-76d7-4dae-8db8-70c04f2846be"
+    },
+    {
+      "catalog_pitch_uid": "pitch-0093d067a2ace8fb9dd998a1af0581c56a0d7ea671777e517f980e8c9c49006a",
+      "catalog_video_asset_id": "video-1d8ef9617d4790ebf08accc9625e3c46d72300d08521280821e0bd7c9997411b",
+      "video_id": "play-671a0ed6-1c2a-4810-8c9d-ccad425877be"
+    },
+    {
+      "catalog_pitch_uid": "pitch-00b50f3fa059683a3f77a710b85ec8328e0f629e787335140584be45b215306b",
+      "catalog_video_asset_id": "video-25478bbc3436613ed5acb785422d1441b4e10269d40a622da0d9d72e04781e1b",
+      "video_id": "play-72042db4-d5cc-4dd3-8312-cee088a309bc"
+    },
+    {
+      "catalog_pitch_uid": "pitch-00d1cf8fb7d142ffb97c88051a5cfa350ea1d4d9b968f7234fa6617bc41de2ef",
+      "catalog_video_asset_id": "video-7841ec3ccd89a74353b47b40ddeb903e6ab326a5c5f9bb9e9263fe390dd848e0",
+      "video_id": "play-ed4005ba-94ee-4a69-b980-c663b36f5a7a"
+    },
+    {
+      "catalog_pitch_uid": "pitch-00eec6cb0eec41a02bf579649abc8323f9a7759ca347b081b79bd62eb028099c",
+      "catalog_video_asset_id": "video-83f32dc59215f561441c8173f95b5e2e753a5bfaa421738a8c5ee1274b1f92c3",
+      "video_id": "play-af48aa2d-241d-43cc-bb19-d655b07c6d37"
+    },
+    {
+      "catalog_pitch_uid": "pitch-00f36adbe1efa33237f868d4657f37d77c064da1ed151dc27ac0334789d4d87e",
+      "catalog_video_asset_id": "video-f18d873eeba1d334fa9b617ed10f6727a9dcb0bd720dd09cbfb41d368f5a958d",
+      "video_id": "play-e5dd9951-3e52-4231-8f37-2a2abca3b9ab"
+    }
+  ],
+  "target_source": "catalog/pitches.parquet + catalog/video_assets.parquet"
+}

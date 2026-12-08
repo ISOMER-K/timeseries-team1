@@ -1,0 +1,30 @@
+{
+  "started_at": "2026-11-05T01:05:53.771414+09:00",
+  "session": "pitchers_gpu_resume_20261105",
+  "pane": "2052939 tmux",
+  "launcher": "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/run_pitcher_sequence_gpu_resume_20261105.sh",
+  "launcher_sha256": "26f6aa05fcb00b22ff46f0f02e803aada58d9c38816b2d881c922cfc08a94df1",
+  "log": "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/pitcher_sequence_gpu_resume_20261105.log",
+  "cole_revalidation": {
+    "valid": true,
+    "verified_pairs": 5963,
+    "expected_failures_preserved": 168
+  },
+  "pitcher_order": [
+    "Shohei Ohtani",
+    "Yu Darvish",
+    "Jacob deGrom",
+    "Zack Greinke"
+  ],
+  "cole_rerun": false,
+  "code_hashes": {
+    "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/verify_pitch_extraction.py": "04d6af8ac171b3f1291c1c4adf8533e261c838e15286a457524e16eef3213aff",
+    "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/code/timeseriesdataset/timeseriesdataset.py": "7c3705662bf76922a83bd1315c06a703f2a6dc211b9261e6ba01cfec0cdf2402",
+    "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/code/timeseriesdataset/qc_review.py": "071ccec131e36bbc9182ee1b3a1cfd5b906b9b591148ce193b75a1f8070dfc23",
+    "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/run_pitcher_sequence_gpu.sh": "fdf896c977ecbe4e0ccf95a1bf4ce402f9f21e27988122f42a823c36ed72968f"
+  },
+  "old_exit_markers": {
+    "extraction_gpu.exit_code": "0",
+    "pitcher_sequence_gpu.exit_code": "2"
+  }
+}

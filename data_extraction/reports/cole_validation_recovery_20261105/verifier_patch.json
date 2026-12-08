@@ -1,0 +1,13 @@
+{
+  "patched_at": "2026-11-05T01:02:45.112607+09:00",
+  "scope": "standalone QA only: remove probability-range assumption; use existing raw/pair contract and source provenance checks",
+  "original_sha256": "16426ab103ca0cf28600a7f9e5a02ffb7af3124b975ca7802f0eb2359e67c8d4",
+  "patched_sha256": "04d6af8ac171b3f1291c1c4adf8533e261c838e15286a457524e16eef3213aff",
+  "backup": "/home/dlckdals/timeseriesproject/runs/gerrit_cole_ff_si_20261104/recovery_20261105/verify_pitch_extraction.original.py",
+  "raw_or_model_code_changed": false,
+  "old_exit_markers": {
+    "extraction_gpu.exit_code": "0",
+    "pitcher_sequence_gpu.exit_code": "2"
+  },
+  "verification": "compileall passed; 184 tests passed,1 skipped (PyAV); no-index whitespace clean; no .git"
+}

@@ -1,0 +1,32 @@
+{
+  "videos": 20,
+  "raw_pose_frames": 6384,
+  "frame_qc_counts": {
+    "KEEP": 0,
+    "REVIEW": 6384,
+    "DROP": 0
+  },
+  "frame_alignment_rate": 1.0,
+  "pts_alignment_rate": 1.0,
+  "scene_track_reset_all_cuts_ok": true,
+  "candidate_track_count": 4061,
+  "selector_shot_selected_count": 0,
+  "selector_shot_review_count": 22,
+  "joint_valid_count": 105134,
+  "joint_total_count": 108528,
+  "source_hashes_unchanged": true,
+  "identity_ground_truth_available": false,
+  "cuda_selective_pose_run": false,
+  "accuracy_metrics": "unavailable_without human-labeled pitcher identity and pose points",
+  "elapsed_seconds_offline": 30.93677462497726,
+  "historical_legacy_median_wall_seconds": 192.01700184899892,
+  "historical_optimized_median_wall_seconds": 186.01595673200063,
+  "historical_optimized_throughput_change_pct": 3.2260915796832323,
+  "qc_viewer_updated": true,
+  "large_scale_extraction_go": false,
+  "reasons": [
+    "pitcher identity labels are absent",
+    "alternate-track ViTPose evidence was not run",
+    "20-video regression behaviors remain visually unadjudicated"
+  ]
+}

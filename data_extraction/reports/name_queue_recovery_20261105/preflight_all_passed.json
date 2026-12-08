@@ -1,0 +1,94 @@
+[
+  {
+    "pitcher": "Shohei Ohtani",
+    "catalog_rows": 1558,
+    "pitch_types": {
+      "FF": 1418,
+      "SI": 140
+    },
+    "observed_R_rows": 1558,
+    "null_mlbam_ids": 1558,
+    "unique_video_urls": 1558,
+    "selection": {
+      "catalog_pitch_count": 1558,
+      "selected_pitch_count": 1558,
+      "catalog_video_asset_count": 1558,
+      "selected_catalog_video_asset_count": 1558,
+      "selected_video_asset_count": 1558,
+      "selected_pitch_without_video_count": 0,
+      "source_url_missing_count": 0,
+      "source_url_invalid_count": 0,
+      "orphan_video_asset_count": 0
+    },
+    "dataset_root": "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_shohei_ohtani_ff_si_20261105_names_v1_gpu"
+  },
+  {
+    "pitcher": "Yu Darvish",
+    "catalog_rows": 3599,
+    "pitch_types": {
+      "FF": 2443,
+      "SI": 1156
+    },
+    "observed_R_rows": 3599,
+    "null_mlbam_ids": 3599,
+    "unique_video_urls": 3599,
+    "selection": {
+      "catalog_pitch_count": 3599,
+      "selected_pitch_count": 3599,
+      "catalog_video_asset_count": 3599,
+      "selected_catalog_video_asset_count": 3599,
+      "selected_video_asset_count": 3599,
+      "selected_pitch_without_video_count": 0,
+      "source_url_missing_count": 0,
+      "source_url_invalid_count": 0,
+      "orphan_video_asset_count": 0
+    },
+    "dataset_root": "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_yu_darvish_ff_si_20261105_names_v1_gpu"
+  },
+  {
+    "pitcher": "Jacob deGrom",
+    "catalog_rows": 4004,
+    "pitch_types": {
+      "SI": 623,
+      "FF": 3381
+    },
+    "observed_R_rows": 4004,
+    "null_mlbam_ids": 4004,
+    "unique_video_urls": 4004,
+    "selection": {
+      "catalog_pitch_count": 4004,
+      "selected_pitch_count": 4004,
+      "catalog_video_asset_count": 4004,
+      "selected_catalog_video_asset_count": 4004,
+      "selected_video_asset_count": 4004,
+      "selected_pitch_without_video_count": 0,
+      "source_url_missing_count": 0,
+      "source_url_invalid_count": 0,
+      "orphan_video_asset_count": 0
+    },
+    "dataset_root": "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_jacob_degrom_ff_si_20261105_names_v1_gpu"
+  },
+  {
+    "pitcher": "Zack Greinke",
+    "catalog_rows": 5496,
+    "pitch_types": {
+      "SI": 826,
+      "FF": 4670
+    },
+    "observed_R_rows": 5496,
+    "null_mlbam_ids": 5496,
+    "unique_video_urls": 5496,
+    "selection": {
+      "catalog_pitch_count": 5496,
+      "selected_pitch_count": 5496,
+      "catalog_video_asset_count": 5496,
+      "selected_catalog_video_asset_count": 5496,
+      "selected_video_asset_count": 5496,
+      "selected_pitch_without_video_count": 0,
+      "source_url_missing_count": 0,
+      "source_url_invalid_count": 0,
+      "orphan_video_asset_count": 0
+    },
+    "dataset_root": "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_zack_greinke_ff_si_20261105_names_v1_gpu"
+  }
+]

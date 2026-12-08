@@ -1,0 +1,13 @@
+{
+  "mode": "offline_trace_qc",
+  "videos": 20,
+  "elapsed_seconds": 30.93677462497726,
+  "historical_legacy_median_wall_seconds": 192.01700184899892,
+  "historical_optimized_median_wall_seconds": 186.01595673200063,
+  "historical_optimized_throughput_change_pct": 3.2260915796832323,
+  "baseline_source": "pilot_benchmark_summary.json",
+  "new_cuda_throughput_comparison": "not run; no CUDA inference",
+  "rtdetr_gpu_fps": null,
+  "vitpose_gpu_fps": null,
+  "gpu_utilization": null
+}

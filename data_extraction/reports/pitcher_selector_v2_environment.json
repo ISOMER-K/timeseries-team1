@@ -1,0 +1,11 @@
+{
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:15:26) [Clang 20.1.8 ]",
+  "python_executable": "/Users/changmin/Documents/ChatGPT/TimeSeries/ts_env/bin/python",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "numpy": "2.5.4",
+  "cuda_available": false,
+  "gpu_name": null,
+  "gpu_note": "CUDA inference not attempted from this environment.",
+  "nvidia_smi": "not run; this local host is macOS"
+}

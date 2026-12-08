@@ -1,0 +1,41 @@
+{
+  "dataset_root": "/home/dlckdals/timeseriesproject/timeseriesdataset/output/mlb_pitch_dataset_v2_gerrit_cole_ff_si_20261104_gpu",
+  "expected_rows": 6131,
+  "catalog_rows": 6131,
+  "manifest_rows": 6131,
+  "pitch_types_catalog": {
+    "SI": 512,
+    "FF": 5619
+  },
+  "pitch_types_manifest": {
+    "SI": 512,
+    "FF": 5619
+  },
+  "throwing_hand": {
+    "R": 6131
+  },
+  "status": {
+    "needs_review": 5979,
+    "failed": 152
+  },
+  "pose_qc_status": {
+    "measured": 5963,
+    "unavailable": 168
+  },
+  "error_rows": 168,
+  "error_examples": {
+    "RuntimeError: Video download failed after 3 attempts: Baseball Savant page contains no MP4 source URL.": 35,
+    "RuntimeError: Source PTS is duplicate or non-monotonic at decoded frame 9 (15432 then 14948); review the source timeline.": 1,
+    "RuntimeError: Source PTS is duplicate or non-monotonic at decoded frame 111 (168585 then 168062); review the source timeline.": 1,
+    "RuntimeError: Source PTS is duplicate or non-monotonic at decoded frame 11 (18435 then 17823); review the source timeline.": 1,
+    "RuntimeError: Source PTS is duplicate or non-monotonic at decoded frame 231 (348765 then 348454); review the source timeline.": 1
+  },
+  "extraction_complete_rows": 5963,
+  "keypoint_joint_finite_ratio_median": 1.0,
+  "verified_npz_rows": 5963,
+  "gpu_backend": "cuda:0",
+  "pitcher_selector_version": "v2",
+  "review_required_rows": 5979,
+  "problems": [],
+  "valid": true
+}
