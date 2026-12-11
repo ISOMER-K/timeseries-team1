@@ -1,0 +1,27 @@
+A=data/delivery/yu_darvish_fmpt_v9_final/ff_vs_sl
+B=data/delivery/yu_darvish_fmpt_v11chk_ff_vs_sl
+rename={}
+pitch_table rows A 4141 B 4141; same video_ids: True
+  split: mismatches 0
+  pitch_class: mismatches 0
+  bank_included: mismatches 0
+  final_stage: mismatches 0
+  include_main: mismatches 0
+  include_sens_all: mismatches 0
+  include_sens_causal: mismatches 0
+  include_sens_plant: mismatches 0
+  include_sens_rescued: mismatches 0
+  include_sens_no_height: mismatches 0
+  fs_method: mismatches 0
+  d_fs_br_ms: mismatches 0
+  fs_ankle_height: mismatches 0
+  columns only in A: []  only in B: []
+scalar: rows A 3260 B 3260 common 3260; 81 numeric cols; max |diff| 0; NaN-pattern mismatches 0
+fmpt_c9_shape.npz: ids A 3260 B 3260 common 3260; max |diff| 0; NaN mismatches 0
+fmpt_c9_shape_abs_time.npz: ids A 3260 B 3260 common 3260; max |diff| 0; NaN mismatches 0
+fmpt_c9_shape_dtw.npz: ids A 3260 B 3260 common 3260; max |diff| 0; NaN mismatches 0
+fmpt_c9_framewise.npz: ids A 3260 B 3260 common 3260; max |diff| 0; NaN mismatches 0
+contract/matrices: files A 7 B 7; equal 7; differ 0
+contract/matrices_C9_pkh_br: files A 8 B 8; equal 8; differ 0
+contract/matrices_A8_pkh_fs: files A 8 B 8; equal 8; differ 0
+contract/matrices_A8_pkh_br: files A 8 B 8; equal 8; differ 0
