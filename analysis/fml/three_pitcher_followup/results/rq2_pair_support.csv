@@ -1,0 +1,16 @@
+﻿player,condition,complete_pitches,available_games,paired_games,paired_pitches
+Cole,primary_DBA,1502,85,84,1498
+Cole,FS_duration_sensitivity,1490,85,84,1486
+Cole,matched_Event,1502,85,84,1498
+Cole,matched_DBA,1502,85,84,1498
+Cole,matched_DBA_nosmooth,1502,85,84,1498
+Ohtani,primary_DBA,525,65,54,487
+Ohtani,FS_duration_sensitivity,367,62,36,299
+Ohtani,matched_Event,525,65,54,487
+Ohtani,matched_DBA,525,65,54,487
+Ohtani,matched_DBA_nosmooth,525,65,54,487
+Darvish,primary_DBA,502,90,54,413
+Darvish,FS_duration_sensitivity,451,90,49,354
+Darvish,matched_Event,502,90,54,413
+Darvish,matched_DBA,502,90,54,413
+Darvish,matched_DBA_nosmooth,502,90,54,413

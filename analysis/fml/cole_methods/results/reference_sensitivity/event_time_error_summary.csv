@@ -1,0 +1,9 @@
+﻿method,event,n_recorded_events,inside_path_span,median_abs_source_time_error_ms,p95_abs_source_time_error_ms
+shortest_reference,onset,960,296,66.73333333333309,100.10000000000008
+shortest_reference,pkh,960,960,33.36666666666677,66.73333333333353
+shortest_reference,fs,960,960,33.36666666666632,66.73333333333353
+shortest_reference,br,960,960,0.0,33.36666666666677
+typical_reference,onset,960,960,33.36666666666677,633.9666666666668
+typical_reference,pkh,960,958,33.36666666666677,467.1333333333334
+typical_reference,fs,960,958,33.36666666666677,133.46666666666664
+typical_reference,br,960,958,0.0,133.4666666666666

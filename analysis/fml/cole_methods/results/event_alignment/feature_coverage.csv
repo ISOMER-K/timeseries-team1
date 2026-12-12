@@ -1,0 +1,7 @@
+﻿feature,method,valid_percent,interpolation_involved_percent_of_valid
+throw_elbow_angle,DBA,99.99305555555556,1.1227631548487162
+throw_elbow_angle,event_piecewise_linear,100.0,8.371108058608058
+lead_knee_angle,DBA,99.98842592592592,0.1828915383724968
+lead_knee_angle,event_piecewise_linear,99.97596153846153,0.9881038253243111
+throw_wrist_pelvis_dist,DBA,99.99305555555556,1.1088733013866703
+throw_wrist_pelvis_dist,event_piecewise_linear,100.0,8.263507326007327
