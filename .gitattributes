@@ -1,2 +1,6 @@
 # Preserve shared dataset bytes, including line endings
 /data/** -text
+
+# Preserve document bytes and avoid treating PDF/PPTX contents as text diffs
+*.pdf binary
+*.pptx binary

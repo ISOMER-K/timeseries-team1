@@ -238,6 +238,12 @@ __marimo__/
 /rollback_backups/
 /validation_runs/
 
+# Local reference datasets and project export archives
+/sample/
+/TImeSeries*.zip
+.DS_Store
+Thumbs.db
+
 # Shared extracted and preprocessed datasets
 !/data/extracted/**
 !/data/preprocessed/**

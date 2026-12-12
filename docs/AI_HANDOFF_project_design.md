@@ -381,6 +381,8 @@ G04는 ball release state가 location에 중요하다는 연구에서 **간접�
 
 ## 6. RQ1에서 RQ2로 넘길 결과와 RQ2 분석 계약
 
+**2026-11-09 후속 계획:** 보고된 RQ2에서는 일부 geometric summary의 zone·안/밖·방향성 연관성이 뚜렷하지 않고 PKH→FS timing에 작은 탐색적 신호가 남아 있다. 실제 결과 파일을 이 문서 작성 과정에서 대조한 상태는 아니다. [RQ2 마무리와 RQ3 연구 계획](RQ2_additional_research_plan.md)에 필수 품질·timing 점검, RQ3 진입 기준, 실제 시간축과 정렬된 입력의 대조 실험을 정리했다. 다음 담당자는 이 후속 계획과 아래 공통 계약을 함께 읽고, 이미 수행한 안/밖·방향성 검정을 새 필수 실험으로 반복하지 않는다. Threshold·모델 규모·구현 선택은 실제 자료와 pilot 근거로 정한다.
+
 ### RQ1 요약과 통계적 확인
 
 RQ1은 `pitch_uid × aligned time × feature`의 평균·분산/SD·유효 표본 수를 그리고, 사전에 정한 phase의 분산 요약과 원래 timestamp 기반 timing을 별도로 보고한다. Game별 투구 수가 다르므로 **game별 요약을 같은 비중으로 평균한 결과가 주 결과**다. 투구 수 가중 결과는 *sensitivity analysis*로 재계산해 결론이 바뀌는지 확인한다. 미리 정한 phase 간 변동 차이는 game별 paired contrast와 game 단위 bootstrap confidence interval로 제시한다. 많은 frame별 유의성 검정으로 큰 구간을 사후 발굴하지 않는다. QC·camera·DTW·`A/A_uncal` 선택에 따른 패턴 변화를 함께 기록한다.
