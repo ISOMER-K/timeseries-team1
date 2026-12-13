@@ -1,0 +1,212 @@
+{
+ "note": "2026-11-26 Notion 에 추가만 한 항목. 되돌리려면 이 ID 들만 alive=false 로 (휴지통) 처리. 기존 블록은 수정하지 않음.",
+ "space_id": "eeb911c4-9717-814e-a04e-00037261bdd2",
+ "added": [
+  {
+   "where": "AI 작업 로그 DB (collection 41b911c4-9717-81ef-aca1-000b18a6cf9e) 새 행",
+   "row_id": "e43eb135-8a7e-4aa3-8450-9f59af692677",
+   "children": "row 안 bullet 6개 (row 페이지 content)"
+  },
+  {
+   "where": "결정한 내용과 남은 선택 (page 41b911c4-9717-8130-a6f0-d0393864b2a0) — D-007(422911c4-9717-81bf-8e0e-e80d5caf1cea) 위에 D-015..D-008",
+   "block_ids": [
+    "31e0b885-0a3d-4bb3-8137-d51b549727ab",
+    "01a0525d-4eb6-4132-b632-71fe89087e9c",
+    "3394ee2e-4199-45dd-92d5-1077ec7aac7c",
+    "bd3fae67-6dfc-48fa-8ffd-b173a7d8fc0d",
+    "bacb9a3e-9130-4b74-b50e-c6801198a5f1",
+    "b0257db9-7b0d-4d0d-b858-72981efbb7b0",
+    "94ed52be-033b-4d91-9fb7-ba5c4c04babf",
+    "0bd5e88c-533d-49ec-bcdf-1c72658bd888",
+    "5c0f13ea-120f-4d22-acfa-cdbd8c57e4dd",
+    "302745a7-1fa7-419d-b81f-4191042940b9",
+    "1dc93821-7bf2-447f-80c9-67857ab9faf2",
+    "47d8e074-d874-4c08-bab3-6a2e6e32f1a6",
+    "be605af5-3187-4153-b1dd-3ef8ed6694ca",
+    "7c3025cd-a448-4fe2-a71a-d1adf6904868",
+    "c5588998-48c8-4fe0-bee9-41749f978606",
+    "9772d83b-deab-463d-800e-2dd7f9ea148b",
+    "2c9f8c16-9935-44b4-8c8a-c94960badfb8",
+    "4188b685-dbba-4bf6-a79d-c5693f97b0bd",
+    "31bd5349-521c-467a-bce6-96845d368055",
+    "b6b93ec9-cf6d-4ddb-9eb0-62347fa2dd0f",
+    "f1f1121f-1552-4355-83ea-62eea6344936",
+    "b3acfa12-b2a2-444d-ad03-fb14285333b6",
+    "407249fe-7d2e-46cb-93c8-f02b34584d72",
+    "9219a288-d2ee-4f4a-bf0e-45ada2feaa64",
+    "ec5cdbcb-84f4-4183-8a1a-380edb0845af",
+    "85e2f1b3-5d82-416e-8c56-230fbbe6b6b2",
+    "3283be56-505c-4c24-9835-eaa26ea12aa7",
+    "cdf44165-ffa7-4428-9444-7f5daadc5c16",
+    "a9496415-c01b-4140-848a-786c1ab5bc80",
+    "2d123b68-99e3-4cb3-a40c-0e0e0f6f1bdc",
+    "dd36fd37-3ab8-4e72-bd4d-57641dc1dc1c",
+    "c2036fbd-d094-4001-9078-3dbc8bccd24f",
+    "92d9889d-44c4-459e-9cfd-e979d22b62e0",
+    "c1b1e08e-bae2-454c-8df9-75bb52aee623",
+    "77ffc076-090d-4ad9-8795-51792b88f31a",
+    "e9aaa5ea-85d8-47af-885c-ba9d2bd6a92e",
+    "86acf624-cb7e-4c84-9668-f3be4a0f87d6",
+    "5b848cbf-c935-4e8e-a414-c2476f6b2c7b",
+    "0adb7de2-2db7-4ea4-8f44-d90bd59c90a3",
+    "c563312d-eb22-4103-b9b2-b06b3800a6e2",
+    "2a74f43c-7dea-435e-8044-35ff8f14502b",
+    "53f03c11-3f1e-4fa6-97d3-4edc82c0e8b5",
+    "a46b9c3a-cfad-4035-8e84-5c7be7af70c9",
+    "1a55201e-b0be-467e-bd04-d405b124a54b",
+    "f2f70fe9-1eaf-4105-9db0-b1998762c145",
+    "11a4a1b9-f348-4808-b8ca-863b5e985bec"
+   ]
+  },
+  {
+   "where": "코드 구현 현황과 인수인계 (page 41b911c4-9717-81f8-8a0c-f62168e9d2b8) — 11/24 절(41f911c4-9717-8158-8fb8-d7f53119c61b) 위에 11/26 절",
+   "block_ids": [
+    "a02ac8f9-10c0-49cd-959f-8769eceddcf6",
+    "8d6a3d23-bf0b-4d89-b6ee-d3ddf3ae13ac",
+    "6c209b6a-9dfa-43c9-9dec-3b39a2182699",
+    "9e3a03be-c186-48bc-812a-9cbbcf149135",
+    "974a5bd7-c7b3-4576-a275-a39e47f60a58",
+    "3af4da4e-e14c-425f-8006-ad7dfbef4273",
+    "3047a7f9-4fd5-4844-8246-b3c807ab9291",
+    "84e21580-60a2-4c57-bde7-ed0a3c63a23c",
+    "b8f7856c-4b5a-4c20-ad50-e1e1598de2ea",
+    "df447a12-ddf3-435b-a56f-9453ada1d6e3",
+    "0e876ef8-1828-47a0-a823-63a2646a21a6"
+   ]
+  },
+  {
+   "where": "결정한 내용과 남은 선택 — D-015(31e0b885) 위에 D-016 (2026-11-26 02:19)",
+   "block_ids": [
+    "88af5713-652a-4b39-abb7-0f3a4c9cffa0",
+    "a1b8683f-bf57-4932-b1a6-8903e094e7f5",
+    "8c3d8bd8-142f-451e-be97-4f76deb01970",
+    "738ab5d9-ea88-4d34-ad5d-a194f52f3dc5",
+    "e364bfb1-5cae-4d50-8eec-2e47b495e725",
+    "3b8811dd-8d2b-4941-976d-6be641ca9507",
+    "ff1e8651-d4c6-40fb-a54f-09060858b128",
+    "02216f9f-525c-474d-938e-a5fdea8f115b",
+    "41ce009e-d60e-4e22-81ec-d68bf4695d1a"
+   ]
+  },
+  {
+   "where": "코드 구현 현황과 인수인계 — 11/26 절(a02ac8f9) 위에 v5 갱신 (2026-11-26 02:19)",
+   "block_ids": [
+    "570fa8f3-6ff4-4187-9399-30eb337c27cd",
+    "a678ffba-53f6-4876-8b5c-12758f881611",
+    "8733038b-b148-4f54-aae5-d3722bfa2530",
+    "d9d5c1bf-27aa-4812-a7db-a51653a62b61",
+    "b5eb1bdd-1087-44b6-984c-d11b0286a4cc",
+    "90627efc-bc87-4440-b747-d3722b235287"
+   ]
+  },
+  {
+   "where": "결정한 내용과 남은 선택 — D-016(88af5713) 위에 D-017 (2026-11-26 15:30)",
+   "block_ids": [
+    "d63b409d-0903-4d34-a0dc-d4daa0899d7c",
+    "886f9d9b-92b0-485b-ba2e-d700d194bd71",
+    "27a78d81-1e49-4331-b459-2ad92efba919",
+    "228b110e-4abf-429b-8d5e-adf1a7b8ad45",
+    "c1ab6085-9320-4d52-9264-9bf4392864b1",
+    "3a60ed40-2868-48c3-9bb5-5e78c6436fe0",
+    "f266ad6d-1d56-4c42-9a92-f854f7583357",
+    "9df71f41-01f9-4d8b-8a42-2266c322f5d2",
+    "69077b3b-b752-4892-b80c-5be380daea15",
+    "b66c42fa-77b2-4b36-8868-78123b8ab706",
+    "c42a9448-91b7-43fb-9850-ba3f182a7f07",
+    "7cbcdebf-6713-4cbd-baed-fcb27c8f882f"
+   ]
+  },
+  {
+   "where": "코드 구현 현황과 인수인계 — v5 갱신(570fa8f3) 위에 v6 갱신 (2026-11-26 15:30)",
+   "block_ids": [
+    "b4c20c38-acc0-46b5-86c0-03e2c3d376f0",
+    "2032c75f-0f0c-4e0c-930e-3177893d0c42",
+    "1271a14d-75be-4a09-a813-a8421d81ab56",
+    "32a1790f-30c5-4ba2-829c-f02b9a3da2b3",
+    "9ee997c0-c425-4796-a63b-ac5add39b002"
+   ]
+  },
+  {
+   "where": "코드 구현 현황과 인수인계 — v6 갱신(b4c20c38) 위에 계약 보완 절 (2026-11-26 17:24)",
+   "block_ids": [
+    "5eaa465c-4e75-41dd-b0e4-f771dfcbcddb",
+    "f8c592a3-4dc5-40a4-a3a2-c3078bd5613b",
+    "d62a4da9-b513-4353-95b5-4d7e560eef4a",
+    "b4b5c291-4988-4090-931a-4743b8cb97e3",
+    "cbc2cae8-7884-4a31-a183-17d159205c28"
+   ]
+  },
+  {
+   "where": "코드 구현 현황과 인수인계 — 17:20 계약 보완 절(5eaa465c) 위에 보정 전후 비교 절 (2026-11-26 17:32)",
+   "block_ids": [
+    "a6693b35-28bf-4dd9-a312-518f1731ea3d",
+    "e60f2948-da17-4678-955e-6bbca4bfcff5",
+    "41dc09d6-9989-46ba-b808-54635a5f8f95",
+    "4cb05ac0-4868-401c-968d-1518d73610d9"
+   ]
+  },
+  {
+   "where": "결정한 내용과 남은 선택 — D-017(d63b409d) 위에 D-019 · D-018 (2026-11-26 18:02)",
+   "block_ids": [
+    "5f474bd5-a6e7-4144-b411-beeb0095dc18",
+    "b5af1aaa-ce5a-423b-b9f6-b9740b8dcfe0",
+    "507b7be0-e035-463f-b48b-9a60ca4d4f2f",
+    "0c552fa8-30b3-4896-bb1f-5e9be99fdce4",
+    "07e34f1b-ae39-41cb-b61d-d91aa5ee644b",
+    "1d0df061-c3be-4f0b-aa2e-b801742a1dc4",
+    "a05ccad6-858d-4507-8478-64e59e4355fe",
+    "2f026d05-04f5-45e0-928a-3fce756c1a78",
+    "6544e5cf-6644-4a5b-bd69-5c5d94c53678",
+    "d8fa9793-ac16-49ae-b6c4-bd804e1d3e8a"
+   ]
+  },
+  {
+   "where": "코드 구현 현황과 인수인계 — 17:40 절(a6693b35) 위에 v7 갱신 (2026-11-26 18:02)",
+   "block_ids": [
+    "5d8412a8-6909-419b-b522-276f4ad0ce02",
+    "010e008b-3ca2-44d9-9c85-25ba970bc5d1",
+    "6b41411f-a269-489a-8644-f9dd29ef8a43",
+    "6ac055a5-e0a6-4556-9817-a9429b0bb8da",
+    "81de43fb-c1f0-43d2-85e8-8877ed562a7c",
+    "acc2c263-afbd-496e-9f34-fb651a8a42c5",
+    "206aa293-2e13-44c4-bdd1-a9a1964e5a3d"
+   ]
+  },
+  {
+   "where": "코드 구현 현황과 인수인계 — 18:00 v7 절(5d8412a8) 위에 FS 판독 결과 · 최종 전달 절 (2026-11-26 18:46)",
+   "block_ids": [
+    "c6276ef3-c231-4322-b4a9-7a88987f100e",
+    "32f3b02b-eb8c-44ff-9082-37a5427af07b",
+    "29e821fa-ce41-42b1-b7f6-2f30c82bf334",
+    "8e953556-194a-42c0-b2d5-b45386388592",
+    "48488e38-e483-4918-b792-bb773e721b93"
+   ]
+  },
+  {
+   "where": "AI 작업 로그 DB (collection 41b911c4-9717-81ef-aca1-000b18a6cf9e) 새 행 — v5–v7 (2026-11-26 18:46)",
+   "row_id": "7b68b119-980f-4305-be19-85462d607caa",
+   "block_ids": [
+    "d3b0322e-0d95-46c0-88f6-e05e3a2c551f",
+    "7826efa3-cc87-40d8-bcca-5182ec6fbfdf",
+    "539f2411-fbb9-4f3e-a3e8-c87a72989a3e",
+    "6997c7e3-1bb2-4973-b6f5-303c259d6b17",
+    "0b4f1147-be86-459a-b601-f194f64edab7"
+   ]
+  }
+ ],
+ "rollback": "브라우저(팀 워크스페이스 로그인)에서 각 id 에 saveTransactionsFanout set {alive:false} + 부모 content 에서 listRemove. 기존 블록은 건드리지 않음.",
+ "edited": [
+  {
+   "when": "2026-11-26 17:32",
+   "block_id": "cbc2cae8-7884-4a31-a183-17d159205c28",
+   "why": "사용자 지시로 우리가 17:20 에 추가한 블록의 '보정 전후 비교 못 함' 문구 수정 (원래 Notion 내용 아님)",
+   "old_text": "못 한 것: 보정(affine) 전후 비교 (이번 run 은 affine 안 씀), camera view 별 품질 (원천 unknown), 영상 무작위 눈 검수 (영상 없음 — `lineage.csv` 의 video_link 로 확인 가능). 정리 문서: `docs/fmpt_contract_additions_20261126_ko.md`."
+  },
+  {
+   "when": "2026-11-26 18:46",
+   "block_id": "acc2c263-afbd-496e-9f34-fb651a8a42c5",
+   "why": "우리 18:00 v7 절의 'FS 영상 판독은 사람 필요' 문구를 판독 완료로 수정 (사용자 승인)",
+   "old_text": "T02: `qc_rules.yaml` · `availability_audit.csv` · `event_qc_report.md`. **FS 영상 판독은 사람 필요** — 무작위 60 + 위험 20 (구종 가림) 판독 도구 `contract/fs_video_review/fs_review_tool.html`, 집계 `fmpt_fs_review_eval.py`. 판독 전까지 FS 는 \"영상 검증 안 됨\"."
+  }
+ ]
+}

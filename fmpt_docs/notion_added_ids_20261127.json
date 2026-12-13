@@ -1,0 +1,67 @@
+{
+ "note": "2026-11-27 Notion 에 추가만 한 항목 (사용자 승인 15:40). 되돌리려면 이 ID 들만 alive=false + 부모 content 에서 listRemove. 기존 블록은 수정하지 않음.",
+ "space_id": "eeb911c4-9717-814e-a04e-00037261bdd2",
+ "added": [
+  {
+   "where": "결정한 내용과 남은 선택 (page 41b911c4-9717-8130-a6f0-d0393864b2a0) — D-019(5f474bd5) 위에 D-021 · D-020",
+   "block_ids": [
+    "82e0e8e5-e48f-4134-95ee-6b0a37a553b4",
+    "c1ebd3c4-7fbf-4bc3-8342-d419f96b5796",
+    "0cba36a6-120e-4d0c-a210-a786da593c1a",
+    "2737a422-9ab3-4a84-ab7b-7f2a86d16161",
+    "c2f0a97f-c5a4-48b5-b834-299658dab6a8",
+    "1cf38877-0f49-400f-b957-5817f3db8b4e",
+    "ee2c4dab-55a4-4567-88d5-9896b2b857b6",
+    "fe73cbd1-9b32-43c4-ab5a-f2f375a61ec6",
+    "4c454b2f-bc38-4cf3-8d51-a883ede4054d",
+    "dfa0f292-a823-4d55-8b80-69cc04f29212",
+    "24dfd330-3b1f-4f0f-826e-24553c7547ee",
+    "bb4fa5c1-2b7a-48dc-8c14-bdae8f34c0f8",
+    "a2aa1a79-d15e-4cb9-a9ed-55640b54be43",
+    "ac9ce502-97e0-47de-b5a2-5fb091c7e584"
+   ]
+  },
+  {
+   "where": "코드 구현 현황과 인수인계 (page 41b911c4-9717-81f8-8a0c-f62168e9d2b8) — 11/26 18:45 절(c6276ef3) 위에 11/27 v8 · v9 절",
+   "block_ids": [
+    "4bf4fea0-26d9-4f7b-aeca-a47c3bddcdb2",
+    "d3b8fafd-1c60-407a-9436-67b0799d6e40",
+    "83efd4e7-3207-4385-b032-3428e625a9f6",
+    "90b94ea7-6559-4bcf-90bc-05ccac6216f6",
+    "a597a74c-1cbe-4e44-b090-45d03e346f93",
+    "861ab9de-e992-4b35-936c-d1f192eb9696",
+    "73386086-3fce-432d-bb63-64c6274a82a5"
+   ]
+  },
+  {
+   "where": "AI 작업 로그 DB (collection 41b911c4-9717-81ef-aca1-000b18a6cf9e) 새 행 — v8 – v9",
+   "row_id": "bdbbddbb-20ee-4e17-a0cf-bc7488d4e7e5",
+   "block_ids": [
+    "0ea5ed57-d04a-4834-90b8-6fb6f61b6108",
+    "ca87e34d-6aec-4a7f-95b6-fda8eb10f2aa",
+    "41a4ce0a-18cd-4013-aec0-9df68c5ee8aa",
+    "8f47b0c8-5150-4dda-888b-0e5733aab3ca",
+    "7bcfa47e-8251-4965-ba84-4981d52c74e5",
+    "d79f5dd7-585c-4eee-bba7-150d90d0a7f9"
+   ]
+  }
+ ],
+ "edited_20261128": [
+  {
+   "block": "ee2c4dab-55a4-4567-88d5-9896b2b857b6",
+   "where": "D-021 위험 bullet",
+   "old": "위험: SL 만 따로 추출 (추출 품질 지표는 같은 시즌 FF 와 거의 같음, FS 미검출 +3.4%p). SL FS 영상 판독 (1인, 40): QC 로 뺀 SL 판독 가능 7개 전부 실제로 틀림, 메인 SL 7/9 만 ±2 frame 안 → FF vs SL 은 include_sens_plant 민감도도 같이."
+  },
+  {
+   "block": "a597a74c-1cbe-4e44-b090-45d03e346f93",
+   "where": "인수인계 11/27 절 위험 bullet",
+   "old": "위험 2가지 (시즌 혼재 · SL 만 따로 추출) 와 SL FS 판독 결과: docs/fmpt_sl_risks_20261127_ko.md."
+  },
+  {
+   "block": "8f47b0c8-5150-4dda-888b-0e5733aab3ca",
+   "where": "AI 작업 로그 v8–v9 행 위험 bullet",
+   "old": "위험 2가지 (시즌 혼재 · SL 만 따로 추출) 와 SL FS 판독 결과: docs/fmpt_sl_risks_20261127_ko.md."
+  }
+ ],
+ "edited_20261128_reason": "추출 담당 확인 (11/28): SL 추출 때 설정 바꾸지 않음 → 위험 2 문구 정정 (사용자 요청)"
+}

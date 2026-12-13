@@ -1,0 +1,79 @@
+{
+ "note": "2026-11-26 Notion 에 추가만 한 항목. 되돌리려면 이 ID 들만 alive=false 로 (휴지통) 처리. 기존 블록은 수정하지 않음.",
+ "space_id": "eeb911c4-9717-814e-a04e-00037261bdd2",
+ "added": [
+  {
+   "where": "AI 작업 로그 DB (collection 41b911c4-9717-81ef-aca1-000b18a6cf9e) 새 행",
+   "row_id": "e43eb135-8a7e-4aa3-8450-9f59af692677",
+   "children": "row 안 bullet 6개 (row 페이지 content)"
+  },
+  {
+   "where": "결정한 내용과 남은 선택 (page 41b911c4-9717-8130-a6f0-d0393864b2a0) — D-007(422911c4-9717-81bf-8e0e-e80d5caf1cea) 위에 D-015..D-008",
+   "block_ids": [
+    "31e0b885-0a3d-4bb3-8137-d51b549727ab",
+    "01a0525d-4eb6-4132-b632-71fe89087e9c",
+    "3394ee2e-4199-45dd-92d5-1077ec7aac7c",
+    "bd3fae67-6dfc-48fa-8ffd-b173a7d8fc0d",
+    "bacb9a3e-9130-4b74-b50e-c6801198a5f1",
+    "b0257db9-7b0d-4d0d-b858-72981efbb7b0",
+    "94ed52be-033b-4d91-9fb7-ba5c4c04babf",
+    "0bd5e88c-533d-49ec-bcdf-1c72658bd888",
+    "5c0f13ea-120f-4d22-acfa-cdbd8c57e4dd",
+    "302745a7-1fa7-419d-b81f-4191042940b9",
+    "1dc93821-7bf2-447f-80c9-67857ab9faf2",
+    "47d8e074-d874-4c08-bab3-6a2e6e32f1a6",
+    "be605af5-3187-4153-b1dd-3ef8ed6694ca",
+    "7c3025cd-a448-4fe2-a71a-d1adf6904868",
+    "c5588998-48c8-4fe0-bee9-41749f978606",
+    "9772d83b-deab-463d-800e-2dd7f9ea148b",
+    "2c9f8c16-9935-44b4-8c8a-c94960badfb8",
+    "4188b685-dbba-4bf6-a79d-c5693f97b0bd",
+    "31bd5349-521c-467a-bce6-96845d368055",
+    "b6b93ec9-cf6d-4ddb-9eb0-62347fa2dd0f",
+    "f1f1121f-1552-4355-83ea-62eea6344936",
+    "b3acfa12-b2a2-444d-ad03-fb14285333b6",
+    "407249fe-7d2e-46cb-93c8-f02b34584d72",
+    "9219a288-d2ee-4f4a-bf0e-45ada2feaa64",
+    "ec5cdbcb-84f4-4183-8a1a-380edb0845af",
+    "85e2f1b3-5d82-416e-8c56-230fbbe6b6b2",
+    "3283be56-505c-4c24-9835-eaa26ea12aa7",
+    "cdf44165-ffa7-4428-9444-7f5daadc5c16",
+    "a9496415-c01b-4140-848a-786c1ab5bc80",
+    "2d123b68-99e3-4cb3-a40c-0e0e0f6f1bdc",
+    "dd36fd37-3ab8-4e72-bd4d-57641dc1dc1c",
+    "c2036fbd-d094-4001-9078-3dbc8bccd24f",
+    "92d9889d-44c4-459e-9cfd-e979d22b62e0",
+    "c1b1e08e-bae2-454c-8df9-75bb52aee623",
+    "77ffc076-090d-4ad9-8795-51792b88f31a",
+    "e9aaa5ea-85d8-47af-885c-ba9d2bd6a92e",
+    "86acf624-cb7e-4c84-9668-f3be4a0f87d6",
+    "5b848cbf-c935-4e8e-a414-c2476f6b2c7b",
+    "0adb7de2-2db7-4ea4-8f44-d90bd59c90a3",
+    "c563312d-eb22-4103-b9b2-b06b3800a6e2",
+    "2a74f43c-7dea-435e-8044-35ff8f14502b",
+    "53f03c11-3f1e-4fa6-97d3-4edc82c0e8b5",
+    "a46b9c3a-cfad-4035-8e84-5c7be7af70c9",
+    "1a55201e-b0be-467e-bd04-d405b124a54b",
+    "f2f70fe9-1eaf-4105-9db0-b1998762c145",
+    "11a4a1b9-f348-4808-b8ca-863b5e985bec"
+   ]
+  },
+  {
+   "where": "코드 구현 현황과 인수인계 (page 41b911c4-9717-81f8-8a0c-f62168e9d2b8) — 11/24 절(41f911c4-9717-8158-8fb8-d7f53119c61b) 위에 11/26 절",
+   "block_ids": [
+    "a02ac8f9-10c0-49cd-959f-8769eceddcf6",
+    "8d6a3d23-bf0b-4d89-b6ee-d3ddf3ae13ac",
+    "6c209b6a-9dfa-43c9-9dec-3b39a2182699",
+    "9e3a03be-c186-48bc-812a-9cbbcf149135",
+    "974a5bd7-c7b3-4576-a275-a39e47f60a58",
+    "3af4da4e-e14c-425f-8006-ad7dfbef4273",
+    "3047a7f9-4fd5-4844-8246-b3c807ab9291",
+    "84e21580-60a2-4c57-bde7-ed0a3c63a23c",
+    "b8f7856c-4b5a-4c20-ad50-e1e1598de2ea",
+    "df447a12-ddf3-435b-a56f-9453ada1d6e3",
+    "0e876ef8-1828-47a0-a823-63a2646a21a6"
+   ]
+  }
+ ],
+ "rollback": "브라우저(팀 워크스페이스 로그인)에서 각 id 에 saveTransactionsFanout set {alive:false} + 부모 content 에서 listRemove. 기존 블록은 건드리지 않음."
+}
