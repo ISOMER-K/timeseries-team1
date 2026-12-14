@@ -1,0 +1,12 @@
+[
+ {
+  "subset": "plant-verified FS",
+  "n": 82,
+  "auc_P4_norm": 0.7823494335122242
+ },
+ {
+  "subset": "other",
+  "n": 38,
+  "auc_P4_norm": 0.7391304347826086
+ }
+]

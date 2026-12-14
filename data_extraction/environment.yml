@@ -1,0 +1,12 @@
+name: ts_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pyarrow
+  - numpy
+  - pandas
+  - matplotlib
+  - requests
+  - tqdm
+  - pytest

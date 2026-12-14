@@ -1,0 +1,3 @@
+comp,target,auc
+ff_st,season==2019,0.9171390903098221
+ff_sl,season==2019,0.9994904025819603

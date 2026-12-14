@@ -1,0 +1,143 @@
+{
+ "name": "cueto_v2_ff_sl_si",
+ "criteria_sha256": "e614066de2fa685c92c8eca04745744179822351dee912d1077335f16c6c518a",
+ "input_table": "data/extracted/cueto_v1/johnny_cueto/fmpt_cueto_v2/data/delivery/johnny_cueto_fmpt_v2/pitch_table_all.csv",
+ "input_sha256": "506b2e7e44b1b82e9ae3739669d01592cd0b31df3827c88f9aeeee5c3cc59f00",
+ "masks": [
+  "include_main_ff_vs_sl",
+  "include_main_ff_vs_si",
+  "include_main_sl_vs_si"
+ ],
+ "classes": [
+  "FF",
+  "SL",
+  "SI"
+ ],
+ "seed": 20261207,
+ "candidates": 10000,
+ "best_score": 28.026266414287946,
+ "eligible_games": 131,
+ "holdout_games_each": 20,
+ "quotas_by_season": {
+  "2016": 5,
+  "2017": 3,
+  "2018": 1,
+  "2019": 1,
+  "2020": 2,
+  "2021": 3,
+  "2022": 3,
+  "2023": 2
+ },
+ "games_by_split": {
+  "train": 91,
+  "validation": 20,
+  "test": 20
+ },
+ "games_moved_from_old": 61,
+ "pitches_new": {
+  "include_main_ff_vs_sl": {
+   "train": {
+    "FF": 146,
+    "SL": 151,
+    "SI": 0
+   },
+   "validation": {
+    "FF": 29,
+    "SL": 32,
+    "SI": 0
+   },
+   "test": {
+    "FF": 31,
+    "SL": 34,
+    "SI": 0
+   }
+  },
+  "include_main_ff_vs_si": {
+   "train": {
+    "FF": 146,
+    "SL": 0,
+    "SI": 96
+   },
+   "validation": {
+    "FF": 29,
+    "SL": 0,
+    "SI": 27
+   },
+   "test": {
+    "FF": 31,
+    "SL": 0,
+    "SI": 21
+   }
+  },
+  "include_main_sl_vs_si": {
+   "train": {
+    "FF": 0,
+    "SL": 151,
+    "SI": 96
+   },
+   "validation": {
+    "FF": 0,
+    "SL": 32,
+    "SI": 27
+   },
+   "test": {
+    "FF": 0,
+    "SL": 34,
+    "SI": 21
+   }
+  }
+ },
+ "pitches_old": {
+  "include_main_ff_vs_sl": {
+   "train": {
+    "FF": 139,
+    "SL": 150,
+    "SI": 0
+   },
+   "validation": {
+    "FF": 36,
+    "SL": 35,
+    "SI": 0
+   },
+   "test": {
+    "FF": 31,
+    "SL": 32,
+    "SI": 0
+   }
+  },
+  "include_main_ff_vs_si": {
+   "train": {
+    "FF": 139,
+    "SL": 0,
+    "SI": 91
+   },
+   "validation": {
+    "FF": 36,
+    "SL": 0,
+    "SI": 27
+   },
+   "test": {
+    "FF": 31,
+    "SL": 0,
+    "SI": 26
+   }
+  },
+  "include_main_sl_vs_si": {
+   "train": {
+    "FF": 0,
+    "SL": 150,
+    "SI": 91
+   },
+   "validation": {
+    "FF": 0,
+    "SL": 35,
+    "SI": 27
+   },
+   "test": {
+    "FF": 0,
+    "SL": 32,
+    "SI": 26
+   }
+  }
+ }
+}

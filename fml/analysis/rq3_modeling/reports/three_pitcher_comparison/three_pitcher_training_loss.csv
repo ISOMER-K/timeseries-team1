@@ -1,0 +1,481 @@
+﻿player,target,model,algorithm,input_shape,epoch,train_loss,loss_partition,validation_loss_recorded,test_loss_used_for_early_stopping
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,1,2.571661321150599,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,2,2.566968169658304,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,3,2.5633832184816723,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,4,2.559809888981515,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,5,2.5547185326079958,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,6,2.5500478735358882,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,7,2.5468256938943474,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,8,2.543522532552266,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,9,2.5398170005789193,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,10,2.53844635949718,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,11,2.5349142814425827,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,12,2.5318159682001715,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,13,2.5312439244999876,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,14,2.52726912315515,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,15,2.5232397186956246,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,16,2.518627950727797,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,17,2.5167875066935586,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,18,2.5121447382499276,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,19,2.5073976816319163,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,20,2.505973481331512,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,1,0.6943320258344106,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,2,0.6928214791009752,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,3,0.6926361721196621,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,4,0.6923034192846833,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,5,0.691836799734788,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,6,0.6914467703524253,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,7,0.6914792082006697,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,8,0.6913328712220959,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,9,0.6899757807203334,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,10,0.6894332398041833,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,11,0.6891854001177873,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,12,0.6894558779913172,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,13,0.6885319389313531,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,14,0.6877907281013416,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,15,0.6866727343280252,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,16,0.6869736880707226,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,17,0.6859965901008899,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,18,0.684752490480455,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,19,0.6857013861338298,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,20,0.6850326460614193,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,1,2.5776289306384483,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,2,2.5704239343281845,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,3,2.565328489504844,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,4,2.5574928473511473,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,5,2.5486505994407964,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,6,2.5421813770449706,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,7,2.5381915924932175,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,8,2.5342759779603075,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,9,2.5290569701068977,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,10,2.5276457381763047,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,11,2.523430952122457,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,12,2.521031040882321,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,13,2.5190627705279014,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,14,2.515659119814134,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,15,2.5118111093553135,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,16,2.506906012551104,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,17,2.505985593452728,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,18,2.502156049627766,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,19,2.4977608366264143,Train,No,No
+Gerrit Cole,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,20,2.4988454432224483,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,1,0.6931454141362966,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,2,0.6922209610756067,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,3,0.6918637223666806,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,4,0.6915440219197627,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,5,0.6909197617491944,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,6,0.6906267573221696,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,7,0.690862354071592,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,8,0.6903773620546007,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,9,0.689394335066386,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,10,0.6888960339468446,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,11,0.6884666048937278,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,12,0.6889923337552187,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,13,0.6879228855208527,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,14,0.6876419884123677,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,15,0.6866483258686478,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,16,0.6875705293328356,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,17,0.6861549264235463,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,18,0.6845673508209577,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,19,0.686008770746007,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,20,0.686022730525449,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,1,2.574770783120208,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,2,2.566185284232636,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,3,2.55996082955413,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,4,2.5525599623755584,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,5,2.5461632334071096,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,6,2.544138920164223,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,7,2.5405959707941657,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,8,2.534478877088149,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,9,2.528633834189362,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,10,2.533307759538829,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,11,2.5245403321812763,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,12,2.5223167445733963,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,13,2.5226331306018417,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,14,2.5175360726509735,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,15,2.514635430823127,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,16,2.5108171134829806,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,17,2.508254357093244,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,18,2.502010738363655,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,19,2.501749779909349,Train,No,No
+Gerrit Cole,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,20,2.49794030223819,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,1,0.6943886035352016,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,2,0.6930755440851482,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,3,0.6932467486075075,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,4,0.6921857682063425,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,5,0.6917838859901154,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,6,0.6907732583636003,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,7,0.6923701951257902,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,8,0.6927417412364512,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,9,0.6898761054022993,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,10,0.6890521504324403,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,11,0.6889705388380183,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,12,0.6896239688642305,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,13,0.6887737087780337,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,14,0.6885203983858049,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,15,0.6859997313085505,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,16,0.6875182712106682,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,17,0.6865042640436754,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,18,0.6835750516370046,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,19,0.685823458218746,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,20,0.6832845232183699,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,1,2.6057855875943776,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,2,2.5738967286025307,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,3,2.562678379177761,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,4,2.554745115764993,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,5,2.549538817737314,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,6,2.5463617548954,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,7,2.5417809349169835,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,8,2.538282638888279,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,9,2.528911698522042,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,10,2.525988815957122,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,11,2.5214696965343375,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,12,2.5143769725049427,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,13,2.513790482354107,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,14,2.510037457628502,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,15,2.5008767185165444,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,16,2.4962989405762377,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,17,2.491047144393555,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,18,2.4869343077250234,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,19,2.4803328889165277,Train,No,No
+Gerrit Cole,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,20,2.479442288721208,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,1,0.7041785468586343,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,2,0.694146603388752,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,3,0.6924744531976805,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,4,0.6910054694834373,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,5,0.6910546054943002,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,6,0.6889959551447588,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,7,0.6894852567347977,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,8,0.6911970981305166,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,9,0.6869338962099821,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,10,0.6861085724201705,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,11,0.6859346022708811,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,12,0.6861583592794496,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,13,0.6838934711701007,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,14,0.6855115831898843,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,15,0.6818167441182857,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,16,0.6825966467960275,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,17,0.6802350825543027,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,18,0.677845384462846,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,19,0.6787916153740826,Train,No,No
+Gerrit Cole,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,20,0.6760491697336558,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,1,2.5722186394134408,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,2,2.5671346516600178,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,3,2.5650493688529292,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,4,2.562606510007314,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,5,2.5594796395256747,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,6,2.556239579710933,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,7,2.5536939462326425,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,8,2.5508309830339284,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,9,2.547089538411968,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,10,2.542155098599612,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,11,2.5372794675015773,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,12,2.53254962282956,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,13,2.52577607122396,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,14,2.522789152898951,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,15,2.5126809785406623,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,16,2.5120155982574577,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,17,2.505378310757008,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,18,2.501319114562469,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,19,2.4977248030484063,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,20,2.49220984284053,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,1,0.6965358200956607,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,2,0.6936021980130604,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,3,0.6923944687572905,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,4,0.6917053163614976,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,5,0.6913822928763969,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,6,0.6907093062968696,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,7,0.6900625442962791,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,8,0.6896250174717101,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,9,0.6887921299961429,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,10,0.6879284328909587,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,11,0.686069363231695,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,12,0.6854454499787329,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,13,0.6839251785287335,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,14,0.683484307759651,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,15,0.6826886346524965,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,16,0.6817117511437385,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,17,0.6802207174057772,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,18,0.6792272834110801,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,19,0.6790009722367126,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,20,0.6805588618794101,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,1,2.5802875056383967,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,2,2.5754734334062315,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,3,2.5710244494259697,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,4,2.5680364304995043,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,5,2.5644057806588303,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,6,2.56298638877436,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,7,2.5594353337819724,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,8,2.5561758633597362,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,9,2.5536682664333985,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,10,2.548789302883617,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,11,2.544180683918396,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,12,2.538807420964953,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,13,2.53577045862526,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,14,2.533339106968986,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,15,2.524047039857659,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,16,2.521226246100067,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,17,2.514878477626577,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,18,2.509801993523293,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,19,2.504184200542861,Train,No,No
+Ohtani,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,20,2.4978863282555217,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,1,0.6947601940095537,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,2,0.6930573815884797,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,3,0.6917678783656519,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,4,0.6912910668971634,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,5,0.6908398468913564,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,6,0.6900917898955102,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,7,0.6895279942928956,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,8,0.6888553388628031,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,9,0.6882671889600772,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,10,0.6876561167334789,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,11,0.6859199085848543,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,12,0.6855208888396424,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,13,0.6843437110769276,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,14,0.6837185748583428,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,15,0.6831955145798018,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,16,0.6824301104915165,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,17,0.6806796641566127,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,18,0.6794854011562687,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,19,0.6794925208127791,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,20,0.6817250597679773,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,1,2.575769046303906,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,2,2.5695555016313922,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,3,2.566611577071855,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,4,2.562550972900679,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,5,2.558718282919525,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,6,2.554778076975918,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,7,2.5517317703405715,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,8,2.547990961201024,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,9,2.5428938072435345,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,10,2.5434993264355144,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,11,2.53542046691159,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,12,2.5284109647422746,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,13,2.5273234614352424,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,14,2.5327649896221485,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,15,2.516337800341428,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,16,2.5091193474984124,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,17,2.503752470917873,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,18,2.504824283217663,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,19,2.5069174897242585,Train,No,No
+Ohtani,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,20,2.489840709419467,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,1,0.6951082778112199,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,2,0.6939576084537181,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,3,0.6923358464060749,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,4,0.6920478774379016,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,5,0.6919301401239262,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,6,0.6911067351952392,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,7,0.6902745619613416,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,8,0.6899551158816692,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,9,0.6906910878949445,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,10,0.6891626871150472,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,11,0.6870755917183168,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,12,0.6859778741582355,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,13,0.683729062684317,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,14,0.6818341514789314,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,15,0.6813797008788428,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,16,0.6767119918518572,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,17,0.6756549216173097,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,18,0.6717948027955111,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,19,0.6776610928356985,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,20,0.674962653216883,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,1,2.6232608175908685,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,2,2.583759439464778,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,3,2.5684164773764366,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,4,2.5504203207776768,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,5,2.544232456805801,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,6,2.5373033643444907,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,7,2.530698785709749,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,8,2.524932452996872,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,9,2.521384400095516,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,10,2.517441368283306,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,11,2.507165868701466,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,12,2.5010699306408712,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,13,2.496268657294924,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,14,2.4962793649482364,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,15,2.4871917383882636,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,16,2.48356294631958,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,17,2.4746070092927757,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,18,2.4691419497780176,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,19,2.464433007069031,Train,No,No
+Ohtani,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,20,2.4643873334607016,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,1,0.7142228143877704,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,2,0.6977686260057532,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,3,0.6914896700242517,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,4,0.6890322577299829,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,5,0.6872879485326814,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,6,0.6842928380055779,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,7,0.6819163351293323,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,8,0.6799049979121563,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,9,0.6805663463749372,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,10,0.6758845138639944,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,11,0.6734201644453975,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,12,0.6716532324122121,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,13,0.6695701346956264,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,14,0.6673776443153339,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,15,0.6650897824471299,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,16,0.6624176238570186,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,17,0.6606154544367006,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,18,0.6574769574437566,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,19,0.6622553877884589,Train,No,No
+Ohtani,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,20,0.6559583448958082,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,1,2.571651151893362,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,2,2.567874283949054,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,3,2.5653234911109024,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,4,2.561949493661748,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,5,2.5598051324711824,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,6,2.557104820211128,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,7,2.555216378675847,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,8,2.5529093339003825,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,9,2.549223195390039,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,10,2.5470067561573133,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,11,2.5429313370108244,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,12,2.540554396695601,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,13,2.534834319371111,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,14,2.53108346714354,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,15,2.5278243874495123,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,16,2.522217057622812,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,17,2.5189384074369587,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,18,2.5113924889406047,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,19,2.5068367888920258,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,20,2.5025630047674268,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,1,0.696173165499984,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,2,0.6937916732626739,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,3,0.6932302153362608,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,4,0.6927367270533051,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,5,0.692189425139989,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,6,0.691786128768748,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,7,0.6913736828144224,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,8,0.6908911221697251,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,9,0.6909263724646899,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,10,0.6897099524106144,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,11,0.6894725654780685,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,12,0.6880936606412927,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,13,0.6874459193192219,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,14,0.686296832525478,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,15,0.685872403876659,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,16,0.6844763561317928,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,17,0.683614530412092,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,18,0.6838775098864045,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,19,0.6815206192411325,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 17 채널,20,0.6805000497855449,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,1,2.5778563714099434,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,2,2.573801323726458,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,3,2.5700468865766264,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,4,2.5673889472765503,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,5,2.5636198419818705,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,6,2.56088810312784,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,7,2.556529216535862,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,8,2.55271525253342,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,9,2.548414354958203,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,10,2.543105417868162,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,11,2.537656755966002,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,12,2.535296633884626,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,13,2.5265499594708585,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,14,2.520191255292864,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,15,2.5194196319291957,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,16,2.5105622700694106,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,17,2.5067343733461964,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,18,2.4977622363502525,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,19,2.492516178378886,Train,No,No
+Darvish,13개 위치 구역,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,20,2.4888972004374708,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,1,0.6942008859801508,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,2,0.6929717894047048,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,3,0.6921261968569453,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,4,0.6915146225888924,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,5,0.6905318214093811,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,6,0.689692594493624,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,7,0.6888628450765351,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,8,0.6881879501472427,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,9,0.6884043726316031,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,10,0.6866980340905781,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,11,0.6864657342614003,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,12,0.6857332844748598,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,13,0.685069278467818,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,14,0.6845894488323131,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,15,0.6857791325116805,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,16,0.6834975954629143,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,17,0.6832621378480848,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,18,0.6829678383838734,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,19,0.6806598179650091,Train,No,No
+Darvish,스트라이크존 안/밖 위치,DTW 정렬 기하·시간 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 19 채널,20,0.6809042701188172,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,1,2.5774740783829704,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,2,2.5718196021826247,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,3,2.5678009489871942,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,4,2.5634459159885647,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,5,2.5593253845894806,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,6,2.556904488099666,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,7,2.551403235092624,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,8,2.5479195903075067,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,9,2.546284053981124,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,10,2.540813364651268,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,11,2.5350065548254284,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,12,2.5386203098873357,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,13,2.5267228835298936,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,14,2.5261718636192945,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,15,2.524427903022651,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,16,2.520745427226732,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,17,2.5175945124957497,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,18,2.5072190206936837,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,19,2.505049839480766,Train,No,No
+Darvish,13개 위치 구역,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,20,2.5093870018904303,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,1,0.6951850296147281,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,2,0.6952286038513991,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,3,0.6930639120747315,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,4,0.6924230234860653,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,5,0.6914745987001862,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,6,0.6914947432693758,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,7,0.6903944930281164,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,8,0.689886647588897,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,9,0.6894736689743318,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,10,0.6890691916748116,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,11,0.6887127920940204,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,12,0.68745060305581,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,13,0.6860527198120187,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,14,0.6850912082951595,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,15,0.6860006303945697,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,16,0.6830138805409572,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,17,0.6804121529227657,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,18,0.6770146960938445,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,19,0.6758323295599024,Train,No,No
+Darvish,스트라이크존 안/밖 위치,원래 시간축 기하 시계열 TCN,Temporal Convolutional Network (TCN),투구당 32 프레임 × 80 채널,20,0.6787873846886742,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,1,2.6153867064646,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,2,2.576489371475496,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,3,2.560848015672851,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,4,2.5522366196727466,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,5,2.545321295268586,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,6,2.539049144958081,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,7,2.533503067817573,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,8,2.5281221772968947,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,9,2.523657617252039,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,10,2.517511153149101,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,11,2.5115556551250444,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,12,2.5064775720463777,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,13,2.5001458819179017,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,14,2.495832025464568,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,15,2.495987661655576,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,16,2.4887980564843493,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,17,2.4811024118406175,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,18,2.480042760105652,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,19,2.472837186652008,Train,No,No
+Darvish,13개 위치 구역,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,20,2.4729141915312707,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,1,0.709829753079083,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,2,0.6954414687848163,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,3,0.6903622955353959,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,4,0.6880356066176538,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,5,0.6862228296674631,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,6,0.6843820295305051,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,7,0.6830200596158238,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,8,0.6824761249147513,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,9,0.6817124410338272,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,10,0.6813092953849055,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,11,0.680129794375774,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,12,0.6785425828302735,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,13,0.676478814862646,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,14,0.6759160002552851,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,15,0.6758799677168855,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,16,0.6740512426526165,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,17,0.6718797446017539,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,18,0.6724887274183176,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,19,0.6694326764507236,Train,No,No
+Darvish,스트라이크존 안/밖 위치,관절 좌표 시계열 GRU,Gated Recurrent Unit (GRU),투구당 32 프레임 × 87 채널,20,0.6673526360549236,Train,No,No

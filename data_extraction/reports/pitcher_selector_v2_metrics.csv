@@ -1,0 +1,2 @@
+run_id,mode,videos,pitcher_selection_accuracy,wrong_person_rate,pitching_shot_recall,joint_missing_rate,pck,frame_alignment_rate,pts_alignment_rate,median_wall_seconds,rtdetr_gpu_fps,vitpose_gpu_fps,gpu_util_avg_pct,gpu_util_peak_pct,cpu_avg_pct,peak_ram_mib,peak_vram_mib
+pitcher_selector_v2,offline_trace_qc,20,,,,,,1.0,1.0,30.93677462497726,,,,,,,

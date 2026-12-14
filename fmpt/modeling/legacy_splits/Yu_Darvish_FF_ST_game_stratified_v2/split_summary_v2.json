@@ -1,0 +1,109 @@
+{
+  "input_zip_sha256": "5912dfff506c6730c7b52b0b957cce805a21fc472dada7c040ed47557f098721",
+  "raw_manifest_sha256": "638c83edaad01bcd83fe644b02229ac4030c645a5593702234276f598d76bf83",
+  "seed": 20261126,
+  "candidates": 10000,
+  "best_score": 31.981874059818896,
+  "eligibility": "bank_included=True; 182 games with at least one such pitch",
+  "unit": "game_pk",
+  "holdout_game_quota_each": 27,
+  "holdout_game_quota_by_season": {
+    "2016": 2,
+    "2017": 5,
+    "2018": 1,
+    "2019": 5,
+    "2020": 2,
+    "2021": 4,
+    "2022": 4,
+    "2023": 4
+  },
+  "development": "train only",
+  "excluded_games_no_bank": 1,
+  "unassigned_pitches_no_bank": 1,
+  "summary": {
+    "train": {
+      "games": 128,
+      "pitches": 2264,
+      "classes": {
+        "FF": 1375,
+        "SL": 889
+      },
+      "seasons": [
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "games_by_season": {
+        "2016": 13,
+        "2017": 21,
+        "2018": 5,
+        "2019": 21,
+        "2020": 8,
+        "2021": 22,
+        "2022": 22,
+        "2023": 16
+      }
+    },
+    "validation": {
+      "games": 27,
+      "pitches": 486,
+      "classes": {
+        "FF": 288,
+        "SL": 198
+      },
+      "seasons": [
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "games_by_season": {
+        "2016": 2,
+        "2017": 5,
+        "2018": 1,
+        "2019": 5,
+        "2020": 2,
+        "2021": 4,
+        "2022": 4,
+        "2023": 4
+      }
+    },
+    "test": {
+      "games": 27,
+      "pitches": 482,
+      "classes": {
+        "SL": 202,
+        "FF": 280
+      },
+      "seasons": [
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "games_by_season": {
+        "2016": 2,
+        "2017": 5,
+        "2018": 1,
+        "2019": 5,
+        "2020": 2,
+        "2021": 4,
+        "2022": 4,
+        "2023": 4
+      }
+    }
+  }
+}

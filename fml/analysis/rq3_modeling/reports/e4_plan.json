@@ -1,0 +1,50 @@
+{
+  "config": {
+    "R_time_channels": [
+      "realtime_elapsed_seconds",
+      "delta_t_seconds"
+    ],
+    "fixed_seed": 42,
+    "inputs": [
+      "D_matched",
+      "R_no_time",
+      "R_time"
+    ],
+    "matched_channels": {
+      "D_vs_R_no_time": "same 59-channel schema; D is Train-template DTW aligned, R_no_time is original-time order without elapsed/delta_t inputs",
+      "geometry": "same 17 named channels in every input",
+      "masks": "joint valid, joint interpolated, geometry observed and padding mask in every input"
+    },
+    "max_notebook_runtime_seconds": 3600,
+    "max_sequence_length": 32,
+    "model_budget": "same Q05-Q08 architecture, seed, 20 epochs, batch size, learning rate and Train-only class weights for each E4 input",
+    "model_ids": [
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08"
+    ],
+    "neural_training_curve": {
+      "epoch_train_loss": "save_every_epoch",
+      "plot": true
+    },
+    "planned_model_target_input_fits": 24,
+    "preprocessor": {
+      "continuous_scaling": "Train-only median/IQR; missing geometry uses Train medians",
+      "masks": "unscaled_binary",
+      "test_values_parsed": false,
+      "validation_used_for_fit": false
+    },
+    "targets": [
+      "zone_id",
+      "outside"
+    ],
+    "train_validation_only": true
+  },
+  "config_path": "configs/default.yaml",
+  "config_sha256": "bbb0ebbba0747ad22cd397efe57c73c4331868a8a4842a6f9a895e746f5e0270",
+  "fit_count": 24,
+  "stage": "E4",
+  "status": "PREDECLARED_BEFORE_FIT",
+  "test_target_values_parsed": 0
+}

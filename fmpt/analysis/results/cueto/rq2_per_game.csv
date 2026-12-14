@@ -1,0 +1,1065 @@
+pair,feature,phase,unit,game_pk,n_ff,n_change,effect,n_sl
+ff_vs_sl,throw_elbow_angle,early,deg,447250,2,2,-8.234923622824937,
+ff_vs_sl,throw_elbow_angle,early,deg,490118,5,3,-3.230435781767895,
+ff_vs_sl,throw_elbow_angle,early,deg,490482,3,2,-24.4360571196585,
+ff_vs_sl,throw_elbow_angle,early,deg,491222,3,5,-5.349780874541281,
+ff_vs_sl,throw_elbow_angle,early,deg,529492,2,3,-16.644059383507937,
+ff_vs_sl,throw_elbow_angle,early,deg,567246,3,2,-1.6776713746966863,
+ff_vs_sl,throw_elbow_angle,early,deg,631005,3,5,20.87420973344281,
+ff_vs_sl,throw_elbow_angle,early,deg,631009,3,2,15.805016835530623,
+ff_vs_sl,throw_elbow_angle,early,deg,631015,2,2,-4.71458955244583,
+ff_vs_sl,throw_elbow_angle,early,deg,631377,4,2,1.0752303383566897,
+ff_vs_sl,throw_elbow_angle,early,deg,633025,4,3,-4.281214858546406,
+ff_vs_sl,throw_elbow_angle,early,deg,633358,3,4,0.08365648443050588,
+ff_vs_sl,throw_elbow_angle,early,deg,633869,5,5,24.744635079123753,
+ff_vs_sl,throw_elbow_angle,early,deg,633939,3,2,11.115176641579822,
+ff_vs_sl,throw_elbow_angle,early,deg,634494,5,3,10.175310400760537,
+ff_vs_sl,throw_elbow_angle,early,deg,662953,2,2,12.25174535404551,
+ff_vs_sl,throw_elbow_angle,early,deg,716991,2,3,-1.3154984676476573,
+ff_vs_sl,throw_elbow_angle,early,deg,717070,2,2,-7.753749153830796,
+ff_vs_sl,throw_elbow_angle,middle,deg,447250,2,2,4.679316711425798,
+ff_vs_sl,throw_elbow_angle,middle,deg,490118,5,3,-7.961862538655623,
+ff_vs_sl,throw_elbow_angle,middle,deg,490482,3,2,-55.118593851725265,
+ff_vs_sl,throw_elbow_angle,middle,deg,491222,3,5,4.544376907348607,
+ff_vs_sl,throw_elbow_angle,middle,deg,529492,2,3,15.431752777099604,
+ff_vs_sl,throw_elbow_angle,middle,deg,567246,3,2,-17.453180694580084,
+ff_vs_sl,throw_elbow_angle,middle,deg,631005,3,5,17.496263376871738,
+ff_vs_sl,throw_elbow_angle,middle,deg,631009,3,2,37.15315907796226,
+ff_vs_sl,throw_elbow_angle,middle,deg,631015,2,2,19.78875732421875,
+ff_vs_sl,throw_elbow_angle,middle,deg,631377,4,2,-3.9149274826049805,
+ff_vs_sl,throw_elbow_angle,middle,deg,633025,4,3,-2.2782058080037473,
+ff_vs_sl,throw_elbow_angle,middle,deg,633358,3,4,28.970756467183435,
+ff_vs_sl,throw_elbow_angle,middle,deg,633869,5,5,18.357518081665035,
+ff_vs_sl,throw_elbow_angle,middle,deg,633939,3,2,-18.095540873209615,
+ff_vs_sl,throw_elbow_angle,middle,deg,634494,5,3,22.533080952962237,
+ff_vs_sl,throw_elbow_angle,middle,deg,662953,2,2,25.973057365417503,
+ff_vs_sl,throw_elbow_angle,middle,deg,716991,2,3,-2.1255185445149607,
+ff_vs_sl,throw_elbow_angle,middle,deg,717070,2,2,-8.68404159545895,
+ff_vs_sl,throw_elbow_angle,late,deg,447250,2,2,19.114575559442684,
+ff_vs_sl,throw_elbow_angle,late,deg,490118,5,3,4.450463427919331,
+ff_vs_sl,throw_elbow_angle,late,deg,490482,3,2,34.76250859462853,
+ff_vs_sl,throw_elbow_angle,late,deg,491222,3,5,14.490685075702075,
+ff_vs_sl,throw_elbow_angle,late,deg,529492,2,3,3.0680293458880783,
+ff_vs_sl,throw_elbow_angle,late,deg,567246,3,2,17.92214335817279,
+ff_vs_sl,throw_elbow_angle,late,deg,631005,3,5,-5.862080140547349,
+ff_vs_sl,throw_elbow_angle,late,deg,631009,3,2,-4.112813082608312,
+ff_vs_sl,throw_elbow_angle,late,deg,631015,2,2,-11.67610012401235,
+ff_vs_sl,throw_elbow_angle,late,deg,631377,4,2,5.198217565363095,
+ff_vs_sl,throw_elbow_angle,late,deg,633025,4,3,-1.0521880352135895,
+ff_vs_sl,throw_elbow_angle,late,deg,633358,3,4,-0.2402973464041196,
+ff_vs_sl,throw_elbow_angle,late,deg,633869,5,5,-35.14891504807905,
+ff_vs_sl,throw_elbow_angle,late,deg,633939,3,2,10.162269072099164,
+ff_vs_sl,throw_elbow_angle,late,deg,634494,5,3,-22.53983960729657,
+ff_vs_sl,throw_elbow_angle,late,deg,662953,2,2,-2.8055399981412137,
+ff_vs_sl,throw_elbow_angle,late,deg,716991,2,3,14.923395575899065,
+ff_vs_sl,throw_elbow_angle,late,deg,717070,2,2,26.14698678796941,
+ff_vs_sl,glove_elbow_angle,early,deg,447250,2,2,7.310643282803625,
+ff_vs_sl,glove_elbow_angle,early,deg,490118,5,3,-4.651032141483199,
+ff_vs_sl,glove_elbow_angle,early,deg,490482,3,2,-44.73997035171048,
+ff_vs_sl,glove_elbow_angle,early,deg,491222,3,5,11.501350634025812,
+ff_vs_sl,glove_elbow_angle,early,deg,529492,2,3,-14.019297281901032,
+ff_vs_sl,glove_elbow_angle,early,deg,567246,3,2,-2.894580263080016,
+ff_vs_sl,glove_elbow_angle,early,deg,631005,3,5,24.980828302556844,
+ff_vs_sl,glove_elbow_angle,early,deg,631009,3,2,37.78602137710108,
+ff_vs_sl,glove_elbow_angle,early,deg,631015,2,2,16.911930777809857,
+ff_vs_sl,glove_elbow_angle,early,deg,631377,4,2,15.834004835648969,
+ff_vs_sl,glove_elbow_angle,early,deg,633025,4,3,5.752460306341021,
+ff_vs_sl,glove_elbow_angle,early,deg,633358,3,4,30.65332597674748,
+ff_vs_sl,glove_elbow_angle,early,deg,633869,5,5,43.541972186348616,
+ff_vs_sl,glove_elbow_angle,early,deg,633939,3,2,-2.4503752968527976,
+ff_vs_sl,glove_elbow_angle,early,deg,634494,5,3,31.025274103338077,
+ff_vs_sl,glove_elbow_angle,early,deg,662953,2,2,31.19894912026143,
+ff_vs_sl,glove_elbow_angle,early,deg,716991,2,3,2.0672597018154875,
+ff_vs_sl,glove_elbow_angle,early,deg,717070,2,2,-0.7364977056330133,
+ff_vs_sl,glove_elbow_angle,middle,deg,447250,2,2,-7.545085906982422,
+ff_vs_sl,glove_elbow_angle,middle,deg,490118,5,3,-3.2522089131673226,
+ff_vs_sl,glove_elbow_angle,middle,deg,490482,3,2,-10.412116241455038,
+ff_vs_sl,glove_elbow_angle,middle,deg,491222,3,5,15.277496643066428,
+ff_vs_sl,glove_elbow_angle,middle,deg,529492,2,3,-5.341902923583973,
+ff_vs_sl,glove_elbow_angle,middle,deg,567246,3,2,-0.8597682952880916,
+ff_vs_sl,glove_elbow_angle,middle,deg,631005,3,5,21.50559321085612,
+ff_vs_sl,glove_elbow_angle,middle,deg,631009,3,2,19.234458637237537,
+ff_vs_sl,glove_elbow_angle,middle,deg,631015,2,2,25.823778915405256,
+ff_vs_sl,glove_elbow_angle,middle,deg,631377,4,2,17.52804050445556,
+ff_vs_sl,glove_elbow_angle,middle,deg,633025,4,3,11.548720614115382,
+ff_vs_sl,glove_elbow_angle,middle,deg,633358,3,4,19.73068784077961,
+ff_vs_sl,glove_elbow_angle,middle,deg,633869,5,5,27.719829406738285,
+ff_vs_sl,glove_elbow_angle,middle,deg,633939,3,2,-7.051557413736987,
+ff_vs_sl,glove_elbow_angle,middle,deg,634494,5,3,29.735163981119825,
+ff_vs_sl,glove_elbow_angle,middle,deg,662953,2,2,16.039523315429676,
+ff_vs_sl,glove_elbow_angle,middle,deg,716991,2,3,10.356663767496713,
+ff_vs_sl,glove_elbow_angle,middle,deg,717070,2,2,5.964001464843761,
+ff_vs_sl,glove_elbow_angle,late,deg,447250,2,2,2.4455389543013126,
+ff_vs_sl,glove_elbow_angle,late,deg,490118,5,3,5.211316167947018,
+ff_vs_sl,glove_elbow_angle,late,deg,490482,3,2,17.292227773955375,
+ff_vs_sl,glove_elbow_angle,late,deg,491222,3,5,-5.52822621663411,
+ff_vs_sl,glove_elbow_angle,late,deg,529492,2,3,6.896823391769843,
+ff_vs_sl,glove_elbow_angle,late,deg,567246,3,2,2.2408705046682513,
+ff_vs_sl,glove_elbow_angle,late,deg,631005,3,5,-19.28283451253715,
+ff_vs_sl,glove_elbow_angle,late,deg,631009,3,2,-50.63764462326512,
+ff_vs_sl,glove_elbow_angle,late,deg,631015,2,2,-16.653043660250574,
+ff_vs_sl,glove_elbow_angle,late,deg,631377,4,2,4.970536015250474,
+ff_vs_sl,glove_elbow_angle,late,deg,633025,4,3,1.7969865798950195,
+ff_vs_sl,glove_elbow_angle,late,deg,633358,3,4,4.673976132364004,
+ff_vs_sl,glove_elbow_angle,late,deg,633869,5,5,-16.174621924487013,
+ff_vs_sl,glove_elbow_angle,late,deg,633939,3,2,11.724204034516305,
+ff_vs_sl,glove_elbow_angle,late,deg,634494,5,3,-3.4380879918734166,
+ff_vs_sl,glove_elbow_angle,late,deg,662953,2,2,-22.537772958928883,
+ff_vs_sl,glove_elbow_angle,late,deg,716991,2,3,-7.745672923145875,
+ff_vs_sl,glove_elbow_angle,late,deg,717070,2,2,-0.9690818407318886,
+ff_vs_sl,throw_shoulder_angle,early,deg,447250,2,2,-2.946272416548295,
+ff_vs_sl,throw_shoulder_angle,early,deg,490118,5,3,5.9465576807657925,
+ff_vs_sl,throw_shoulder_angle,early,deg,490482,3,2,32.250961796803914,
+ff_vs_sl,throw_shoulder_angle,early,deg,491222,3,5,-22.490303765643723,
+ff_vs_sl,throw_shoulder_angle,early,deg,529492,2,3,7.066973884448862,
+ff_vs_sl,throw_shoulder_angle,early,deg,567246,3,2,1.7449906378081366,
+ff_vs_sl,throw_shoulder_angle,early,deg,631005,3,5,-20.03967873472156,
+ff_vs_sl,throw_shoulder_angle,early,deg,631009,3,2,-19.633484621842705,
+ff_vs_sl,throw_shoulder_angle,early,deg,631015,2,2,-4.205431018363345,
+ff_vs_sl,throw_shoulder_angle,early,deg,631377,4,2,-15.060179797085851,
+ff_vs_sl,throw_shoulder_angle,early,deg,633025,4,3,-5.428507593093494,
+ff_vs_sl,throw_shoulder_angle,early,deg,633358,3,4,-14.326191359326582,
+ff_vs_sl,throw_shoulder_angle,early,deg,633869,5,5,-26.251851318641148,
+ff_vs_sl,throw_shoulder_angle,early,deg,633939,3,2,-11.344045283216417,
+ff_vs_sl,throw_shoulder_angle,early,deg,634494,5,3,-17.402404597446772,
+ff_vs_sl,throw_shoulder_angle,early,deg,662953,2,2,-33.55202640186656,
+ff_vs_sl,throw_shoulder_angle,early,deg,716991,2,3,5.118283223473664,
+ff_vs_sl,throw_shoulder_angle,early,deg,717070,2,2,5.925028859214347,
+ff_vs_sl,throw_shoulder_angle,middle,deg,447250,2,2,1.9826948046684265,
+ff_vs_sl,throw_shoulder_angle,middle,deg,490118,5,3,-5.1951739629109674,
+ff_vs_sl,throw_shoulder_angle,middle,deg,490482,3,2,-5.176130231221517,
+ff_vs_sl,throw_shoulder_angle,middle,deg,491222,3,5,-26.203200967311858,
+ff_vs_sl,throw_shoulder_angle,middle,deg,529492,2,3,-24.965483299891158,
+ff_vs_sl,throw_shoulder_angle,middle,deg,567246,3,2,0.1114880879720026,
+ff_vs_sl,throw_shoulder_angle,middle,deg,631005,3,5,4.5252299022674585,
+ff_vs_sl,throw_shoulder_angle,middle,deg,631009,3,2,10.04188809394837,
+ff_vs_sl,throw_shoulder_angle,middle,deg,631015,2,2,1.4420650959014871,
+ff_vs_sl,throw_shoulder_angle,middle,deg,631377,4,2,-24.068261432647706,
+ff_vs_sl,throw_shoulder_angle,middle,deg,633025,4,3,-10.044740692774454,
+ff_vs_sl,throw_shoulder_angle,middle,deg,633358,3,4,-18.650825575987497,
+ff_vs_sl,throw_shoulder_angle,middle,deg,633869,5,5,-17.901840257644658,
+ff_vs_sl,throw_shoulder_angle,middle,deg,633939,3,2,-15.031156698862716,
+ff_vs_sl,throw_shoulder_angle,middle,deg,634494,5,3,-2.938028456370038,
+ff_vs_sl,throw_shoulder_angle,middle,deg,662953,2,2,-30.85716764926911,
+ff_vs_sl,throw_shoulder_angle,middle,deg,716991,2,3,-5.451984755198161,
+ff_vs_sl,throw_shoulder_angle,middle,deg,717070,2,2,-8.234406661987304,
+ff_vs_sl,throw_shoulder_angle,late,deg,447250,2,2,10.935323888605282,
+ff_vs_sl,throw_shoulder_angle,late,deg,490118,5,3,-2.09647482669714,
+ff_vs_sl,throw_shoulder_angle,late,deg,490482,3,2,-17.194893114494562,
+ff_vs_sl,throw_shoulder_angle,late,deg,491222,3,5,9.002595554698601,
+ff_vs_sl,throw_shoulder_angle,late,deg,529492,2,3,-8.97019039500843,
+ff_vs_sl,throw_shoulder_angle,late,deg,567246,3,2,-8.304911599014744,
+ff_vs_sl,throw_shoulder_angle,late,deg,631005,3,5,3.6353531577370433,
+ff_vs_sl,throw_shoulder_angle,late,deg,631009,3,2,11.84701532306093,
+ff_vs_sl,throw_shoulder_angle,late,deg,631015,2,2,7.224988417191938,
+ff_vs_sl,throw_shoulder_angle,late,deg,631377,4,2,-3.36932591958481,
+ff_vs_sl,throw_shoulder_angle,late,deg,633025,4,3,-1.7615646864428811,
+ff_vs_sl,throw_shoulder_angle,late,deg,633358,3,4,1.6091422745675743,
+ff_vs_sl,throw_shoulder_angle,late,deg,633869,5,5,4.585805025967673,
+ff_vs_sl,throw_shoulder_angle,late,deg,633939,3,2,-7.172237078348772,
+ff_vs_sl,throw_shoulder_angle,late,deg,634494,5,3,2.5922519799434696,
+ff_vs_sl,throw_shoulder_angle,late,deg,662953,2,2,17.14874849536202,
+ff_vs_sl,throw_shoulder_angle,late,deg,716991,2,3,1.4122731757886555,
+ff_vs_sl,throw_shoulder_angle,late,deg,717070,2,2,-5.078747836026267,
+ff_vs_sl,glove_shoulder_angle,early,deg,447250,2,2,7.683964209123097,
+ff_vs_sl,glove_shoulder_angle,early,deg,490118,5,3,-5.141199990474821,
+ff_vs_sl,glove_shoulder_angle,early,deg,490482,3,2,-17.716558225227125,
+ff_vs_sl,glove_shoulder_angle,early,deg,491222,3,5,-28.7161972508286,
+ff_vs_sl,glove_shoulder_angle,early,deg,529492,2,3,-22.79667258985115,
+ff_vs_sl,glove_shoulder_angle,early,deg,567246,3,2,0.4780972220680937,
+ff_vs_sl,glove_shoulder_angle,early,deg,631005,3,5,21.663653518214364,
+ff_vs_sl,glove_shoulder_angle,early,deg,631009,3,2,20.30912844340007,
+ff_vs_sl,glove_shoulder_angle,early,deg,631015,2,2,4.867612405256786,
+ff_vs_sl,glove_shoulder_angle,early,deg,631377,4,2,-22.59910700537942,
+ff_vs_sl,glove_shoulder_angle,early,deg,633025,4,3,3.5260326067606584,
+ff_vs_sl,glove_shoulder_angle,early,deg,633358,3,4,1.1753422419230048,
+ff_vs_sl,glove_shoulder_angle,early,deg,633869,5,5,-17.4073077808727,
+ff_vs_sl,glove_shoulder_angle,early,deg,633939,3,2,-13.743764848420106,
+ff_vs_sl,glove_shoulder_angle,early,deg,634494,5,3,12.049301286177204,
+ff_vs_sl,glove_shoulder_angle,early,deg,662953,2,2,-29.102372429587625,
+ff_vs_sl,glove_shoulder_angle,early,deg,716991,2,3,-1.760502555153586,
+ff_vs_sl,glove_shoulder_angle,early,deg,717070,2,2,-9.276609594171696,
+ff_vs_sl,glove_shoulder_angle,middle,deg,447250,2,2,-0.5352712631225529,
+ff_vs_sl,glove_shoulder_angle,middle,deg,490118,5,3,-7.4761317316691205,
+ff_vs_sl,glove_shoulder_angle,middle,deg,490482,3,2,-58.15606807072959,
+ff_vs_sl,glove_shoulder_angle,middle,deg,491222,3,5,4.995240961710621,
+ff_vs_sl,glove_shoulder_angle,middle,deg,529492,2,3,-34.58293584187825,
+ff_vs_sl,glove_shoulder_angle,middle,deg,567246,3,2,-11.710373083750412,
+ff_vs_sl,glove_shoulder_angle,middle,deg,631005,3,5,31.492976379394527,
+ff_vs_sl,glove_shoulder_angle,middle,deg,631009,3,2,55.82842381795248,
+ff_vs_sl,glove_shoulder_angle,middle,deg,631015,2,2,32.12759752273561,
+ff_vs_sl,glove_shoulder_angle,middle,deg,631377,4,2,0.10650582313537882,
+ff_vs_sl,glove_shoulder_angle,middle,deg,633025,4,3,4.188384024302167,
+ff_vs_sl,glove_shoulder_angle,middle,deg,633358,3,4,8.064920806884757,
+ff_vs_sl,glove_shoulder_angle,middle,deg,633869,5,5,24.18109878540038,
+ff_vs_sl,glove_shoulder_angle,middle,deg,633939,3,2,-10.360849507649732,
+ff_vs_sl,glove_shoulder_angle,middle,deg,634494,5,3,22.59796449025471,
+ff_vs_sl,glove_shoulder_angle,middle,deg,662953,2,2,29.329174995422363,
+ff_vs_sl,glove_shoulder_angle,middle,deg,716991,2,3,-4.218690681457531,
+ff_vs_sl,glove_shoulder_angle,middle,deg,717070,2,2,-9.234539222717274,
+ff_vs_sl,glove_shoulder_angle,late,deg,447250,2,2,3.661047155206859,
+ff_vs_sl,glove_shoulder_angle,late,deg,490118,5,3,0.18345998128256724,
+ff_vs_sl,glove_shoulder_angle,late,deg,490482,3,2,-6.26289541071111,
+ff_vs_sl,glove_shoulder_angle,late,deg,491222,3,5,26.115107286337647,
+ff_vs_sl,glove_shoulder_angle,late,deg,529492,2,3,34.9943054372614,
+ff_vs_sl,glove_shoulder_angle,late,deg,567246,3,2,3.8802147489605687,
+ff_vs_sl,glove_shoulder_angle,late,deg,631005,3,5,-0.6466404076778645,
+ff_vs_sl,glove_shoulder_angle,late,deg,631009,3,2,0.9003542697791005,
+ff_vs_sl,glove_shoulder_angle,late,deg,631015,2,2,-10.276169690218836,
+ff_vs_sl,glove_shoulder_angle,late,deg,631377,4,2,12.457889036698774,
+ff_vs_sl,glove_shoulder_angle,late,deg,633025,4,3,7.956125013756036,
+ff_vs_sl,glove_shoulder_angle,late,deg,633358,3,4,38.94743136203651,
+ff_vs_sl,glove_shoulder_angle,late,deg,633869,5,5,24.481777832724802,
+ff_vs_sl,glove_shoulder_angle,late,deg,633939,3,2,43.28515208851208,
+ff_vs_sl,glove_shoulder_angle,late,deg,634494,5,3,10.402099678733137,
+ff_vs_sl,glove_shoulder_angle,late,deg,662953,2,2,21.922356518832117,
+ff_vs_sl,glove_shoulder_angle,late,deg,716991,2,3,-8.881346124591246,
+ff_vs_sl,glove_shoulder_angle,late,deg,717070,2,2,2.3958656137639736,
+ff_vs_sl,back_hip_angle,early,deg,447250,2,2,10.199047088623047,
+ff_vs_sl,back_hip_angle,early,deg,490118,5,3,6.563151596531753,
+ff_vs_sl,back_hip_angle,early,deg,490482,3,2,23.706495805220158,
+ff_vs_sl,back_hip_angle,early,deg,491222,3,5,9.792555468010192,
+ff_vs_sl,back_hip_angle,early,deg,529492,2,3,19.60995622114703,
+ff_vs_sl,back_hip_angle,early,deg,567246,3,2,-1.3456617413145011,
+ff_vs_sl,back_hip_angle,early,deg,631005,3,5,-18.304566261985116,
+ff_vs_sl,back_hip_angle,early,deg,631009,3,2,-23.051077871611625,
+ff_vs_sl,back_hip_angle,early,deg,631015,2,2,-2.59969954057172,
+ff_vs_sl,back_hip_angle,early,deg,631377,4,2,0.012446663596449525,
+ff_vs_sl,back_hip_angle,early,deg,633025,4,3,-2.9039829138553443,
+ff_vs_sl,back_hip_angle,early,deg,633358,3,4,-4.756958932587594,
+ff_vs_sl,back_hip_angle,early,deg,633869,5,5,-4.524976973100138,
+ff_vs_sl,back_hip_angle,early,deg,633939,3,2,5.7278234308416245,
+ff_vs_sl,back_hip_angle,early,deg,634494,5,3,-13.175139363606775,
+ff_vs_sl,back_hip_angle,early,deg,662953,2,2,3.072439713911592,
+ff_vs_sl,back_hip_angle,early,deg,716991,2,3,5.9400246360085305,
+ff_vs_sl,back_hip_angle,early,deg,717070,2,2,9.814244357022346,
+ff_vs_sl,back_hip_angle,middle,deg,447250,2,2,7.224657440185553,
+ff_vs_sl,back_hip_angle,middle,deg,490118,5,3,4.2280697631835835,
+ff_vs_sl,back_hip_angle,middle,deg,490482,3,2,24.649918365478527,
+ff_vs_sl,back_hip_angle,middle,deg,491222,3,5,-3.8149854532877328,
+ff_vs_sl,back_hip_angle,middle,deg,529492,2,3,11.0306221008301,
+ff_vs_sl,back_hip_angle,middle,deg,567246,3,2,3.724206034342444,
+ff_vs_sl,back_hip_angle,middle,deg,631005,3,5,-14.418337809244747,
+ff_vs_sl,back_hip_angle,middle,deg,631009,3,2,-22.991376749674487,
+ff_vs_sl,back_hip_angle,middle,deg,631015,2,2,-12.134352874755876,
+ff_vs_sl,back_hip_angle,middle,deg,631377,4,2,-5.467449188232422,
+ff_vs_sl,back_hip_angle,middle,deg,633025,4,3,-6.119349797566741,
+ff_vs_sl,back_hip_angle,middle,deg,633358,3,4,-6.644712193806981,
+ff_vs_sl,back_hip_angle,middle,deg,633869,5,5,-10.46498992919922,
+ff_vs_sl,back_hip_angle,middle,deg,633939,3,2,7.294032287597673,
+ff_vs_sl,back_hip_angle,middle,deg,634494,5,3,-13.072728068033882,
+ff_vs_sl,back_hip_angle,middle,deg,662953,2,2,-10.462837219238281,
+ff_vs_sl,back_hip_angle,middle,deg,716991,2,3,3.9857711791992188,
+ff_vs_sl,back_hip_angle,middle,deg,717070,2,2,6.477658843994135,
+ff_vs_sl,back_hip_angle,late,deg,447250,2,2,4.845538746226936,
+ff_vs_sl,back_hip_angle,late,deg,490118,5,3,-0.06584167480471592,
+ff_vs_sl,back_hip_angle,late,deg,490482,3,2,-0.9244851777048098,
+ff_vs_sl,back_hip_angle,late,deg,491222,3,5,-0.009117450136102434,
+ff_vs_sl,back_hip_angle,late,deg,529492,2,3,-3.3262745250355295,
+ff_vs_sl,back_hip_angle,late,deg,567246,3,2,0.4537980050751571,
+ff_vs_sl,back_hip_angle,late,deg,631005,3,5,-2.5743134469696827,
+ff_vs_sl,back_hip_angle,late,deg,631009,3,2,8.498379100452752,
+ff_vs_sl,back_hip_angle,late,deg,631015,2,2,3.8011245727539062,
+ff_vs_sl,back_hip_angle,late,deg,631377,4,2,-3.2977333068847656,
+ff_vs_sl,back_hip_angle,late,deg,633025,4,3,-3.3368141867897805,
+ff_vs_sl,back_hip_angle,late,deg,633358,3,4,-7.529224742542624,
+ff_vs_sl,back_hip_angle,late,deg,633869,5,5,-1.0340734308415733,
+ff_vs_sl,back_hip_angle,late,deg,633939,3,2,-2.3423989035866555,
+ff_vs_sl,back_hip_angle,late,deg,634494,5,3,1.4711284290660274,
+ff_vs_sl,back_hip_angle,late,deg,662953,2,2,2.008245294744313,
+ff_vs_sl,back_hip_angle,late,deg,716991,2,3,4.345772945519656,
+ff_vs_sl,back_hip_angle,late,deg,717070,2,2,1.5181773792613455,
+ff_vs_sl,lead_hip_angle,early,deg,447250,2,2,-13.471810080788359,
+ff_vs_sl,lead_hip_angle,early,deg,490118,5,3,4.59982877789119,
+ff_vs_sl,lead_hip_angle,early,deg,490482,3,2,16.243585759943173,
+ff_vs_sl,lead_hip_angle,early,deg,491222,3,5,-18.78446840228456,
+ff_vs_sl,lead_hip_angle,early,deg,529492,2,3,3.9235284978693272,
+ff_vs_sl,lead_hip_angle,early,deg,567246,3,2,-6.827664346405953,
+ff_vs_sl,lead_hip_angle,early,deg,631005,3,5,-19.998288010105952,
+ff_vs_sl,lead_hip_angle,early,deg,631009,3,2,-21.30163909449722,
+ff_vs_sl,lead_hip_angle,early,deg,631015,2,2,-4.827192826704547,
+ff_vs_sl,lead_hip_angle,early,deg,631377,4,2,-18.342625184492633,
+ff_vs_sl,lead_hip_angle,early,deg,633025,4,3,-15.069612271857977,
+ff_vs_sl,lead_hip_angle,early,deg,633358,3,4,-18.194533434781178,
+ff_vs_sl,lead_hip_angle,early,deg,633869,5,5,-5.768038385564637,
+ff_vs_sl,lead_hip_angle,early,deg,633939,3,2,-9.227825049198017,
+ff_vs_sl,lead_hip_angle,early,deg,634494,5,3,-22.512264783454626,
+ff_vs_sl,lead_hip_angle,early,deg,662953,2,2,-0.0828004316850155,
+ff_vs_sl,lead_hip_angle,early,deg,716991,2,3,-1.7661718888716251,
+ff_vs_sl,lead_hip_angle,early,deg,717070,2,2,3.834246895530015,
+ff_vs_sl,lead_hip_angle,middle,deg,447250,2,2,-6.03250808715822,
+ff_vs_sl,lead_hip_angle,middle,deg,490118,5,3,-1.7814384460449162,
+ff_vs_sl,lead_hip_angle,middle,deg,490482,3,2,-1.984130732218432,
+ff_vs_sl,lead_hip_angle,middle,deg,491222,3,5,-15.17965265909831,
+ff_vs_sl,lead_hip_angle,middle,deg,529492,2,3,-11.247044372558577,
+ff_vs_sl,lead_hip_angle,middle,deg,567246,3,2,-3.0496917724609034,
+ff_vs_sl,lead_hip_angle,middle,deg,631005,3,5,-10.912611134847026,
+ff_vs_sl,lead_hip_angle,middle,deg,631009,3,2,-10.806064732869459,
+ff_vs_sl,lead_hip_angle,middle,deg,631015,2,2,-3.9730884552002124,
+ff_vs_sl,lead_hip_angle,middle,deg,631377,4,2,-16.927417182922397,
+ff_vs_sl,lead_hip_angle,middle,deg,633025,4,3,-11.274079195658373,
+ff_vs_sl,lead_hip_angle,middle,deg,633358,3,4,-18.16121597290038,
+ff_vs_sl,lead_hip_angle,middle,deg,633869,5,5,-16.13552520751952,
+ff_vs_sl,lead_hip_angle,middle,deg,633939,3,2,-13.075536219279002,
+ff_vs_sl,lead_hip_angle,middle,deg,634494,5,3,-12.044114583333297,
+ff_vs_sl,lead_hip_angle,middle,deg,662953,2,2,-14.583624267578116,
+ff_vs_sl,lead_hip_angle,middle,deg,716991,2,3,-5.360865275065109,
+ff_vs_sl,lead_hip_angle,middle,deg,717070,2,2,-4.404913711547877,
+ff_vs_sl,lead_hip_angle,late,deg,447250,2,2,-2.1593634865500633,
+ff_vs_sl,lead_hip_angle,late,deg,490118,5,3,-2.432587733413243,
+ff_vs_sl,lead_hip_angle,late,deg,490482,3,2,-7.1193384112733895,
+ff_vs_sl,lead_hip_angle,late,deg,491222,3,5,-3.4451421564275506,
+ff_vs_sl,lead_hip_angle,late,deg,529492,2,3,-3.180845549612343,
+ff_vs_sl,lead_hip_angle,late,deg,567246,3,2,-1.9344740202932371,
+ff_vs_sl,lead_hip_angle,late,deg,631005,3,5,-0.7132117531516258,
+ff_vs_sl,lead_hip_angle,late,deg,631009,3,2,3.3528918641986536,
+ff_vs_sl,lead_hip_angle,late,deg,631015,2,2,3.697905453768641,
+ff_vs_sl,lead_hip_angle,late,deg,631377,4,2,-12.062899156050236,
+ff_vs_sl,lead_hip_angle,late,deg,633025,4,3,-3.5926703250769094,
+ff_vs_sl,lead_hip_angle,late,deg,633358,3,4,-5.816455263080002,
+ff_vs_sl,lead_hip_angle,late,deg,633869,5,5,2.3841229525479264,
+ff_vs_sl,lead_hip_angle,late,deg,633939,3,2,-8.63779784693864,
+ff_vs_sl,lead_hip_angle,late,deg,634494,5,3,-4.171534544048882,
+ff_vs_sl,lead_hip_angle,late,deg,662953,2,2,-9.871223449707031,
+ff_vs_sl,lead_hip_angle,late,deg,716991,2,3,-1.6150241042628295,
+ff_vs_sl,lead_hip_angle,late,deg,717070,2,2,-4.617975408380687,
+ff_vs_sl,back_knee_angle,early,deg,447250,2,2,2.8132920698686092,
+ff_vs_sl,back_knee_angle,early,deg,490118,5,3,5.092248535156273,
+ff_vs_sl,back_knee_angle,early,deg,490482,3,2,29.602970932469248,
+ff_vs_sl,back_knee_angle,early,deg,491222,3,5,8.034604991566056,
+ff_vs_sl,back_knee_angle,early,deg,529492,2,3,18.528924768621295,
+ff_vs_sl,back_knee_angle,early,deg,567246,3,2,0.8031114520448739,
+ff_vs_sl,back_knee_angle,early,deg,631005,3,5,-16.371661007043087,
+ff_vs_sl,back_knee_angle,early,deg,631009,3,2,-26.684061223810374,
+ff_vs_sl,back_knee_angle,early,deg,631015,2,2,-11.446870630437672,
+ff_vs_sl,back_knee_angle,early,deg,631377,4,2,2.701058821244658,
+ff_vs_sl,back_knee_angle,early,deg,633025,4,3,-3.4326305967389033,
+ff_vs_sl,back_knee_angle,early,deg,633358,3,4,-8.229718641801327,
+ff_vs_sl,back_knee_angle,early,deg,633869,5,5,4.1697108875621325,
+ff_vs_sl,back_knee_angle,early,deg,633939,3,2,19.2399999445135,
+ff_vs_sl,back_knee_angle,early,deg,634494,5,3,-17.024408236416917,
+ff_vs_sl,back_knee_angle,early,deg,662953,2,2,4.828374342484921,
+ff_vs_sl,back_knee_angle,early,deg,716991,2,3,6.45726776123044,
+ff_vs_sl,back_knee_angle,early,deg,717070,2,2,10.175806218927562,
+ff_vs_sl,back_knee_angle,middle,deg,447250,2,2,1.336615753173831,
+ff_vs_sl,back_knee_angle,middle,deg,490118,5,3,2.03505788167314,
+ff_vs_sl,back_knee_angle,middle,deg,490482,3,2,19.968502171834317,
+ff_vs_sl,back_knee_angle,middle,deg,491222,3,5,-10.124373626708973,
+ff_vs_sl,back_knee_angle,middle,deg,529492,2,3,9.810093943277991,
+ff_vs_sl,back_knee_angle,middle,deg,567246,3,2,2.092727152506484,
+ff_vs_sl,back_knee_angle,middle,deg,631005,3,5,-12.932172139485687,
+ff_vs_sl,back_knee_angle,middle,deg,631009,3,2,-17.474965413411454,
+ff_vs_sl,back_knee_angle,middle,deg,631015,2,2,-11.125842285156253,
+ff_vs_sl,back_knee_angle,middle,deg,631377,4,2,-4.9188423156738565,
+ff_vs_sl,back_knee_angle,middle,deg,633025,4,3,-4.654529953002935,
+ff_vs_sl,back_knee_angle,middle,deg,633358,3,4,-4.678218078613298,
+ff_vs_sl,back_knee_angle,middle,deg,633869,5,5,-9.947964935302736,
+ff_vs_sl,back_knee_angle,middle,deg,633939,3,2,10.885027313232428,
+ff_vs_sl,back_knee_angle,middle,deg,634494,5,3,-11.978402201334646,
+ff_vs_sl,back_knee_angle,middle,deg,662953,2,2,-2.0696956634521655,
+ff_vs_sl,back_knee_angle,middle,deg,716991,2,3,3.3459917704264512,
+ff_vs_sl,back_knee_angle,middle,deg,717070,2,2,9.335287857055647,
+ff_vs_sl,back_knee_angle,late,deg,447250,2,2,-5.366107247092515,
+ff_vs_sl,back_knee_angle,late,deg,490118,5,3,-1.1149599942293946,
+ff_vs_sl,back_knee_angle,late,deg,490482,3,2,0.4006284077962192,
+ff_vs_sl,back_knee_angle,late,deg,491222,3,5,5.467741463401097,
+ff_vs_sl,back_knee_angle,late,deg,529492,2,3,-11.558175404866518,
+ff_vs_sl,back_knee_angle,late,deg,567246,3,2,-0.13584217880713823,
+ff_vs_sl,back_knee_angle,late,deg,631005,3,5,-4.353551691228716,
+ff_vs_sl,back_knee_angle,late,deg,631009,3,2,-3.4697493350867177,
+ff_vs_sl,back_knee_angle,late,deg,631015,2,2,1.0667998573996726,
+ff_vs_sl,back_knee_angle,late,deg,631377,4,2,-4.0567954670299144,
+ff_vs_sl,back_knee_angle,late,deg,633025,4,3,-3.1872841228138356,
+ff_vs_sl,back_knee_angle,late,deg,633358,3,4,-14.439476417772696,
+ff_vs_sl,back_knee_angle,late,deg,633869,5,5,-3.3731285788796157,
+ff_vs_sl,back_knee_angle,late,deg,633939,3,2,-5.241308848063142,
+ff_vs_sl,back_knee_angle,late,deg,634494,5,3,-2.429461808638152,
+ff_vs_sl,back_knee_angle,late,deg,662953,2,2,21.49345987493342,
+ff_vs_sl,back_knee_angle,late,deg,716991,2,3,2.2903935981519368,
+ff_vs_sl,back_knee_angle,late,deg,717070,2,2,-1.3118452592329533,
+ff_vs_sl,lead_knee_angle,early,deg,447250,2,2,-27.504196340387523,
+ff_vs_sl,lead_knee_angle,early,deg,490118,5,3,3.318624230587119,
+ff_vs_sl,lead_knee_angle,early,deg,490482,3,2,18.32098839499733,
+ff_vs_sl,lead_knee_angle,early,deg,491222,3,5,-41.04825758500533,
+ff_vs_sl,lead_knee_angle,early,deg,529492,2,3,-12.42208758267489,
+ff_vs_sl,lead_knee_angle,early,deg,567246,3,2,-5.058767029733374,
+ff_vs_sl,lead_knee_angle,early,deg,631005,3,5,-17.869709500399523,
+ff_vs_sl,lead_knee_angle,early,deg,631009,3,2,-14.370047713771001,
+ff_vs_sl,lead_knee_angle,early,deg,631015,2,2,-3.0108826377175006,
+ff_vs_sl,lead_knee_angle,early,deg,631377,4,2,-30.351875998757095,
+ff_vs_sl,lead_knee_angle,early,deg,633025,4,3,-17.357263796257257,
+ff_vs_sl,lead_knee_angle,early,deg,633358,3,4,-22.068760987484097,
+ff_vs_sl,lead_knee_angle,early,deg,633869,5,5,-5.768551497025896,
+ff_vs_sl,lead_knee_angle,early,deg,633939,3,2,-20.321535399465844,
+ff_vs_sl,lead_knee_angle,early,deg,634494,5,3,-23.06053892193421,
+ff_vs_sl,lead_knee_angle,early,deg,662953,2,2,10.09784906560725,
+ff_vs_sl,lead_knee_angle,early,deg,716991,2,3,-6.357936859130859,
+ff_vs_sl,lead_knee_angle,early,deg,717070,2,2,2.8260719992897805,
+ff_vs_sl,lead_knee_angle,middle,deg,447250,2,2,-20.127324295043962,
+ff_vs_sl,lead_knee_angle,middle,deg,490118,5,3,-1.5719755554198969,
+ff_vs_sl,lead_knee_angle,middle,deg,490482,3,2,-10.109480921427405,
+ff_vs_sl,lead_knee_angle,middle,deg,491222,3,5,-30.72218388875325,
+ff_vs_sl,lead_knee_angle,middle,deg,529492,2,3,-28.69039993286131,
+ff_vs_sl,lead_knee_angle,middle,deg,567246,3,2,-2.9263596852620424,
+ff_vs_sl,lead_knee_angle,middle,deg,631005,3,5,-9.484932149251307,
+ff_vs_sl,lead_knee_angle,middle,deg,631009,3,2,-3.406024551391596,
+ff_vs_sl,lead_knee_angle,middle,deg,631015,2,2,8.336770629882807,
+ff_vs_sl,lead_knee_angle,middle,deg,631377,4,2,-22.892393875122053,
+ff_vs_sl,lead_knee_angle,middle,deg,633025,4,3,-17.987310727437347,
+ff_vs_sl,lead_knee_angle,middle,deg,633358,3,4,-19.82632039388021,
+ff_vs_sl,lead_knee_angle,middle,deg,633869,5,5,-13.590349731445286,
+ff_vs_sl,lead_knee_angle,middle,deg,633939,3,2,-21.86731274922687,
+ff_vs_sl,lead_knee_angle,middle,deg,634494,5,3,-12.051720225016282,
+ff_vs_sl,lead_knee_angle,middle,deg,662953,2,2,-0.02251434326171875,
+ff_vs_sl,lead_knee_angle,middle,deg,716991,2,3,-1.169047419230111,
+ff_vs_sl,lead_knee_angle,middle,deg,717070,2,2,3.6150405883789176,
+ff_vs_sl,lead_knee_angle,late,deg,447250,2,2,-3.262839577414752,
+ff_vs_sl,lead_knee_angle,late,deg,490118,5,3,-1.5020161021839442,
+ff_vs_sl,lead_knee_angle,late,deg,490482,3,2,-8.005689447576373,
+ff_vs_sl,lead_knee_angle,late,deg,491222,3,5,-8.600527584191468,
+ff_vs_sl,lead_knee_angle,late,deg,529492,2,3,-6.353029193300159,
+ff_vs_sl,lead_knee_angle,late,deg,567246,3,2,0.7421174482865638,
+ff_vs_sl,lead_knee_angle,late,deg,631005,3,5,-3.580306636925883,
+ff_vs_sl,lead_knee_angle,late,deg,631009,3,2,2.8336942268140604,
+ff_vs_sl,lead_knee_angle,late,deg,631015,2,2,6.2734999223188765,
+ff_vs_sl,lead_knee_angle,late,deg,631377,4,2,-7.268461400812328,
+ff_vs_sl,lead_knee_angle,late,deg,633025,4,3,-4.075809247565985,
+ff_vs_sl,lead_knee_angle,late,deg,633358,3,4,-7.8781829602790765,
+ff_vs_sl,lead_knee_angle,late,deg,633869,5,5,-2.026487038352286,
+ff_vs_sl,lead_knee_angle,late,deg,633939,3,2,-9.840084422718377,
+ff_vs_sl,lead_knee_angle,late,deg,634494,5,3,-5.435932876124497,
+ff_vs_sl,lead_knee_angle,late,deg,662953,2,2,-9.971918973055779,
+ff_vs_sl,lead_knee_angle,late,deg,716991,2,3,1.664823821096718,
+ff_vs_sl,lead_knee_angle,late,deg,717070,2,2,-5.685168873180032,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,447250,2,2,-0.07071973180229013,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,490118,5,3,0.02616501387321596,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,490482,3,2,0.031067346533139584,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,491222,3,5,-0.31838551046270314,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,529492,2,3,0.004870519945115781,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,567246,3,2,0.020320735194466366,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,631005,3,5,0.0672309803240227,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,631009,3,2,-0.0032480582594872076,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,631015,2,2,-0.14535403996706006,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,631377,4,2,-0.3443788553334095,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,633025,4,3,0.06933057071133092,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,633358,3,4,0.019164085162408417,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,633869,5,5,-0.2560515829107979,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,633939,3,2,-0.23485625219164485,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,634494,5,3,-0.016086861129963048,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,662953,2,2,-0.40004675564440806,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,716991,2,3,0.07202026157668145,
+ff_vs_sl,throw_wrist_pelvis_dist,early,torso lengths,717070,2,2,-0.030491575598716736,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,447250,2,2,0.05367887765169144,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,490118,5,3,-0.10270515482872727,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,490482,3,2,-0.3889787772980829,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,491222,3,5,-0.42933652207255363,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,529492,2,3,-0.3759142197668553,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,567246,3,2,-0.08763456307351586,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,631005,3,5,0.19478674663851664,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,631009,3,2,0.3870288010686637,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,631015,2,2,0.14983034357428548,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,631377,4,2,-0.3767103707417846,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,633025,4,3,-0.14561049540837595,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,633358,3,4,-0.03637526494761312,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,633869,5,5,-0.25072114400565637,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,633939,3,2,-0.3875430333117643,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,634494,5,3,0.13658843072752153,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,662953,2,2,-0.4775108188390732,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,716991,2,3,-0.052501096576452244,
+ff_vs_sl,throw_wrist_pelvis_dist,middle,torso lengths,717070,2,2,-0.12886176928877835,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,447250,2,2,-0.042429214174097396,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,490118,5,3,-0.0005457958488754855,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,490482,3,2,-0.2274303869767622,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,491222,3,5,-0.13575570619467525,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,529492,2,3,-0.16108326117197702,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,567246,3,2,-0.12882141001296776,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,631005,3,5,0.06130290302363306,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,631009,3,2,0.2689712368177646,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,631015,2,2,0.08171165802262048,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,631377,4,2,-0.12936371835795302,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,633025,4,3,-0.10459551711877202,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,633358,3,4,0.0066071351369221265,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,633869,5,5,0.06171724525364963,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,633939,3,2,-0.06632990367484837,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,634494,5,3,0.05939160477031369,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,662953,2,2,0.03439097512852074,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,716991,2,3,-0.010867229916832644,
+ff_vs_sl,throw_wrist_pelvis_dist,late,torso lengths,717070,2,2,0.010015409101139738,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,447250,2,2,-16.683499999999867,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,490118,5,3,55.60873333333325,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,490482,3,2,456.0091666666666,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,491222,3,5,95.65200000000004,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,529492,2,3,166.83399999999995,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,567246,3,2,156.40499999999975,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,631005,3,5,-246.9126666666665,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,631009,3,2,-472.10349999999994,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,631015,2,2,-236.87850000000003,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,631377,4,2,106.92750000000001,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,633025,4,3,-61.17233333333331,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,633358,3,4,-361.4730833333332,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,633869,5,5,13.346599999999967,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,633939,3,2,127.90566666666666,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,634494,5,3,-280.2786666666666,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,662953,2,2,116.7835,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,716991,2,3,50.04983333333337,
+ff_vs_sl,timing_pkh_to_fs,whole,ms,717070,2,2,0.0,
+ff_vs_si,throw_elbow_angle,early,deg,447250,2,2,-35.724928335710004,
+ff_vs_si,throw_elbow_angle,early,deg,448987,2,3,-36.64769435651374,
+ff_vs_si,throw_elbow_angle,early,deg,631009,3,3,-3.244302229447797,
+ff_vs_si,throw_elbow_angle,early,deg,631015,2,2,6.695269844748765,
+ff_vs_si,throw_elbow_angle,early,deg,633025,4,2,3.6837914206764992,
+ff_vs_si,throw_elbow_angle,early,deg,633228,3,2,18.063563606955796,
+ff_vs_si,throw_elbow_angle,early,deg,716991,2,4,-21.711142670024515,
+ff_vs_si,throw_elbow_angle,middle,deg,447250,2,2,-40.21639146804807,
+ff_vs_si,throw_elbow_angle,middle,deg,448987,2,3,-30.76237691243489,
+ff_vs_si,throw_elbow_angle,middle,deg,631009,3,3,3.733233896891292,
+ff_vs_si,throw_elbow_angle,middle,deg,631015,2,2,23.154776000976597,
+ff_vs_si,throw_elbow_angle,middle,deg,633025,4,2,1.2505128860473462,
+ff_vs_si,throw_elbow_angle,middle,deg,633228,3,2,18.170644760131808,
+ff_vs_si,throw_elbow_angle,middle,deg,716991,2,4,-34.9448751449585,
+ff_vs_si,throw_elbow_angle,late,deg,447250,2,2,56.5237910530784,
+ff_vs_si,throw_elbow_angle,late,deg,448987,2,3,46.97109147274132,
+ff_vs_si,throw_elbow_angle,late,deg,631009,3,3,-13.174107869466127,
+ff_vs_si,throw_elbow_angle,late,deg,631015,2,2,-4.884682915427462,
+ff_vs_si,throw_elbow_angle,late,deg,633025,4,2,-7.506583864038632,
+ff_vs_si,throw_elbow_angle,late,deg,633228,3,2,-35.35867153514516,
+ff_vs_si,throw_elbow_angle,late,deg,716991,2,4,42.66192893548447,
+ff_vs_si,glove_elbow_angle,early,deg,447250,2,2,-20.56306301463735,
+ff_vs_si,glove_elbow_angle,early,deg,448987,2,3,-3.362889087561385,
+ff_vs_si,glove_elbow_angle,early,deg,631009,3,3,0.8532976092714364,
+ff_vs_si,glove_elbow_angle,early,deg,631015,2,2,29.79667975685814,
+ff_vs_si,glove_elbow_angle,early,deg,633025,4,2,11.82691071250224,
+ff_vs_si,glove_elbow_angle,early,deg,633228,3,2,21.5029015974565,
+ff_vs_si,glove_elbow_angle,early,deg,716991,2,4,-18.612441453066737,
+ff_vs_si,glove_elbow_angle,middle,deg,447250,2,2,-51.958505439758284,
+ff_vs_si,glove_elbow_angle,middle,deg,448987,2,3,-30.846201992034906,
+ff_vs_si,glove_elbow_angle,middle,deg,631009,3,3,5.476344045003231,
+ff_vs_si,glove_elbow_angle,middle,deg,631015,2,2,10.00957221984865,
+ff_vs_si,glove_elbow_angle,middle,deg,633025,4,2,4.1869756698608285,
+ff_vs_si,glove_elbow_angle,middle,deg,633228,3,2,-9.531246821085617,
+ff_vs_si,glove_elbow_angle,middle,deg,716991,2,4,-14.73485913276673,
+ff_vs_si,glove_elbow_angle,late,deg,447250,2,2,12.65168085965243,
+ff_vs_si,glove_elbow_angle,late,deg,448987,2,3,-9.057758446895718,
+ff_vs_si,glove_elbow_angle,late,deg,631009,3,3,4.532225840019464,
+ff_vs_si,glove_elbow_angle,late,deg,631015,2,2,-2.76409912109375,
+ff_vs_si,glove_elbow_angle,late,deg,633025,4,2,-1.2993738651275635,
+ff_vs_si,glove_elbow_angle,late,deg,633228,3,2,20.89193162051113,
+ff_vs_si,glove_elbow_angle,late,deg,716991,2,4,-11.573623906482368,
+ff_vs_si,throw_shoulder_angle,early,deg,447250,2,2,37.197061088952154,
+ff_vs_si,throw_shoulder_angle,early,deg,448987,2,3,29.624398563847393,
+ff_vs_si,throw_shoulder_angle,early,deg,631009,3,3,3.386958610830881,
+ff_vs_si,throw_shoulder_angle,early,deg,631015,2,2,-14.526873058893464,
+ff_vs_si,throw_shoulder_angle,early,deg,633025,4,2,-0.5829645015976652,
+ff_vs_si,throw_shoulder_angle,early,deg,633228,3,2,-52.955140565380916,
+ff_vs_si,throw_shoulder_angle,early,deg,716991,2,4,29.76377785950899,
+ff_vs_si,throw_shoulder_angle,middle,deg,447250,2,2,31.686493694782257,
+ff_vs_si,throw_shoulder_angle,middle,deg,448987,2,3,26.653128751118984,
+ff_vs_si,throw_shoulder_angle,middle,deg,631009,3,3,6.321962436040248,
+ff_vs_si,throw_shoulder_angle,middle,deg,631015,2,2,0.8925503253936746,
+ff_vs_si,throw_shoulder_angle,middle,deg,633025,4,2,3.9294654369354305,
+ff_vs_si,throw_shoulder_angle,middle,deg,633228,3,2,-29.673050149281828,
+ff_vs_si,throw_shoulder_angle,middle,deg,716991,2,4,25.40703282356262,
+ff_vs_si,throw_shoulder_angle,late,deg,447250,2,2,-8.643852060491398,
+ff_vs_si,throw_shoulder_angle,late,deg,448987,2,3,-17.59917548208525,
+ff_vs_si,throw_shoulder_angle,late,deg,631009,3,3,9.476296049175843,
+ff_vs_si,throw_shoulder_angle,late,deg,631015,2,2,7.011933413418859,
+ff_vs_si,throw_shoulder_angle,late,deg,633025,4,2,-3.4223294962536244,
+ff_vs_si,throw_shoulder_angle,late,deg,633228,3,2,15.891729123664618,
+ff_vs_si,throw_shoulder_angle,late,deg,716991,2,4,-2.929527434435755,
+ff_vs_si,glove_shoulder_angle,early,deg,447250,2,2,37.350589925592594,
+ff_vs_si,glove_shoulder_angle,early,deg,448987,2,3,32.63981671766801,
+ff_vs_si,glove_shoulder_angle,early,deg,631009,3,3,-0.022382851802937864,
+ff_vs_si,glove_shoulder_angle,early,deg,631015,2,2,2.242447506297715,
+ff_vs_si,glove_shoulder_angle,early,deg,633025,4,2,-3.3006020025773495,
+ff_vs_si,glove_shoulder_angle,early,deg,633228,3,2,-24.730829556783036,
+ff_vs_si,glove_shoulder_angle,early,deg,716991,2,4,35.32535073973916,
+ff_vs_si,glove_shoulder_angle,middle,deg,447250,2,2,-23.276113700866702,
+ff_vs_si,glove_shoulder_angle,middle,deg,448987,2,3,-22.14656995137532,
+ff_vs_si,glove_shoulder_angle,middle,deg,631009,3,3,4.248060290018721,
+ff_vs_si,glove_shoulder_angle,middle,deg,631015,2,2,26.515319728851324,
+ff_vs_si,glove_shoulder_angle,middle,deg,633025,4,2,1.7253880500793457,
+ff_vs_si,glove_shoulder_angle,middle,deg,633228,3,2,25.066036732991535,
+ff_vs_si,glove_shoulder_angle,middle,deg,716991,2,4,-19.410877132415763,
+ff_vs_si,glove_shoulder_angle,late,deg,447250,2,2,-35.25236555663021,
+ff_vs_si,glove_shoulder_angle,late,deg,448987,2,3,-35.533314733794235,
+ff_vs_si,glove_shoulder_angle,late,deg,631009,3,3,-6.114670493385987,
+ff_vs_si,glove_shoulder_angle,late,deg,631015,2,2,5.704396854747429,
+ff_vs_si,glove_shoulder_angle,late,deg,633025,4,2,0.9154104319485867,
+ff_vs_si,glove_shoulder_angle,late,deg,633228,3,2,56.98680796767727,
+ff_vs_si,glove_shoulder_angle,late,deg,716991,2,4,-39.009528154676616,
+ff_vs_si,back_hip_angle,early,deg,447250,2,2,20.733382138338925,
+ff_vs_si,back_hip_angle,early,deg,448987,2,3,16.23285420735678,
+ff_vs_si,back_hip_angle,early,deg,631009,3,3,4.439044374408127,
+ff_vs_si,back_hip_angle,early,deg,631015,2,2,-10.352763089266688,
+ff_vs_si,back_hip_angle,early,deg,633025,4,2,0.6372333873401885,
+ff_vs_si,back_hip_angle,early,deg,633228,3,2,-5.4808183149857825,
+ff_vs_si,back_hip_angle,early,deg,716991,2,4,-2.1828804016112997,
+ff_vs_si,back_hip_angle,middle,deg,447250,2,2,21.592568969726557,
+ff_vs_si,back_hip_angle,middle,deg,448987,2,3,14.354568481445312,
+ff_vs_si,back_hip_angle,middle,deg,631009,3,3,2.282049051920552,
+ff_vs_si,back_hip_angle,middle,deg,631015,2,2,-12.140755462646467,
+ff_vs_si,back_hip_angle,middle,deg,633025,4,2,-2.350806045532238,
+ff_vs_si,back_hip_angle,middle,deg,633228,3,2,-10.541789499918593,
+ff_vs_si,back_hip_angle,middle,deg,716991,2,4,8.302620315551735,
+ff_vs_si,back_hip_angle,late,deg,447250,2,2,6.1542580344460305,
+ff_vs_si,back_hip_angle,late,deg,448987,2,3,2.3905214251893767,
+ff_vs_si,back_hip_angle,late,deg,631009,3,3,8.067017526337594,
+ff_vs_si,back_hip_angle,late,deg,631015,2,2,-2.7868014248934685,
+ff_vs_si,back_hip_angle,late,deg,633025,4,2,0.22158397327768853,
+ff_vs_si,back_hip_angle,late,deg,633228,3,2,-5.474240158543438,
+ff_vs_si,back_hip_angle,late,deg,716991,2,4,5.375982111150563,
+ff_vs_si,lead_hip_angle,early,deg,447250,2,2,16.481735576282844,
+ff_vs_si,lead_hip_angle,early,deg,448987,2,3,14.953576174649328,
+ff_vs_si,lead_hip_angle,early,deg,631009,3,3,3.1454266634854378,
+ff_vs_si,lead_hip_angle,early,deg,631015,2,2,-11.515170357444077,
+ff_vs_si,lead_hip_angle,early,deg,633025,4,2,2.270981008356273,
+ff_vs_si,lead_hip_angle,early,deg,633228,3,2,-27.543970975008875,
+ff_vs_si,lead_hip_angle,early,deg,716991,2,4,12.543699091131032,
+ff_vs_si,lead_hip_angle,middle,deg,447250,2,2,15.053166580200184,
+ff_vs_si,lead_hip_angle,middle,deg,448987,2,3,11.937033843994158,
+ff_vs_si,lead_hip_angle,middle,deg,631009,3,3,4.778455607096362,
+ff_vs_si,lead_hip_angle,middle,deg,631015,2,2,-1.3414993286132955,
+ff_vs_si,lead_hip_angle,middle,deg,633025,4,2,3.839458656311024,
+ff_vs_si,lead_hip_angle,middle,deg,633228,3,2,-24.130715942382835,
+ff_vs_si,lead_hip_angle,middle,deg,716991,2,4,12.201369094848616,
+ff_vs_si,lead_hip_angle,late,deg,447250,2,2,2.8828229037197843,
+ff_vs_si,lead_hip_angle,late,deg,448987,2,3,6.079394369414331,
+ff_vs_si,lead_hip_angle,late,deg,631009,3,3,-0.39805972937381284,
+ff_vs_si,lead_hip_angle,late,deg,631015,2,2,0.015571247447638825,
+ff_vs_si,lead_hip_angle,late,deg,633025,4,2,3.3925226384943414,
+ff_vs_si,lead_hip_angle,late,deg,633228,3,2,-7.342774131081342,
+ff_vs_si,lead_hip_angle,late,deg,716991,2,4,1.9730117104270448,
+ff_vs_si,back_knee_angle,early,deg,447250,2,2,5.407653808593764,
+ff_vs_si,back_knee_angle,early,deg,448987,2,3,0.11867257320520253,
+ff_vs_si,back_knee_angle,early,deg,631009,3,3,-0.049379984537779364,
+ff_vs_si,back_knee_angle,early,deg,631015,2,2,-13.474284778941751,
+ff_vs_si,back_knee_angle,early,deg,633025,4,2,-1.6090004660866555,
+ff_vs_si,back_knee_angle,early,deg,633228,3,2,9.604491262724906,
+ff_vs_si,back_knee_angle,early,deg,716991,2,4,-8.52414079145953,
+ff_vs_si,back_knee_angle,middle,deg,447250,2,2,9.657480621337882,
+ff_vs_si,back_knee_angle,middle,deg,448987,2,3,8.278751500447598,
+ff_vs_si,back_knee_angle,middle,deg,631009,3,3,0.0024838765462220636,
+ff_vs_si,back_knee_angle,middle,deg,631015,2,2,-7.749373626709001,
+ff_vs_si,back_knee_angle,middle,deg,633025,4,2,-2.482815933227556,
+ff_vs_si,back_knee_angle,middle,deg,633228,3,2,2.1772619883219306,
+ff_vs_si,back_knee_angle,middle,deg,716991,2,4,8.83355579376223,
+ff_vs_si,back_knee_angle,late,deg,447250,2,2,-18.81675061312589,
+ff_vs_si,back_knee_angle,late,deg,448987,2,3,-8.154220118667155,
+ff_vs_si,back_knee_angle,late,deg,631009,3,3,2.7538727269027987,
+ff_vs_si,back_knee_angle,late,deg,631015,2,2,0.7495561079545325,
+ff_vs_si,back_knee_angle,late,deg,633025,4,2,1.71237789500843,
+ff_vs_si,back_knee_angle,late,deg,633228,3,2,2.8540654037937827,
+ff_vs_si,back_knee_angle,late,deg,716991,2,4,6.361991535533548,
+ff_vs_si,lead_knee_angle,early,deg,447250,2,2,18.939281463623047,
+ff_vs_si,lead_knee_angle,early,deg,448987,2,3,7.6138460563891215,
+ff_vs_si,lead_knee_angle,early,deg,631009,3,3,4.028625257087498,
+ff_vs_si,lead_knee_angle,early,deg,631015,2,2,-11.41168941151011,
+ff_vs_si,lead_knee_angle,early,deg,633025,4,2,-0.1766948699951314,
+ff_vs_si,lead_knee_angle,early,deg,633228,3,2,-44.999671242453815,
+ff_vs_si,lead_knee_angle,early,deg,716991,2,4,15.318900195035056,
+ff_vs_si,lead_knee_angle,middle,deg,447250,2,2,5.024736404418945,
+ff_vs_si,lead_knee_angle,middle,deg,448987,2,3,4.059507242838521,
+ff_vs_si,lead_knee_angle,middle,deg,631009,3,3,6.17331110636394,
+ff_vs_si,lead_knee_angle,middle,deg,631015,2,2,12.169118118286121,
+ff_vs_si,lead_knee_angle,middle,deg,633025,4,2,6.712306022644043,
+ff_vs_si,lead_knee_angle,middle,deg,633228,3,2,-18.715906778971373,
+ff_vs_si,lead_knee_angle,middle,deg,716991,2,4,6.927963066101086,
+ff_vs_si,lead_knee_angle,late,deg,447250,2,2,3.721808693625718,
+ff_vs_si,lead_knee_angle,late,deg,448987,2,3,4.984185189911813,
+ff_vs_si,lead_knee_angle,late,deg,631009,3,3,1.7979361794211854,
+ff_vs_si,lead_knee_angle,late,deg,631015,2,2,-0.7706687233664979,
+ff_vs_si,lead_knee_angle,late,deg,633025,4,2,2.769721638072639,
+ff_vs_si,lead_knee_angle,late,deg,633228,3,2,-10.890404672333688,
+ff_vs_si,lead_knee_angle,late,deg,716991,2,4,4.960211667147547,
+ff_vs_si,throw_wrist_pelvis_dist,early,torso lengths,447250,2,2,0.3503312014720657,
+ff_vs_si,throw_wrist_pelvis_dist,early,torso lengths,448987,2,3,0.3648664671363251,
+ff_vs_si,throw_wrist_pelvis_dist,early,torso lengths,631009,3,3,-0.020037180546558342,
+ff_vs_si,throw_wrist_pelvis_dist,early,torso lengths,631015,2,2,-0.10455714504827152,
+ff_vs_si,throw_wrist_pelvis_dist,early,torso lengths,633025,4,2,-0.05015993863344195,
+ff_vs_si,throw_wrist_pelvis_dist,early,torso lengths,633228,3,2,-0.7447518636895851,
+ff_vs_si,throw_wrist_pelvis_dist,early,torso lengths,716991,2,4,0.36441108008677303,
+ff_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,447250,2,2,0.3468027114868164,
+ff_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,448987,2,3,0.312601841489474,
+ff_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,631009,3,3,0.0955026292552551,
+ff_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,631015,2,2,0.19269606396555894,
+ff_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,633025,4,2,0.060407720319926916,
+ff_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,633228,3,2,-0.4307253919541836,
+ff_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,716991,2,4,0.4169416896998882,
+ff_vs_si,throw_wrist_pelvis_dist,late,torso lengths,447250,2,2,-0.14385247501459997,
+ff_vs_si,throw_wrist_pelvis_dist,late,torso lengths,448987,2,3,-0.1520169973373413,
+ff_vs_si,throw_wrist_pelvis_dist,late,torso lengths,631009,3,3,0.1231507807970047,
+ff_vs_si,throw_wrist_pelvis_dist,late,torso lengths,631015,2,2,0.07529167153618532,
+ff_vs_si,throw_wrist_pelvis_dist,late,torso lengths,633025,4,2,0.04902527684515179,
+ff_vs_si,throw_wrist_pelvis_dist,late,torso lengths,633228,3,2,0.11421649925636501,
+ff_vs_si,throw_wrist_pelvis_dist,late,torso lengths,716991,2,4,0.00887771492654621,
+ff_vs_si,timing_pkh_to_fs,whole,ms,447250,2,2,-66.73349999999994,
+ff_vs_si,timing_pkh_to_fs,whole,ms,448987,2,3,-27.805499999999995,
+ff_vs_si,timing_pkh_to_fs,whole,ms,631009,3,3,-43.89666666666653,
+ff_vs_si,timing_pkh_to_fs,whole,ms,631015,2,2,-236.87850000000003,
+ff_vs_si,timing_pkh_to_fs,whole,ms,633025,4,2,0.0,
+ff_vs_si,timing_pkh_to_fs,whole,ms,633228,3,2,-27.805666666666525,
+ff_vs_si,timing_pkh_to_fs,whole,ms,716991,2,4,-8.342000000000098,
+sl_vs_si,throw_elbow_angle,early,deg,447250,,2,-27.490004712885067,2
+sl_vs_si,throw_elbow_angle,early,deg,448685,,3,-1.6804161071777344,3
+sl_vs_si,throw_elbow_angle,early,deg,490627,,4,-5.075509909427538,3
+sl_vs_si,throw_elbow_angle,early,deg,631009,,3,-19.04931906497842,2
+sl_vs_si,throw_elbow_angle,early,deg,631015,,2,11.409859397194595,2
+sl_vs_si,throw_elbow_angle,early,deg,633025,,2,7.965006279222905,3
+sl_vs_si,throw_elbow_angle,early,deg,633438,,3,-0.9769042043974849,4
+sl_vs_si,throw_elbow_angle,early,deg,661451,,2,6.267892317338408,2
+sl_vs_si,throw_elbow_angle,early,deg,661452,,2,-81.77750405398281,2
+sl_vs_si,throw_elbow_angle,early,deg,662752,,2,-7.885366656563491,2
+sl_vs_si,throw_elbow_angle,early,deg,663392,,3,-11.39235964688389,2
+sl_vs_si,throw_elbow_angle,early,deg,716653,,2,-19.682426105846076,2
+sl_vs_si,throw_elbow_angle,early,deg,716991,,4,-20.395644202376857,3
+sl_vs_si,throw_elbow_angle,middle,deg,447250,,2,-44.89570817947387,2
+sl_vs_si,throw_elbow_angle,middle,deg,448685,,3,-16.481284077962215,3
+sl_vs_si,throw_elbow_angle,middle,deg,490627,,4,-13.603146394093812,3
+sl_vs_si,throw_elbow_angle,middle,deg,631009,,3,-33.419925181070965,2
+sl_vs_si,throw_elbow_angle,middle,deg,631015,,2,3.3660186767578466,2
+sl_vs_si,throw_elbow_angle,middle,deg,633025,,2,3.5287186940510935,3
+sl_vs_si,throw_elbow_angle,middle,deg,633438,,3,8.024941380818717,4
+sl_vs_si,throw_elbow_angle,middle,deg,661451,,2,6.835877990722679,2
+sl_vs_si,throw_elbow_angle,middle,deg,661452,,2,-64.59127311706544,2
+sl_vs_si,throw_elbow_angle,middle,deg,662752,,2,-30.794610404968267,2
+sl_vs_si,throw_elbow_angle,middle,deg,663392,,3,-5.0031313578287495,2
+sl_vs_si,throw_elbow_angle,middle,deg,716653,,2,-16.411059570312517,2
+sl_vs_si,throw_elbow_angle,middle,deg,716991,,4,-32.81935660044354,3
+sl_vs_si,throw_elbow_angle,late,deg,447250,,2,37.40921549363571,2
+sl_vs_si,throw_elbow_angle,late,deg,448685,,3,20.067885543360816,3
+sl_vs_si,throw_elbow_angle,late,deg,490627,,4,-19.715544064839676,3
+sl_vs_si,throw_elbow_angle,late,deg,631009,,3,-9.061294786857815,2
+sl_vs_si,throw_elbow_angle,late,deg,631015,,2,6.791417208584889,2
+sl_vs_si,throw_elbow_angle,late,deg,633025,,2,-6.454395828825042,3
+sl_vs_si,throw_elbow_angle,late,deg,633438,,3,-29.119980248537942,4
+sl_vs_si,throw_elbow_angle,late,deg,661451,,2,-49.11560353365812,2
+sl_vs_si,throw_elbow_angle,late,deg,661452,,2,55.527672030709,2
+sl_vs_si,throw_elbow_angle,late,deg,662752,,2,19.522107904607594,2
+sl_vs_si,throw_elbow_angle,late,deg,663392,,3,-3.4055452057809674,2
+sl_vs_si,throw_elbow_angle,late,deg,716653,,2,-22.974166610024184,2
+sl_vs_si,throw_elbow_angle,late,deg,716991,,4,27.738533359585404,3
+sl_vs_si,glove_elbow_angle,early,deg,447250,,2,-27.873706297440975,2
+sl_vs_si,glove_elbow_angle,early,deg,448685,,3,-35.76736398176713,3
+sl_vs_si,glove_elbow_angle,early,deg,490627,,4,-2.1907026695482443,3
+sl_vs_si,glove_elbow_angle,early,deg,631009,,3,-36.93272376782964,2
+sl_vs_si,glove_elbow_angle,early,deg,631015,,2,12.884748979048283,2
+sl_vs_si,glove_elbow_angle,early,deg,633025,,2,6.074450406161219,3
+sl_vs_si,glove_elbow_angle,early,deg,633438,,3,0.5869071844852272,4
+sl_vs_si,glove_elbow_angle,early,deg,661451,,2,-6.1069183349609375,2
+sl_vs_si,glove_elbow_angle,early,deg,661452,,2,-78.47585730119184,2
+sl_vs_si,glove_elbow_angle,early,deg,662752,,2,-15.205244757912368,2
+sl_vs_si,glove_elbow_angle,early,deg,663392,,3,-35.389023954218075,2
+sl_vs_si,glove_elbow_angle,early,deg,716653,,2,-0.7679436423561583,2
+sl_vs_si,glove_elbow_angle,early,deg,716991,,4,-20.679701154882224,3
+sl_vs_si,glove_elbow_angle,middle,deg,447250,,2,-44.41341953277586,2
+sl_vs_si,glove_elbow_angle,middle,deg,448685,,3,-39.67181421915693,3
+sl_vs_si,glove_elbow_angle,middle,deg,490627,,4,-4.822803624471021,3
+sl_vs_si,glove_elbow_angle,middle,deg,631009,,3,-13.758114592234307,2
+sl_vs_si,glove_elbow_angle,middle,deg,631015,,2,-15.814206695556607,2
+sl_vs_si,glove_elbow_angle,middle,deg,633025,,2,-7.3617449442545535,3
+sl_vs_si,glove_elbow_angle,middle,deg,633438,,3,-14.409076881408694,4
+sl_vs_si,glove_elbow_angle,middle,deg,661451,,2,6.715094757080095,2
+sl_vs_si,glove_elbow_angle,middle,deg,661452,,2,-64.70269279479979,2
+sl_vs_si,glove_elbow_angle,middle,deg,662752,,2,-20.30847930908203,2
+sl_vs_si,glove_elbow_angle,middle,deg,663392,,3,-1.4858345031738338,2
+sl_vs_si,glove_elbow_angle,middle,deg,716653,,2,-16.411738204956066,2
+sl_vs_si,glove_elbow_angle,middle,deg,716991,,4,-25.091522900263442,3
+sl_vs_si,glove_elbow_angle,late,deg,447250,,2,10.206141905351117,2
+sl_vs_si,glove_elbow_angle,late,deg,448685,,3,-5.207101301713408,3
+sl_vs_si,glove_elbow_angle,late,deg,490627,,4,15.399398861509383,3
+sl_vs_si,glove_elbow_angle,late,deg,631009,,3,55.16987046328458,2
+sl_vs_si,glove_elbow_angle,late,deg,631015,,2,13.888944539156824,2
+sl_vs_si,glove_elbow_angle,late,deg,633025,,2,-3.096360445022583,3
+sl_vs_si,glove_elbow_angle,late,deg,633438,,3,-17.74860733205624,4
+sl_vs_si,glove_elbow_angle,late,deg,661451,,2,-21.45672139254482,2
+sl_vs_si,glove_elbow_angle,late,deg,661452,,2,46.91560606522995,2
+sl_vs_si,glove_elbow_angle,late,deg,662752,,2,5.60921469601719,2
+sl_vs_si,glove_elbow_angle,late,deg,663392,,3,-3.1286246559836854,2
+sl_vs_si,glove_elbow_angle,late,deg,716653,,2,23.056866828690872,2
+sl_vs_si,glove_elbow_angle,late,deg,716991,,4,-3.8279509833364926,3
+sl_vs_si,throw_shoulder_angle,early,deg,447250,,2,40.14333350550044,2
+sl_vs_si,throw_shoulder_angle,early,deg,448685,,3,39.264109066038415,3
+sl_vs_si,throw_shoulder_angle,early,deg,490627,,4,4.593926205779571,3
+sl_vs_si,throw_shoulder_angle,early,deg,631009,,3,23.020443232673585,2
+sl_vs_si,throw_shoulder_angle,early,deg,631015,,2,-10.321442040530119,2
+sl_vs_si,throw_shoulder_angle,early,deg,633025,,2,4.845543091495829,3
+sl_vs_si,throw_shoulder_angle,early,deg,633438,,3,2.43301871148023,4
+sl_vs_si,throw_shoulder_angle,early,deg,661451,,2,-3.355157453905452,2
+sl_vs_si,throw_shoulder_angle,early,deg,661452,,2,65.51135830445723,2
+sl_vs_si,throw_shoulder_angle,early,deg,662752,,2,-6.594284772872925,2
+sl_vs_si,throw_shoulder_angle,early,deg,663392,,3,32.266625227350175,2
+sl_vs_si,throw_shoulder_angle,early,deg,716653,,2,2.0825267136096945,2
+sl_vs_si,throw_shoulder_angle,early,deg,716991,,4,24.645494636035327,3
+sl_vs_si,throw_shoulder_angle,middle,deg,447250,,2,29.70379889011383,2
+sl_vs_si,throw_shoulder_angle,middle,deg,448685,,3,42.65244182944298,3
+sl_vs_si,throw_shoulder_angle,middle,deg,490627,,4,-0.41216711997986266,3
+sl_vs_si,throw_shoulder_angle,middle,deg,631009,,3,-3.719925657908121,2
+sl_vs_si,throw_shoulder_angle,middle,deg,631015,,2,-0.5495147705078125,2
+sl_vs_si,throw_shoulder_angle,middle,deg,633025,,2,13.974206129709884,3
+sl_vs_si,throw_shoulder_angle,middle,deg,633438,,3,8.76436436971029,4
+sl_vs_si,throw_shoulder_angle,middle,deg,661451,,2,16.572115170955655,2
+sl_vs_si,throw_shoulder_angle,middle,deg,661452,,2,77.46944099068642,2
+sl_vs_si,throw_shoulder_angle,middle,deg,662752,,2,15.563625669479372,2
+sl_vs_si,throw_shoulder_angle,middle,deg,663392,,3,16.82609155972799,2
+sl_vs_si,throw_shoulder_angle,middle,deg,716653,,2,-1.748554623126985,2
+sl_vs_si,throw_shoulder_angle,middle,deg,716991,,4,30.85901757876078,3
+sl_vs_si,throw_shoulder_angle,late,deg,447250,,2,-19.57917594909668,2
+sl_vs_si,throw_shoulder_angle,late,deg,448685,,3,-2.637137716466711,3
+sl_vs_si,throw_shoulder_angle,late,deg,490627,,4,-7.845620577985592,3
+sl_vs_si,throw_shoulder_angle,late,deg,631009,,3,-2.3707192738850864,2
+sl_vs_si,throw_shoulder_angle,late,deg,631015,,2,-0.2130550037730785,2
+sl_vs_si,throw_shoulder_angle,late,deg,633025,,2,-1.6607648098107433,3
+sl_vs_si,throw_shoulder_angle,late,deg,633438,,3,9.178645509662061,4
+sl_vs_si,throw_shoulder_angle,late,deg,661451,,2,9.06359637867321,2
+sl_vs_si,throw_shoulder_angle,late,deg,661452,,2,-11.181069937619284,2
+sl_vs_si,throw_shoulder_angle,late,deg,662752,,2,9.489056327126242,2
+sl_vs_si,throw_shoulder_angle,late,deg,663392,,3,-10.425106482072309,2
+sl_vs_si,throw_shoulder_angle,late,deg,716653,,2,-1.0739955035122932,2
+sl_vs_si,throw_shoulder_angle,late,deg,716991,,4,-4.341800610224411,3
+sl_vs_si,glove_shoulder_angle,early,deg,447250,,2,29.666625716469497,2
+sl_vs_si,glove_shoulder_angle,early,deg,448685,,3,28.894410133361824,3
+sl_vs_si,glove_shoulder_angle,early,deg,490627,,4,-5.486186504364014,3
+sl_vs_si,glove_shoulder_angle,early,deg,631009,,3,-20.331511295203008,2
+sl_vs_si,glove_shoulder_angle,early,deg,631015,,2,-2.6251648989590706,2
+sl_vs_si,glove_shoulder_angle,early,deg,633025,,2,-6.826634609338008,3
+sl_vs_si,glove_shoulder_angle,early,deg,633438,,3,-9.824213475892037,4
+sl_vs_si,glove_shoulder_angle,early,deg,661451,,2,8.025795676491477,2
+sl_vs_si,glove_shoulder_angle,early,deg,661452,,2,41.43545480207965,2
+sl_vs_si,glove_shoulder_angle,early,deg,662752,,2,24.019029357216567,2
+sl_vs_si,glove_shoulder_angle,early,deg,663392,,3,5.913020394065164,2
+sl_vs_si,glove_shoulder_angle,early,deg,716653,,2,-24.59938543493098,2
+sl_vs_si,glove_shoulder_angle,early,deg,716991,,4,37.08585329489274,3
+sl_vs_si,glove_shoulder_angle,middle,deg,447250,,2,-22.74084243774415,2
+sl_vs_si,glove_shoulder_angle,middle,deg,448685,,3,-21.420772806803377,3
+sl_vs_si,glove_shoulder_angle,middle,deg,490627,,4,-15.184146428108221,3
+sl_vs_si,glove_shoulder_angle,middle,deg,631009,,3,-51.58036352793376,2
+sl_vs_si,glove_shoulder_angle,middle,deg,631015,,2,-5.612277793884289,2
+sl_vs_si,glove_shoulder_angle,middle,deg,633025,,2,-2.462995974222821,3
+sl_vs_si,glove_shoulder_angle,middle,deg,633438,,3,4.196217600504568,4
+sl_vs_si,glove_shoulder_angle,middle,deg,661451,,2,12.86199951171875,2
+sl_vs_si,glove_shoulder_angle,middle,deg,661452,,2,-74.35056190490722,2
+sl_vs_si,glove_shoulder_angle,middle,deg,662752,,2,-14.43502140045166,2
+sl_vs_si,glove_shoulder_angle,middle,deg,663392,,3,-20.162900416056303,2
+sl_vs_si,glove_shoulder_angle,middle,deg,716653,,2,-22.694181823730474,2
+sl_vs_si,glove_shoulder_angle,middle,deg,716991,,4,-15.192186450958232,3
+sl_vs_si,glove_shoulder_angle,late,deg,447250,,2,-38.91341271183707,2
+sl_vs_si,glove_shoulder_angle,late,deg,448685,,3,-39.844863978299216,3
+sl_vs_si,glove_shoulder_angle,late,deg,490627,,4,-2.1304055849711148,3
+sl_vs_si,glove_shoulder_angle,late,deg,631009,,3,-7.015024763165087,2
+sl_vs_si,glove_shoulder_angle,late,deg,631015,,2,15.980566544966265,2
+sl_vs_si,glove_shoulder_angle,late,deg,633025,,2,-7.04071458180745,3
+sl_vs_si,glove_shoulder_angle,late,deg,633438,,3,-18.049279400796607,4
+sl_vs_si,glove_shoulder_angle,late,deg,661451,,2,-19.189128875732422,2
+sl_vs_si,glove_shoulder_angle,late,deg,661452,,2,-47.21436379172586,2
+sl_vs_si,glove_shoulder_angle,late,deg,662752,,2,-32.9601892395453,2
+sl_vs_si,glove_shoulder_angle,late,deg,663392,,3,-27.26720052776915,2
+sl_vs_si,glove_shoulder_angle,late,deg,716653,,2,15.44774402271618,2
+sl_vs_si,glove_shoulder_angle,late,deg,716991,,4,-30.12818203008537,3
+sl_vs_si,back_hip_angle,early,deg,447250,,2,10.534335049715878,2
+sl_vs_si,back_hip_angle,early,deg,448685,,3,-4.8592582471442824,3
+sl_vs_si,back_hip_angle,early,deg,490627,,4,7.928735444040001,3
+sl_vs_si,back_hip_angle,early,deg,631009,,3,27.49012224601975,2
+sl_vs_si,back_hip_angle,early,deg,631015,,2,-7.753063548694968,2
+sl_vs_si,back_hip_angle,early,deg,633025,,2,3.541216301195533,3
+sl_vs_si,back_hip_angle,early,deg,633438,,3,1.5926040880607957,4
+sl_vs_si,back_hip_angle,early,deg,661451,,2,-11.272424177689999,2
+sl_vs_si,back_hip_angle,early,deg,661452,,2,11.844155745072811,2
+sl_vs_si,back_hip_angle,early,deg,662752,,2,-5.645276849920123,2
+sl_vs_si,back_hip_angle,early,deg,663392,,3,6.8125527121804055,2
+sl_vs_si,back_hip_angle,early,deg,716653,,2,15.528950084339499,2
+sl_vs_si,back_hip_angle,early,deg,716991,,4,-8.12290503761983,3
+sl_vs_si,back_hip_angle,middle,deg,447250,,2,14.367911529541004,2
+sl_vs_si,back_hip_angle,middle,deg,448685,,3,12.767055257161445,3
+sl_vs_si,back_hip_angle,middle,deg,490627,,4,5.767100016276032,3
+sl_vs_si,back_hip_angle,middle,deg,631009,,3,25.27342580159504,2
+sl_vs_si,back_hip_angle,middle,deg,631015,,2,-0.006402587890590894,2
+sl_vs_si,back_hip_angle,middle,deg,633025,,2,3.7685437520345033,3
+sl_vs_si,back_hip_angle,middle,deg,633438,,3,0.7523564656575559,4
+sl_vs_si,back_hip_angle,middle,deg,661451,,2,-2.6619575500488395,2
+sl_vs_si,back_hip_angle,middle,deg,661452,,2,25.876872253417957,2
+sl_vs_si,back_hip_angle,middle,deg,662752,,2,10.079640197753918,2
+sl_vs_si,back_hip_angle,middle,deg,663392,,3,8.035472615559911,2
+sl_vs_si,back_hip_angle,middle,deg,716653,,2,5.678852844238264,2
+sl_vs_si,back_hip_angle,middle,deg,716991,,4,4.316849136352516,3
+sl_vs_si,back_hip_angle,late,deg,447250,,2,1.3087192882190948,2
+sl_vs_si,back_hip_angle,late,deg,448685,,3,3.365240386038124,3
+sl_vs_si,back_hip_angle,late,deg,490627,,4,1.6376624829841262,3
+sl_vs_si,back_hip_angle,late,deg,631009,,3,-0.43136157411515796,2
+sl_vs_si,back_hip_angle,late,deg,631015,,2,-6.587925997647375,2
+sl_vs_si,back_hip_angle,late,deg,633025,,2,3.558398160067469,3
+sl_vs_si,back_hip_angle,late,deg,633438,,3,7.191915454286516,4
+sl_vs_si,back_hip_angle,late,deg,661451,,2,8.036349209872157,2
+sl_vs_si,back_hip_angle,late,deg,661452,,2,9.740172646262437,2
+sl_vs_si,back_hip_angle,late,deg,662752,,2,-2.1567403619939682,2
+sl_vs_si,back_hip_angle,late,deg,663392,,3,4.656426863236874,2
+sl_vs_si,back_hip_angle,late,deg,716653,,2,0.3700256347655966,2
+sl_vs_si,back_hip_angle,late,deg,716991,,4,1.0302091656309074,3
+sl_vs_si,lead_hip_angle,early,deg,447250,,2,29.953545657071203,2
+sl_vs_si,lead_hip_angle,early,deg,448685,,3,35.53546951756333,3
+sl_vs_si,lead_hip_angle,early,deg,490627,,4,2.1257583733760725,3
+sl_vs_si,lead_hip_angle,early,deg,631009,,3,24.447065757982656,2
+sl_vs_si,lead_hip_angle,early,deg,631015,,2,-6.687977530739531,2
+sl_vs_si,lead_hip_angle,early,deg,633025,,2,17.34059328021425,3
+sl_vs_si,lead_hip_angle,early,deg,633438,,3,21.38989997632575,4
+sl_vs_si,lead_hip_angle,early,deg,661451,,2,2.6585769653320312,2
+sl_vs_si,lead_hip_angle,early,deg,661452,,2,34.76099083640358,2
+sl_vs_si,lead_hip_angle,early,deg,662752,,2,-16.675074143843204,2
+sl_vs_si,lead_hip_angle,early,deg,663392,,3,5.361388697768717,2
+sl_vs_si,lead_hip_angle,early,deg,716653,,2,12.694843985817641,2
+sl_vs_si,lead_hip_angle,early,deg,716991,,4,14.309870980002657,3
+sl_vs_si,lead_hip_angle,middle,deg,447250,,2,21.085674667358404,2
+sl_vs_si,lead_hip_angle,middle,deg,448685,,3,31.639526367187514,3
+sl_vs_si,lead_hip_angle,middle,deg,490627,,4,-2.5108979543050225,3
+sl_vs_si,lead_hip_angle,middle,deg,631009,,3,15.58452033996582,2
+sl_vs_si,lead_hip_angle,middle,deg,631015,,2,2.631589126586917,2
+sl_vs_si,lead_hip_angle,middle,deg,633025,,2,15.113537851969397,3
+sl_vs_si,lead_hip_angle,middle,deg,633438,,3,14.758307838439919,4
+sl_vs_si,lead_hip_angle,middle,deg,661451,,2,3.6767635345458984,2
+sl_vs_si,lead_hip_angle,middle,deg,661452,,2,34.536380767822294,2
+sl_vs_si,lead_hip_angle,middle,deg,662752,,2,5.322872924804699,2
+sl_vs_si,lead_hip_angle,middle,deg,663392,,3,15.070173772176076,2
+sl_vs_si,lead_hip_angle,middle,deg,716653,,2,9.460848999023455,2
+sl_vs_si,lead_hip_angle,middle,deg,716991,,4,17.562234369913725,3
+sl_vs_si,lead_hip_angle,late,deg,447250,,2,5.042186390269848,2
+sl_vs_si,lead_hip_angle,late,deg,448685,,3,3.246111551920592,3
+sl_vs_si,lead_hip_angle,late,deg,490627,,4,-1.7874864520448739,3
+sl_vs_si,lead_hip_angle,late,deg,631009,,3,-3.7509515935724664,2
+sl_vs_si,lead_hip_angle,late,deg,631015,,2,-3.682334206321002,2
+sl_vs_si,lead_hip_angle,late,deg,633025,,2,6.985192963571251,3
+sl_vs_si,lead_hip_angle,late,deg,633438,,3,8.239805972937404,4
+sl_vs_si,lead_hip_angle,late,deg,661451,,2,5.516743746670812,2
+sl_vs_si,lead_hip_angle,late,deg,661452,,2,21.260841022838235,2
+sl_vs_si,lead_hip_angle,late,deg,662752,,2,-0.25021223588424846,2
+sl_vs_si,lead_hip_angle,late,deg,663392,,3,10.551922075676202,2
+sl_vs_si,lead_hip_angle,late,deg,716653,,2,1.265955144708812,2
+sl_vs_si,lead_hip_angle,late,deg,716991,,4,3.5880358146898743,3
+sl_vs_si,back_knee_angle,early,deg,447250,,2,2.594361738725155,2
+sl_vs_si,back_knee_angle,early,deg,448685,,3,-4.230437076453001,3
+sl_vs_si,back_knee_angle,early,deg,490627,,4,3.5104079391016967,3
+sl_vs_si,back_knee_angle,early,deg,631009,,3,26.634681239272595,2
+sl_vs_si,back_knee_angle,early,deg,631015,,2,-2.0274141485040786,2
+sl_vs_si,back_knee_angle,early,deg,633025,,2,1.8236301306522478,3
+sl_vs_si,back_knee_angle,early,deg,633438,,3,0.5353961135401732,4
+sl_vs_si,back_knee_angle,early,deg,661451,,2,-7.457378040660501,2
+sl_vs_si,back_knee_angle,early,deg,661452,,2,-8.638592113148093,2
+sl_vs_si,back_knee_angle,early,deg,662752,,2,-10.055456334894359,2
+sl_vs_si,back_knee_angle,early,deg,663392,,3,0.702886408025563,2
+sl_vs_si,back_knee_angle,early,deg,716653,,2,10.987443403764189,2
+sl_vs_si,back_knee_angle,early,deg,716991,,4,-14.98140855268997,3
+sl_vs_si,back_knee_angle,middle,deg,447250,,2,8.320864868164051,2
+sl_vs_si,back_knee_angle,middle,deg,448685,,3,17.620543162028,3
+sl_vs_si,back_knee_angle,middle,deg,490627,,4,5.12384084065755,3
+sl_vs_si,back_knee_angle,middle,deg,631009,,3,17.477449289957676,2
+sl_vs_si,back_knee_angle,middle,deg,631015,,2,3.3764686584472514,2
+sl_vs_si,back_knee_angle,middle,deg,633025,,2,2.1717140197753793,3
+sl_vs_si,back_knee_angle,middle,deg,633438,,3,-0.30537408192952853,4
+sl_vs_si,back_knee_angle,middle,deg,661451,,2,-4.151387786865243,2
+sl_vs_si,back_knee_angle,middle,deg,661452,,2,11.127943801879866,2
+sl_vs_si,back_knee_angle,middle,deg,662752,,2,6.971821594238293,2
+sl_vs_si,back_knee_angle,middle,deg,663392,,3,-0.5599735260009595,2
+sl_vs_si,back_knee_angle,middle,deg,716653,,2,4.1310432434082145,2
+sl_vs_si,back_knee_angle,middle,deg,716991,,4,5.4875640233357785,3
+sl_vs_si,back_knee_angle,late,deg,447250,,2,-13.450643366033376,2
+sl_vs_si,back_knee_angle,late,deg,448685,,3,8.063838843143358,3
+sl_vs_si,back_knee_angle,late,deg,490627,,4,7.18595244667749,3
+sl_vs_si,back_knee_angle,late,deg,631009,,3,6.223622061989516,2
+sl_vs_si,back_knee_angle,late,deg,631015,,2,-0.3172437494451401,2
+sl_vs_si,back_knee_angle,late,deg,633025,,2,4.899662017822266,3
+sl_vs_si,back_knee_angle,late,deg,633438,,3,6.953566291115521,4
+sl_vs_si,back_knee_angle,late,deg,661451,,2,1.2016324129971565,2
+sl_vs_si,back_knee_angle,late,deg,661452,,2,-17.434129021384493,2
+sl_vs_si,back_knee_angle,late,deg,662752,,2,-4.516434756192297,2
+sl_vs_si,back_knee_angle,late,deg,663392,,3,0.6864402077414837,2
+sl_vs_si,back_knee_angle,late,deg,716653,,2,2.340608770197079,2
+sl_vs_si,back_knee_angle,late,deg,716991,,4,4.071597937381611,3
+sl_vs_si,lead_knee_angle,early,deg,447250,,2,46.44347780401057,2
+sl_vs_si,lead_knee_angle,early,deg,448685,,3,68.66821635853161,3
+sl_vs_si,lead_knee_angle,early,deg,490627,,4,-0.9502224199700038,3
+sl_vs_si,lead_knee_angle,early,deg,631009,,3,18.3986729708585,2
+sl_vs_si,lead_knee_angle,early,deg,631015,,2,-8.40080677379261,2
+sl_vs_si,lead_knee_angle,early,deg,633025,,2,17.180568926262126,3
+sl_vs_si,lead_knee_angle,early,deg,633438,,3,21.564278747096196,4
+sl_vs_si,lead_knee_angle,early,deg,661451,,2,19.238835074684843,2
+sl_vs_si,lead_knee_angle,early,deg,661452,,2,67.15005077015272,2
+sl_vs_si,lead_knee_angle,early,deg,662752,,2,-10.507189663973719,2
+sl_vs_si,lead_knee_angle,early,deg,663392,,3,15.60500116059275,2
+sl_vs_si,lead_knee_angle,early,deg,716653,,2,-10.355569319291533,2
+sl_vs_si,lead_knee_angle,early,deg,716991,,4,21.676837054165915,3
+sl_vs_si,lead_knee_angle,middle,deg,447250,,2,25.152060699462908,2
+sl_vs_si,lead_knee_angle,middle,deg,448685,,3,49.15737228393556,3
+sl_vs_si,lead_knee_angle,middle,deg,490627,,4,-7.390555636088067,3
+sl_vs_si,lead_knee_angle,middle,deg,631009,,3,9.579335657755536,2
+sl_vs_si,lead_knee_angle,middle,deg,631015,,2,3.8323474884033146,2
+sl_vs_si,lead_knee_angle,middle,deg,633025,,2,24.69961675008139,3
+sl_vs_si,lead_knee_angle,middle,deg,633438,,3,24.021568997700996,4
+sl_vs_si,lead_knee_angle,middle,deg,661451,,2,5.817547607421858,2
+sl_vs_si,lead_knee_angle,middle,deg,661452,,2,40.093920516967756,2
+sl_vs_si,lead_knee_angle,middle,deg,662752,,2,-5.043676757812506,2
+sl_vs_si,lead_knee_angle,middle,deg,663392,,3,13.45883928934731,2
+sl_vs_si,lead_knee_angle,middle,deg,716653,,2,12.717160797119135,2
+sl_vs_si,lead_knee_angle,middle,deg,716991,,4,8.097010485331197,3
+sl_vs_si,lead_knee_angle,late,deg,447250,,2,6.98464827104047,2
+sl_vs_si,lead_knee_angle,late,deg,448685,,3,11.289503155332625,3
+sl_vs_si,lead_knee_angle,late,deg,490627,,4,-11.496826114076555,3
+sl_vs_si,lead_knee_angle,late,deg,631009,,3,-1.035758047392875,2
+sl_vs_si,lead_knee_angle,late,deg,631015,,2,-7.0441686456853745,2
+sl_vs_si,lead_knee_angle,late,deg,633025,,2,6.845530885638624,3
+sl_vs_si,lead_knee_angle,late,deg,633438,,3,7.404655456542997,4
+sl_vs_si,lead_knee_angle,late,deg,661451,,2,5.557884909889935,2
+sl_vs_si,lead_knee_angle,late,deg,661452,,2,15.961799621582003,2
+sl_vs_si,lead_knee_angle,late,deg,662752,,2,-2.803981434215217,2
+sl_vs_si,lead_knee_angle,late,deg,663392,,3,14.468436270049125,2
+sl_vs_si,lead_knee_angle,late,deg,716653,,2,6.135955810546875,2
+sl_vs_si,lead_knee_angle,late,deg,716991,,4,3.2953878460508292,3
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,447250,,2,0.42105093327435583,2
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,448685,,3,0.6582139843341077,3
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,490627,,4,-0.030728169350009993,3
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,631009,,3,-0.016789122287071134,2
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,631015,,2,0.040796894918788545,2
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,633025,,2,-0.11949050934477287,3
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,633438,,3,-0.1007158096992608,4
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,661451,,2,-0.0027358924800698903,2
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,661452,,2,0.7159605676477606,2
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,662752,,2,-0.22616927596655756,2
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,663392,,3,0.22177706342754944,2
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,716653,,2,-0.1422050502151251,2
+sl_vs_si,throw_wrist_pelvis_dist,early,torso lengths,716991,,4,0.2923908185100916,3
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,447250,,2,0.29312383383512497,2
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,448685,,3,0.584928419192632,3
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,490627,,4,-0.054070608690380995,3
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,631009,,3,-0.2915261718134086,2
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,631015,,2,0.042865720391273454,2
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,633025,,2,0.20601821572830287,3
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,633438,,3,0.1342403153578441,4
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,661451,,2,0.22148138433694836,2
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,661452,,2,0.9864852383732794,2
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,662752,,2,0.11240924596786506,2
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,663392,,3,0.16320805754512557,2
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,716653,,2,-0.13962572608143098,2
+sl_vs_si,throw_wrist_pelvis_dist,middle,torso lengths,716991,,4,0.46944278627634045,3
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,447250,,2,-0.10142326084050257,2
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,448685,,3,0.17522631450132897,3
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,490627,,4,-0.06671407412398933,3
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,631009,,3,-0.14582045602075988,2
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,631015,,2,-0.006419986486435159,2
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,633025,,2,0.1536207939639238,3
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,633438,,3,0.07307216479922807,4
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,661451,,2,0.23872839456254802,2
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,661452,,2,-0.11615719849413075,2
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,662752,,2,-0.004580928520722893,2
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,663392,,3,0.04720163525957055,2
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,716653,,2,-0.029937871477820677,2
+sl_vs_si,throw_wrist_pelvis_dist,late,torso lengths,716991,,4,0.019744944843378853,3
+sl_vs_si,timing_pkh_to_fs,whole,ms,447250,,2,-50.05000000000007,2
+sl_vs_si,timing_pkh_to_fs,whole,ms,448685,,3,0.0,3
+sl_vs_si,timing_pkh_to_fs,whole,ms,490627,,4,94.5400833333332,3
+sl_vs_si,timing_pkh_to_fs,whole,ms,631009,,3,428.2068333333334,2
+sl_vs_si,timing_pkh_to_fs,whole,ms,631015,,2,0.0,2
+sl_vs_si,timing_pkh_to_fs,whole,ms,633025,,2,61.17233333333331,3
+sl_vs_si,timing_pkh_to_fs,whole,ms,633438,,3,152.93083333333323,4
+sl_vs_si,timing_pkh_to_fs,whole,ms,661451,,2,-50.049999999999955,2
+sl_vs_si,timing_pkh_to_fs,whole,ms,661452,,2,-83.41649999999998,2
+sl_vs_si,timing_pkh_to_fs,whole,ms,662752,,2,66.73350000000005,2
+sl_vs_si,timing_pkh_to_fs,whole,ms,663392,,3,55.61099999999999,2
+sl_vs_si,timing_pkh_to_fs,whole,ms,716653,,2,216.88300000000004,2
+sl_vs_si,timing_pkh_to_fs,whole,ms,716991,,4,-58.391833333333466,3

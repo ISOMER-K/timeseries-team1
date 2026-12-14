@@ -1,0 +1,7 @@
+# Core analysis, saved-report replay and classical-model smoke checks (Python 3.11+).
+numpy>=1.24,<3
+pandas>=2,<4
+scipy>=1.10,<2
+matplotlib>=3.7,<4
+scikit-learn>=1.3,<2
+PyYAML>=6,<7

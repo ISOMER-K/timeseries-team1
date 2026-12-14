@@ -1,0 +1,11 @@
+{
+  "attempt": 4,
+  "dependency_abort_amendment_sha256": "947b1364418c4b4b5d0a8af38ab5b4e98a3dcc8f5f3d0474338289da98b0314d",
+  "dependency_probe_sha256": "be921071c7b7f0440505678b48eeea9df2936fc778c508e6e5636a75d7b82933",
+  "fit_abort_amendment_sha256": null,
+  "reviewed_lock_sha256": "8c0dc84320e55671a9fe0208a162095dfc8cd02cb7274c2daf6962c6a198bd35",
+  "reviewer_note": "root-independent-review-E6-lock-2026-11-10",
+  "stage": "E7",
+  "test_predictions_before_target_access": 0,
+  "test_targets_read": false
+}

@@ -1,0 +1,256 @@
+project: "TimeSeries Team1 / Gerrit Cole / RQ3"
+branch: cm
+cutoff: detected_FS_retrospective
+split_unit: game_pk
+primary_target: 13_zone
+secondary_target: recorded_inside_outside
+expected_split:
+  train: {games: 43, pitches: 1040}
+  validation: {games: 10, pitches: 249}
+  test: {games: 13, pitches: 333}
+source_environment:
+  delivery_root: TIMESERIES_RQ3_DELIVERY
+  split_archive: TIMESERIES_RQ3_SPLIT_ARCHIVE
+context_allowlist:
+  - balls
+  - strikes
+  - outs_when_up
+  - stand
+  - p_throws
+  - inning
+  - inning_topbot
+  - on_1b
+  - on_2b
+  - on_3b
+  - home_score
+  - away_score
+  - bat_score
+  - fld_score
+forbidden_model_inputs:
+  - pitch_uid
+  - video_id
+  - game_pk
+  - zone_source_raw
+  - zone_id
+  - outside
+  - pitch_result_source
+  - release_speed
+  - plate_x
+  - plate_z
+device: auto
+random_seeds: [42, 20261108, 20261109]
+max_trials_per_model: 12
+stop_on_failed_stage: true
+allow_test_predictions: false
+e1:
+  logistic_solver: numpy_reference_class_damped_newton
+  logistic_l2: 0.001
+  logistic_max_iter: 3000
+  logistic_gradient_tolerance: 0.000001
+  fixed_zone_labels: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  fixed_inside_outside_labels: [0, 1]
+  use_train_and_validation_only: true
+  test_target_values_allowed: false
+  test_predictions_allowed: false
+e3:
+  fixed_seed: 42
+  max_notebook_runtime_seconds: 3600
+  planned_model_target_input_fits: 40
+  inputs: [D, D+]
+  targets: [zone_id, outside]
+  train_validation_only: true
+  template:
+    length: 32
+    medoid_candidate_count: 64
+    dba_iterations: 2
+    geometry_path_window_fraction: 0.2
+  Q01:
+    k: 5
+    distance_pairs: "full Train x Validation matrix; no subsampling"
+    dplus_time_cost: "Train-standardized elapsed and duration costs on the same D geometry path"
+  Q02:
+    pca_components: 16
+    pca_scope: Train_only
+    logistic_C: 1.0
+    logistic_solver: lbfgs
+    logistic_max_iter: 2000
+    logistic_class_weight: balanced
+  Q03:
+    n_shapelet_samples: 300
+    max_shapelets: 20
+    max_shapelet_length: 16
+    transform_limit_minutes_per_fit: 1
+    time_limit_minutes_per_fit: 2
+    estimator: "RandomForestClassifier(n_estimators=100,max_features=sqrt,min_samples_leaf=2,class_weight=balanced_subsample,n_jobs=1)"
+    estimator_random_state: 42
+    probabilities: true
+  Q04:
+    n_kernels: 1008
+    max_dilations_per_kernel: 16
+    estimator: "RidgeClassifier(alpha=1.0)"
+    n_jobs: 1
+    random_state: 42
+    probabilities: false
+  torch_models:
+    fixed_epochs: 20
+    batch_size: 64
+    learning_rate: 0.001
+    hidden_channels: 16
+    optimizer: Adam
+    class_weights: train_inverse_frequency
+    validation_early_stopping: false
+    internal_validation_split: false
+    device: cpu
+    num_threads: 1
+    Q05: "two Conv1d blocks with GELU and global average pooling"
+    Q06: "dilated Conv1d temporal convolution network"
+    Q07: "one-layer GRU"
+    Q08: "one-layer LSTM"
+    Q09: "InceptionTime-inspired, single small member; three blocks, 8 filters per branch, kernels 3/5/7"
+    Q10: "tiny Transformer encoder; one layer, d_model=16, nhead=2, feedforward=32, dropout=0"
+e4:
+  fixed_seed: 42
+  max_notebook_runtime_seconds: 3600
+  planned_model_target_input_fits: 24
+  model_ids: [Q05, Q06, Q07, Q08]
+  inputs: [D_matched, R_no_time, R_time]
+  targets: [zone_id, outside]
+  max_sequence_length: 32
+  train_validation_only: true
+  model_budget: "same Q05-Q08 architecture, seed, 20 epochs, batch size, learning rate and Train-only class weights for each E4 input"
+  matched_channels:
+    geometry: "same 17 named channels in every input"
+    masks: "joint valid, joint interpolated, geometry observed and padding mask in every input"
+    D_vs_R_no_time: "same 59-channel schema; D is Train-template DTW aligned, R_no_time is original-time order without elapsed/delta_t inputs"
+  R_time_channels:
+    - realtime_elapsed_seconds
+    - delta_t_seconds
+  preprocessor:
+    continuous_scaling: "Train-only median/IQR; missing geometry uses Train medians"
+    masks: unscaled_binary
+    validation_used_for_fit: false
+    test_values_parsed: false
+  neural_training_curve:
+    epoch_train_loss: save_every_epoch
+    plot: true
+e5:
+  fixed_seed: 42
+  max_notebook_runtime_seconds: 3600
+  model_ids: [Q06, Q07]
+  inputs: [R_no_time, R_time, K_no_time, K_time]
+  targets: [zone_id, outside]
+  planned_R_vs_K_model_target_input_fits: 16
+  max_sequence_length: 32
+  train_validation_only: true
+  model_budget: "same Q06/Q07 architecture, seed, 20 epochs, batch size, learning rate, class weights, cohort, and observed-time frames across R/K"
+  fixed_fit_budget:
+    epochs: 20
+    batch_size: 64
+    learning_rate: 0.001
+    optimizer: Adam
+    hidden_channels: 16
+    class_weights: train_inverse_frequency
+    device: cpu
+    num_threads: 1
+    internal_validation_split: false
+    validation_early_stopping: false
+  time_ablation:
+    with_time_inputs: [R_time, K_time]
+    without_time_inputs: [R_no_time, K_no_time]
+    channels: [elapsed_seconds, delta_t_seconds]
+  representations:
+    R: "17 original-time angle/distance geometry channels"
+    K: "24 prefix-rebuilt normalized A-style xy_raw coordinates in the exact R time frames"
+    shared_continuous: "source confidence by role joint; time channels only when enabled"
+    shared_masks: [joint_valid, joint_interpolated, source_observed, confidence_observed, padding]
+  preprocessor:
+    continuous_scaling: "Train frame median/IQR; missing continuous values use Train medians"
+    masks: unscaled_binary
+    validation_used_for_fit: false
+    test_values_parsed: false
+  Q11:
+    planned_K_model_target_fits: 2
+    input: K_time
+    architecture: "small masked spatial-temporal graph convolution; 16 hidden channels; 20 Train-only epochs"
+    node_order: [glove_shoulder, throw_shoulder, glove_elbow, throw_elbow, glove_wrist, throw_wrist, lead_hip, back_hip, lead_knee, back_knee, lead_ankle, back_ankle]
+    adjacency_edges:
+      - [glove_shoulder, glove_elbow]
+      - [glove_elbow, glove_wrist]
+      - [throw_shoulder, throw_elbow]
+      - [throw_elbow, throw_wrist]
+      - [glove_shoulder, throw_shoulder]
+      - [glove_shoulder, lead_hip]
+      - [throw_shoulder, back_hip]
+      - [lead_hip, back_hip]
+      - [lead_hip, lead_knee]
+      - [lead_knee, lead_ankle]
+      - [back_hip, back_knee]
+      - [back_knee, back_ankle]
+    adjacency_policy: "symmetric binary edges with self loops; use only valid neighbor nodes and mask after every spatial/temporal block"
+  total_planned_fits: 18
+  test_targets_parsed: false
+  validation_selection: false
+  neural_training_curve:
+    epoch_train_loss: save_every_epoch
+    plot: true
+e6:
+  selection_rules_path: configs/selection_rules.yaml
+  protocol_status: posthoc_operational_freeze_after_validation_inspection
+  test_values_parsed: false
+  expected_common_validation_pitches: 211
+  expected_common_validation_games: 10
+  required_comparison_ids: [P01, P02, P03, P04, P05, P06, P07]
+  game_cluster_bootstrap:
+    replicates: 10000
+    seed: 20261110
+    interval: percentile_95
+    resample_unit: game_pk
+    multiplicity_adjustment: none
+  qc_padding_diagnostics:
+    base_model: Q06
+    seed: 42
+    epochs: 20
+    targets: [zone_id, outside]
+    qc_only_channels: [confidence, joint_valid, joint_interpolated, source_observed, confidence_observed]
+    padding_only_channels: [valid_frame_indicator]
+    include_pose_coordinates: false
+    include_geometry: false
+    include_time: false
+    confidence_fit_scope: train_only
+  seed_stability:
+    candidate_source: existing E5 Validation macro-F1, ranked posthoc per target
+    candidate_models: [Q06, Q07]
+    candidate_inputs: [R_no_time, R_time, K_no_time, K_time]
+    seeds: [42, 20261108, 20261109]
+    extra_seed_fits_per_selected_target: 2
+    epochs: 20
+    batch_size: 64
+    learning_rate: 0.001
+    validation_early_stopping: false
+    internal_validation_split: false
+  final_candidate_tracks:
+    tabular: {stage: E2, model_ids: [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14], input: C+U+T_geometry}
+    matched_pairs:
+      D_vs_Dplus: {stage: E3, model_ids: [Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08, Q09, Q10], left: D, right: D+}
+      D_vs_R: {stage: E4, model_ids: [Q05, Q06, Q07, Q08], left: D_matched, right: R_time}
+      R_vs_K: {stage: E5, model_ids: [Q06, Q07], left: R_time, right: K_time}
+  primary_target: zone_id
+  secondary_target: outside
+  selection_uses_test: false
+  requires_independent_review_before_e7: true
+e7:
+  protocol_status: frozen_test_evaluation_once_after_independent_e6_lock_review
+  train_plus_validation_games: 53
+  train_plus_validation_fs_prefixes: 1223
+  test_games: 13
+  test_manifest_pitches: 333
+  test_fs_prefixes: 321
+  max_sequence_length: 32
+  game_cluster_bootstrap:
+    replicates: 10000
+    seed: 20261110
+    interval: percentile_95
+    resample_unit: game_pk
+  require_reviewed_lock_digest: true
+  require_prediction_artifact_before_test_labels: true
+  repeated_test_evaluation: forbidden

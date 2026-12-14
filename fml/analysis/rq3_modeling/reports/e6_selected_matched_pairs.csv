@@ -1,0 +1,7 @@
+target,comparison_id,stage,model_id,left_input,right_input,selection_score_mean_macro_f1
+zone_id,P05,E3,Q06,D,D+,0.08940137264149121
+zone_id,P06,E4,Q06,D_matched,R_time,0.059997987936436264
+zone_id,P07,E5,Q07,R_time,K_time,0.06582694125852535
+outside,P05,E3,Q08,D,D+,0.5321897747517059
+outside,P06,E4,Q08,D_matched,R_time,0.5243637977301117
+outside,P07,E5,Q06,R_time,K_time,0.46222852209257825

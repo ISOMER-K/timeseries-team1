@@ -1,0 +1,69 @@
+{
+ "locked_at_utc": "2026-12-08T03:16:21+00:00",
+ "plan_sha256": "dff0229e7929fea80ad403efa6cc61371e7a4bd7d2f1247b622c17b99d6f40eb",
+ "comp": "cueto_sl_si",
+ "C_raw": {
+  "B1": 0.001,
+  "P1": 1.0,
+  "P2": 10.0,
+  "P3": 0.01,
+  "P4": 0.01,
+  "P4+B1": 0.01
+ },
+ "C_norm": {
+  "B1": 0.001,
+  "P1": 1.0,
+  "P2": 3.1622776601683795,
+  "P3": 0.1,
+  "P4": 0.1,
+  "P4+B1": 0.01
+ },
+ "cv_auc": {
+  "raw|B1": 0.6820121772729933,
+  "raw|P1": 0.6698676056102436,
+  "raw|P2": 0.6849218429834318,
+  "raw|P3": 0.7392398961809418,
+  "raw|P4": 0.7388639563313177,
+  "raw|P4+B1": 0.7749966964128899,
+  "norm|B1": 0.6820121772729933,
+  "norm|P1": 0.6602036793875679,
+  "norm|P2": 0.6842622685746623,
+  "norm|P3": 0.7230458236804469,
+  "norm|P4": 0.7238541849618485,
+  "norm|P4+B1": 0.7635966166807452
+ },
+ "extra": {
+  "M7": {
+   "C": 1.0,
+   "cv_auc": 0.8105764132243847
+  },
+  "LGBM": {
+   "params": {
+    "num_leaves": 7,
+    "min_child_samples": 20,
+    "n_estimators": 300
+   },
+   "cv_auc": 0.8197839983719032
+  }
+ },
+ "phase_C": 31.622776601683793,
+ "phase_cv_auc": 0.5996552839272822,
+ "lgbm_fixed": {
+  "learning_rate": 0.03,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.5,
+  "class_weight": "balanced",
+  "random_state": 20261201,
+  "n_jobs": 4,
+  "verbose": -1,
+  "deterministic": true,
+  "force_col_wise": true
+ },
+ "n": {
+  "train": 245,
+  "val": 58,
+  "test": 50
+ },
+ "config_sha256": "b8a6fc4fa86f3563e1650cad6f698793751f9892132d0488489960150fd1a3d2"
+}

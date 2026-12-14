@@ -1,0 +1,59 @@
+# v11 (2026-12-08, 창민): v9 + 정상 범위를 ST–SL 재분할(v3) train 경기로 다시 계산. 단계 1·2 는 v9 결과 그대로 복사.
+# Yu Darvish FMPT v9 (FF + ST + SL, 2026-11-27) — v6 설정을 복사해 이름 · manifest · 분석 세트만 바꾼 새 파일.
+# 팀 결정 11/27: Darvish 는 FF vs ST(sweeper) 와 FF vs SL(slider) 둘 다. SL = 11/26 따로 추출한 데이터 (data/raw/keypoints_sl).
+# 단계 1 · 4 는 preprocessing/fmpt_locked_stages.py 로 실행 (v6 에서 고정한 기준 그대로 → FF · ST 결과는 v6 와 같아야 함).
+# 단계 2 · 3 은 투구별 처리라 run_pipeline.py --only 2 / --only 3 그대로.
+# Yu Darvish FMPT (FF vs ST, D-008: ST = slider class) — config_yu_darvish.yaml 을 복사해 이름 · 분석 세트만 바꾼 새 파일 (2026-11-25)
+# 기존 FML run(yu_darvish_v2)과 섞이지 않게 name 을 새로 둔다. 나머지 단계 설정은 v2 와 같다.
+# ⚠️ 실행 전 확인: manifest_ids.csv 의 pitch 열(= pitch_type_normalized)에 ST 가 'ST' 그대로 있는지.
+#    'SL' 등으로 바뀌어 있으면 아래 query 와 fmpt_feature_bank.py --types 를 그 값에 맞출 것.
+# v5 (2026-11-26 02:05, 사용자 결정 B12): v4 + 과거 FML test 15경기 코호트 제외 (팀 선례). 정상 범위는 train − 노출 경기(118)로 계산.
+# v4 (2026-11-26 새벽, 사용자 승인 B4): v3 + BR 정상 범위 최소 SD 3프레임(0.1 s). FS 규칙은 v3 와 같음 (B1 승인안 불합격).
+# v3 (2026-11-26): v2 + s4 구간 정상 범위를 Development(train) 경기로만 계산 (split Yu_Darvish_FF_ST_game_stratified_v2).
+# v2 (2026-11-25 저녁): game_pk 채운 manifest 사용 (statsapi 등판 기록 + 3중 검증, docs/gamepk_matching_20261125_ko.md). 전 시즌 단일 세트.
+dataset:
+  name: yu_darvish_fmpt_v11
+  raw_dir: data/raw
+  manifest: data/raw/manifest_ids_ffstsl_v9.csv
+  manifest_columns:
+    video_id: video_id
+    pitch_uid: pitch_uid
+    file: keypoint_file
+    pitcher_id: pitcher
+    pitch_type: pitch
+    game_id: game_id
+    date: date
+    season: season
+    fps: fps
+    image_width: width
+    image_height: height
+  file_format: npz
+  keypoint_format: coco17
+
+stage1:
+  manifest_exclude:
+    pose_quality_status: [low_throwing_arm_confidence]
+  reference_filter: null
+  analysis_sets:
+    - {name: main_FF_ST_SL_all, query: "pitch_type in ['FF', 'ST', 'SL']"}   # v9: SL 추가   # 사용자 결정 11/25: 전 시즌 하나로 (모두 30fps 로 맞춤)
+
+stage2:
+  target_fps: 30
+
+stage4:
+  range_min_sd_sec: 0.1            # B4: 프레임 단위(33 ms) 때문에 MAD 가 1프레임으로 뭉개짐 → 최소 3프레임
+  # B1 (FS 규칙 수정) 승인안은 FS 미검출이 431 → 2,240 으로 늘어 불합격 → 반영 안 함 (FS 규칙은 v3 와 같음).
+  #   불합격 run: dummy/run_v4_rejected_B1_persistence, 대안 검증: docs/fmpt_fs_rule_B1_check_20261126_ko.md
+  range_fit_games_file: data/split_check/stratified_v3_minus_fmltest/development_games.csv   # v11 (2026-12-08): ST–SL 재분할 v3 train − FML = 119경기 (v6 고정 범위 대신 다시 계산)
+  fmpt_rescue_br_fail: true     # pipeline_fmpt/s4_events.py 만 읽음 (BR* 범위 밖 · PKH→FS 정상 투구 살림, rescued_br_fail 표시)
+
+stage3:
+  affine_method: none
+  L_fallback: pkh_self        # B7 (11/26): 투구별 고정 scale
+
+# FMPT 는 단계 1 2 4 3 만 필요: python preprocessing/run_pipeline.py config_yu_darvish_fmpt.yaml --only 1 2 4 3
+stage7:
+  member_query: "analysis_set == 'main_FF_ST_SL_all'"   # s7(DBA)은 FMPT 입력에 쓰지 않음. 파이프라인이 돌아가게만 둠
+
+stage8:
+  native_events_run: null

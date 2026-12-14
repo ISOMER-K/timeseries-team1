@@ -1,0 +1,11 @@
+player,audit_item,count
+Gerrit Cole,raw_candidate_pitches,6131
+Gerrit Cole,excluded_not_original_high_fps_decimate_2,1383
+Gerrit Cole,excluded_game_with_previously_accessed_test_labels,905
+Gerrit Cole,passed_identity_and_event_filters,2467
+Gerrit Cole,excluded_event_not_ordered_valid,408
+Gerrit Cole,excluded_by_existing_preprocess_selection,962
+Gerrit Cole,excluded_prefix_length_outside_5_32,4
+Gerrit Cole,excluded_statcast_identity_no_exact_match,2
+Gerrit Cole,excluded_geometry_frame_without_observations,0
+Gerrit Cole,eligible_after_geometry_quality_gate,2467

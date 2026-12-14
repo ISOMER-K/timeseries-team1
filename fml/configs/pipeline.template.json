@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "cohort": {
+    "player_id": null,
+    "player_name": null,
+    "seasons": null,
+    "pitch_types": null
+  },
+  "preprocessing": {
+    "target_fps": null,
+    "settings": {}
+  },
+  "feature_bank": {},
+  "split": {
+    "train": null,
+    "validation": null,
+    "test": null,
+    "seed": null
+  },
+  "rq1": {},
+  "rq2": {},
+  "rq3": {},
+  "evaluation": {
+    "enabled": false,
+    "protocol_frozen": false,
+    "selection_frozen": false,
+    "authorization_record": null
+  },
+  "adapters": {
+    "preprocessing": null,
+    "feature_bank": null,
+    "rq1": null,
+    "rq2": null,
+    "rq3_selection": null,
+    "rq3_test_evaluation": null
+  },
+  "reporting": {}
+}

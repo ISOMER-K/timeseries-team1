@@ -1,0 +1,7 @@
+{
+  "reviewed_lock_sha256": "ada3e51c798e1977eb0fafc9dd33d36481e75f3ee98a0cc19a8bc838c70b7a1a",
+  "reviewer_note": "root-independent-review-E6-lock-2026-11-10",
+  "stage": "E7",
+  "test_predictions_before_target_access": 0,
+  "test_targets_read": false
+}

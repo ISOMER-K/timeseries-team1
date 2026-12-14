@@ -1,0 +1,2 @@
+player,pitch_uid,game_pk,split,empty_geometry_frame_indices,rule,target_accessed
+Darvish,pitch-66c5ef37cff27f199b02cd607435211c48fb131ab7596c77985b9255bbe2878c,565146,train,16,exclude the whole pitch from every model if any PKH-FS frame has zero finite geometry channels,False

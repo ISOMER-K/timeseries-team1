@@ -1,0 +1,21 @@
+{
+  "version": "pitcher_selector_v2",
+  "weight_position": 0.4,
+  "weight_temporal": 0.4,
+  "weight_pose": 0.2,
+  "mound_roi_normalized": [
+    0.05,
+    0.62,
+    0.65,
+    1.0
+  ],
+  "auto_select_threshold": 0.7,
+  "score_margin": 0.15,
+  "ambiguous_threshold": 0.55,
+  "pose_consistency_minimum": 0.55,
+  "association_max_gap_frames": 2,
+  "association_max_center_heights": 1.5,
+  "segment_min_confidence": 0.35,
+  "joint_confidence_threshold": 0.3,
+  "detector_minimum_confidence": 0.1
+}

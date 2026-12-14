@@ -1,23 +1,29 @@
-# 자료 관리
+# 외부 입력 자료
 
-## extracted: 받은 추출 결과
+최종 영상·pose 배열·전처리 전달본·checkpoint는 외부 자료로 관리합니다. 팀원이 제공한 입력 버전과 최종 경기 분할을 사용해야 하며, 저장소의 예전 Cole 예시 자료를 FMPT 최종 입력으로 대체하지 않습니다.
 
-`extracted/<자료명_버전>/`에 영상에서 추출한 관절 좌표·신뢰도·시간·품질 정보를 보관합니다.
-manifest와 NPZ의 상대 경로가 유지되도록 받은 폴더 전체를 옮깁니다.
-파일을 골라 합치거나 같은 이름의 새 버전을 덮어쓰지 않습니다.
+RQ1/RQ2는 원본 전달 ZIP을 인자로 읽습니다. 파일명과 명령은 [`fmpt/analysis/README.md`](../fmpt/analysis/README.md)에 있습니다.
 
-현재 `picklebot_pose_dataset_compact`는 투수 4명 각 25개, 총 100개의 추출 NPZ와 메타정보입니다.
-기존 `times/picklebot_pose_dataset_compact`에서 내용 변경 없이 이동했습니다.
+RQ3 데이터 로더는 다음 구조를 기대합니다. 기본값은 이 `data/` 폴더이며, 다른 위치를 사용하면 `FMPT_DATA_ROOT`를 그 부모 폴더로 지정합니다.
 
-## preprocessed: 전처리 완료 결과
+```text
+<FMPT_DATA_ROOT>/
+├─ extracted/darvish_v9/data/delivery/yu_darvish_fmpt_v9_final/
+│  ├─ ff_vs_st/
+│  └─ ff_vs_sl/
+└─ work/
+   ├─ darvish_v11_st_vs_sl/data/
+   │  ├─ delivery/yu_darvish_fmpt_v11_st_vs_sl/
+   │  └─ raw/meta_v2/statsapi/darvish_statsapi_pitch_feed.csv
+   └─ cueto_v3/data/
+      ├─ delivery/johnny_cueto_fmpt_v3_ff_vs_sl/
+      ├─ delivery/johnny_cueto_fmpt_v3_ff_vs_si/
+      ├─ delivery/johnny_cueto_fmpt_v3_sl_vs_si/
+      └─ raw_cueto/meta/cueto_statsapi_pitch_feed.csv
+```
 
-`preprocessed/<자료명_버전>/`에 좌표 정제·이벤트·정규화·시간 정렬 결과를 보관합니다.
-압축 NPZ, `tables/`, 전처리 점검용 `figures/`, `dtw/` 등이 해당합니다.
-전처리 코드·설정·테스트는 프로젝트 최상위의 `preprocess/`에 있으므로 자료마다 복사하지 않습니다.
+각 delivery의 `pitch_table.csv`, `features/`, `contract/matrices/`, `contract/matrices_A8_pkh_fs/`와 원본 representation manifest를 유지합니다. 모델링의 추가 진단은 원본 shape·variant 배열 등 더 많은 입력을 사용할 수 있습니다. `python -m fmpt check --require-data`는 주요 모델 입력의 파일 존재를 확인하며 모든 보조 실험의 schema·수치 검증을 대신하지 않습니다.
 
-현재 `GerritCole_30fps_v1`은 이전에 받은 Cole 전처리 완료본입니다.
-**현재 extracted의 100개를 새로 처리해 만든 결과가 아닙니다.** 이름의 v1은 이번 정리의 보관 구분입니다.
-같은 선수가 포함돼도 입력 표본·버전·처리 조건의 대응을 확인한 후 연결해야 합니다.
+전처리는 `fmpt/preprocessing/config_*.yaml`과 `fmpt/env/`의 경로를 따릅니다. 최종 재분할 snapshot은 자체 폴더의 기존 `data/` 구조를 따릅니다. 입력의 차이는 [재현 안내](../docs/reproduction.md)에 정리했습니다.
 
-전처리 점검 그림은 해당 자료의 `figures/`, 분석 그림은 프로젝트 `analysis/<결과명>/figures/`에 저장합니다.
-과거 로그·해시 메타정보의 경로는 당시 기록으로 보존했습니다.
+기존 main의 추출 예시·Cole 완료본은 해당 원본 commit과 팀원 브랜치의 Git history에 남아 있습니다. 통합본의 현재 파일 목록에서는 제외했으며, 원본 kdh checkout의 로컬 자료는 변경하지 않았습니다.

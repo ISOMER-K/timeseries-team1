@@ -1,0 +1,125 @@
+{
+ "locked_at_utc": "2026-12-01T11:28:12+00:00",
+ "bank": "A8",
+ "rungs": [
+  "B0",
+  "B1",
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P4+B1"
+ ],
+ "rung_matrix": {
+  "P1": "M1",
+  "P2": "M2",
+  "P3": "M4",
+  "P4": "M5",
+  "B1": [
+   "balls",
+   "strikes",
+   "inning_num",
+   "inning_top",
+   "batter_R",
+   "outs_pre",
+   "on_1b_pre",
+   "on_2b_pre",
+   "on_3b_pre",
+   "score_diff_pitcher_team"
+  ],
+  "P4+B1": "M5+B1"
+ },
+ "C": {
+  "ff_st|B1": 0.001,
+  "ff_st|P1": 0.3162277660168379,
+  "ff_st|P2": 10.0,
+  "ff_st|P3": 0.1,
+  "ff_st|P4": 0.1,
+  "ff_st|P4+B1": 0.1,
+  "ff_sl|B1": 31.622776601683793,
+  "ff_sl|P1": 0.001,
+  "ff_sl|P2": 100.0,
+  "ff_sl|P3": 0.1,
+  "ff_sl|P4": 0.1,
+  "ff_sl|P4+B1": 0.0316227766016837
+ },
+ "phase_curve_C": {
+  "ff_st": 10.0,
+  "ff_sl": 0.1
+ },
+ "comparisons": {
+  "ff_st": {
+   "folder": "ff_vs_st",
+   "subset": "include_main"
+  },
+  "ff_sl": {
+   "folder": "ff_vs_sl",
+   "subset": "include_main_same_season"
+  }
+ },
+ "model": "SimpleImputer(median) -> StandardScaler -> LogisticRegression(L2, class_weight=balanced)",
+ "final_fit": "train+validation games; C from V1 (train-only CV)",
+ "metrics": [
+  "roc_auc (primary)",
+  "balanced_accuracy",
+  "f1_macro@0.5",
+  "logloss"
+ ],
+ "pairs": [
+  [
+   "B1",
+   "B0"
+  ],
+  [
+   "P1",
+   "B1"
+  ],
+  [
+   "P2",
+   "P1"
+  ],
+  [
+   "P3",
+   "P2"
+  ],
+  [
+   "P4",
+   "P3"
+  ],
+  [
+   "P4+B1",
+   "P4"
+  ],
+  [
+   "P2",
+   "B1"
+  ],
+  [
+   "P4",
+   "B1"
+  ]
+ ],
+ "bootstrap": {
+  "unit": "game",
+  "n": 2000,
+  "seed": 20261201
+ },
+ "phase_curve": "per-phase C9 9-feature LR (C9 shape regardless of bank), C = C9 P1 C, fit train+val, eval test",
+ "data_sha256": {
+  "ff_st/matrices_A8_pkh_fs/X_M1.npy": "697bc8417970c3e3fd5e726b79029da357ea7033bc9360321f55848b102f2c8d",
+  "ff_st/matrices_A8_pkh_fs/X_M2.npy": "26a980e0924ddd359bce55d98cb228dece611f04873004dc72b23fb6430d2d0e",
+  "ff_st/matrices_A8_pkh_fs/X_M4.npy": "70ee79364edfd7abbab038de35057cc3353cd100eab8f5da43c11715d569b135",
+  "ff_st/matrices_A8_pkh_fs/X_M5.npy": "1b87d49e10436342ac3b7456d7c5d0dac0813dfdf0120da945bfdf437a61e740",
+  "ff_sl/matrices_A8_pkh_fs/X_M1.npy": "683f6df6074189eaf8fa30ee07fee853190b31beca9f150c7ac6fb760889a506",
+  "ff_sl/matrices_A8_pkh_fs/X_M2.npy": "c8a7b03cc9cad963a2a17b86aa549cbf9c29b2fdb077aa3928a60aea5e7b6159",
+  "ff_sl/matrices_A8_pkh_fs/X_M4.npy": "086183ac16e664ecf2978d709c886fe0cd717a5e9cfeef66cd9c3b18d3031b4e",
+  "ff_sl/matrices_A8_pkh_fs/X_M5.npy": "ed36c9ae49b2347d11f28d940a02ba57417ddd141aec653659681c0f943f2515",
+  "ff_st/matrices_A8_pkh_fs/uid_order.csv": "58b82fed60537ee7c2584545d593a62307e5f520e837302ee378d61cadfdff9b",
+  "ff_sl/matrices_A8_pkh_fs/uid_order.csv": "18dd99a577b1fd83cc8721d40f549662d74f1a585d58641bbab33f3af487ece8",
+  "ff_st/../features/pitch_context_M0b_full.csv": "9908f38ec8dbf798a81a8173bd4e6a6f24183ef471cc4a589362f187aa1f7a09",
+  "ff_st/../features/fmpt_c9_shape.npz": "b752d8b7dd5656fa22cfa0bffa235644401b03cf6400711bb30d403c12544f93",
+  "ff_sl/../features/pitch_context_M0b_full.csv": "86894cb2f6283411217931ef7c4e5eff1cd1150dee62dd633dd18088c72acfac",
+  "ff_sl/../features/fmpt_c9_shape.npz": "4a32f2a8cad6830537c1912d72d2668128957fe57c89499c344d9b22179eb7bb"
+ },
+ "config_sha256": "5c8373532e76e006988cca3134286037332c94ac9af248f11241d31463a4d8b5"
+}

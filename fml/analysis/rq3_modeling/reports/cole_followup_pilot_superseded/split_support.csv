@@ -1,0 +1,4 @@
+split,pitches,games,seasons,player
+train,2158,114,2018;2019;2020;2021;2022;2023,Gerrit Cole
+validation,493,25,2018;2019;2020;2021;2022;2023,Gerrit Cole
+test,634,31,2018;2019;2020;2021;2022;2023,Gerrit Cole

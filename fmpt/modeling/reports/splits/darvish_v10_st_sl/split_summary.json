@@ -1,0 +1,63 @@
+{
+ "name": "darvish_v10_st_sl",
+ "criteria_sha256": "e614066de2fa685c92c8eca04745744179822351dee912d1077335f16c6c518a",
+ "input_table": "data/extracted/darvish_v9_stsl/다르빗슈/fmpt_darvish_v10_st_vs_sl/data/delivery/yu_darvish_fmpt_v10_st_vs_sl/pitch_table.csv",
+ "input_sha256": "6d4101b6afe70e2827c778652c490eaf56657ab6aa2331fef0805cf10d997ac4",
+ "masks": [
+  "include_main_same_season"
+ ],
+ "classes": [
+  "ST",
+  "SL"
+ ],
+ "seed": 20261208,
+ "candidates": 10000,
+ "best_score": 19.363897675693828,
+ "eligible_games": 107,
+ "holdout_games_each": 16,
+ "quotas_by_season": {
+  "2019": 4,
+  "2020": 1,
+  "2021": 4,
+  "2022": 4,
+  "2023": 3
+ },
+ "games_by_split": {
+  "train": 75,
+  "validation": 16,
+  "test": 16
+ },
+ "games_moved_from_old": 45,
+ "pitches_new": {
+  "include_main_same_season": {
+   "train": {
+    "ST": 197,
+    "SL": 325
+   },
+   "validation": {
+    "ST": 40,
+    "SL": 61
+   },
+   "test": {
+    "ST": 43,
+    "SL": 62
+   }
+  }
+ },
+ "pitches_old": {
+  "include_main_same_season": {
+   "train": {
+    "ST": 178,
+    "SL": 307
+   },
+   "validation": {
+    "ST": 48,
+    "SL": 82
+   },
+   "test": {
+    "ST": 54,
+    "SL": 59
+   }
+  }
+ }
+}

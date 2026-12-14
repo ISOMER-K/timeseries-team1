@@ -1,0 +1,73 @@
+{
+  "amendment_kind": "E6_B2_CONTEXT_SCHEMA_CONTRACT_CORRECTION",
+  "available_context_features": [
+    "balls",
+    "strikes",
+    "outs_when_up",
+    "inning",
+    "stand",
+    "p_throws",
+    "inning_topbot"
+  ],
+  "corrected_b2_fit_hashes": [
+    {
+      "fit_config_hash": "2e8575fb3b34a3abeea08a6d4e62588281a4f648572698a6e1275b9e01227d5f",
+      "input_code": "C",
+      "model_id": "B2",
+      "stage": "E1",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "e20b46e331e939445ce5a861cc264d845944b09de650112737c9d316393fe6d5",
+      "input_code": "C",
+      "model_id": "B2",
+      "stage": "E1",
+      "target": "outside"
+    }
+  ],
+  "corrected_frozen_candidates_sha256": "4b8efa9f40c03409627ce283e203e802af9a82b732236ffddc1369cb5660ba6f",
+  "e1_schema_source": "reports/e1_summary.json",
+  "e1_summary_sha256": "5907dfafb65dc572f171a7e913a3c932663db4e52f8c0c3f6518da5248aae99d",
+  "fit_attempts_incremented": false,
+  "fit_reruns": 0,
+  "only_candidate_fields_changed": [
+    "fit_config_hash"
+  ],
+  "original_reviewed_lock_sha256": "1544261ce4e98ef998954591af34e4aa61a5a1fe01d2b48c9f27169b2895536d",
+  "prior_b2_fit_hashes": [
+    {
+      "fit_config_hash": "5f64fa8be05e32d7d73c2c0f470aec00b099f3378b99aaecbb787370fc87f968",
+      "input_code": "C",
+      "model_id": "B2",
+      "stage": "E1",
+      "target": "zone_id"
+    },
+    {
+      "fit_config_hash": "d377c6e3a7214c331f0efdbc051d06819829d1b3651c9cd2b84e2e79c847d079",
+      "input_code": "C",
+      "model_id": "B2",
+      "stage": "E1",
+      "target": "outside"
+    }
+  ],
+  "prior_frozen_candidates_path": "reports/e6_e7_frozen_candidates_pre_b2_context_contract.csv",
+  "prior_frozen_candidates_sha256": "e133bc5e263bbba87554c1069b4f412cec66ba2f1334ec745b5ab7421d83ed5f",
+  "reason": "The original outcome-independent B2 contract listed the full allowlist although E1 used only the fields present in the approved Train/Validation labels schema. Correct only the two B2 fit_config_hash values to use the locked E1 available/missing context schema.",
+  "selected_conditions_changed": false,
+  "source_lock_sha256": "533de2d06a58dddd340f1a363beab822a2ddf11adb4427c12f1edd8bda26ecad",
+  "source_selection_lock_file_sha256": "73b9a4c9d720ee472675ebdf84de413b708ac5a702fa14b86e5bb0b4ca89064c",
+  "source_selection_lock_path": "reports/selection_lock_pre_b2_context_contract.json",
+  "test_metrics": 0,
+  "test_predictions": 0,
+  "test_rows_or_targets_accessed": false,
+  "unavailable_context_features": [
+    "on_1b",
+    "on_2b",
+    "on_3b",
+    "home_score",
+    "away_score",
+    "bat_score",
+    "fld_score"
+  ],
+  "validation_predictions_or_metrics_changed": false
+}

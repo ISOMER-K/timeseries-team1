@@ -1,0 +1,159 @@
+{
+  "attempts": {
+    "B0": 4,
+    "B1": 4,
+    "B2": 6,
+    "B3": 2
+  },
+  "available_context_features": [
+    "balls",
+    "strikes",
+    "outs_when_up",
+    "inning",
+    "stand",
+    "p_throws",
+    "inning_topbot"
+  ],
+  "completed_model_target_input_fits": 16,
+  "config": {
+    "binary_labels": [
+      0,
+      1
+    ],
+    "context_features": [
+      "balls",
+      "strikes",
+      "outs_when_up",
+      "inning",
+      "stand",
+      "p_throws",
+      "inning_topbot"
+    ],
+    "logistic": {
+      "l2": 0.001,
+      "max_iter": 3000,
+      "tolerance": 1e-06
+    },
+    "missing_context_features": [
+      "on_1b",
+      "on_2b",
+      "on_3b",
+      "home_score",
+      "away_score",
+      "bat_score",
+      "fld_score"
+    ],
+    "stage": "E1",
+    "test_predictions_allowed": false,
+    "zone_labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "config_hash": "427e78a861682796c4689c911c993addaa8be9567be6595fe301eb3a4c8983de",
+  "duration_rows": 1223,
+  "event_rows_found": 1289,
+  "failures": [],
+  "interpretation": "E1 validation is exploratory and descriptive. C vs C+duration uses the same detected-FS cohort; duration is a retrospective event-interval predictor, not an online prediction feature.",
+  "metric_rows": 32,
+  "missing_context_features": [
+    "on_1b",
+    "on_2b",
+    "on_3b",
+    "home_score",
+    "away_score",
+    "bat_score",
+    "fld_score"
+  ],
+  "models": [
+    {
+      "attempt_count": 4,
+      "implementation_status": "IMPLEMENTED",
+      "model_id": "B0",
+      "result_count": 8,
+      "status": "DONE",
+      "status_reason": "E1 implemented and evaluated on Train/Validation only; 4 model-target-input fits attempted; 4 completed."
+    },
+    {
+      "attempt_count": 4,
+      "implementation_status": "IMPLEMENTED",
+      "model_id": "B1",
+      "result_count": 8,
+      "status": "DONE",
+      "status_reason": "E1 implemented and evaluated on Train/Validation only; 4 model-target-input fits attempted; 4 completed."
+    },
+    {
+      "attempt_count": 6,
+      "implementation_status": "IMPLEMENTED",
+      "model_id": "B2",
+      "result_count": 12,
+      "status": "DONE",
+      "status_reason": "E1 implemented and evaluated on Train/Validation only; 6 model-target-input fits attempted; 6 completed."
+    },
+    {
+      "attempt_count": 2,
+      "implementation_status": "IMPLEMENTED",
+      "model_id": "B3",
+      "result_count": 4,
+      "status": "DONE",
+      "status_reason": "E1 implemented and evaluated on Train/Validation only; 2 model-target-input fits attempted; 2 completed."
+    }
+  ],
+  "numpy": "2.5.4",
+  "paired_comparisons": 2,
+  "recorded_at_utc": "2026-11-09T23:18:59.177893+00:00",
+  "registry_coverage": {
+    "attempt_count": 16,
+    "blocked_count": 25,
+    "model_count": 29
+  },
+  "runner_python": "3.12.13",
+  "solver_validation": {
+    "absolute_objective_difference": 0.0,
+    "independent_solver": {
+      "gradient_norm": 1.145057489147022e-09,
+      "iterations": 15,
+      "name": "SciPy L-BFGS-B",
+      "success": true,
+      "version": "1.18.1"
+    },
+    "l2": 0.03,
+    "max_absolute_probability_difference": 1.6123991586347586e-09,
+    "n_classes": 3,
+    "n_features": 3,
+    "n_rows": 41,
+    "numpy_solver": {
+      "converged": true,
+      "gradient_norm": 3.1025231835001194e-17,
+      "iterations": 5,
+      "name": "reference-class damped Newton"
+    },
+    "python": "3.12.13",
+    "seed": 20261110,
+    "status": "PASSED",
+    "validation_type": "SYNTHETIC — NOT SCIENTIFIC RESULTS"
+  },
+  "solver_warnings": [],
+  "stage": "E1",
+  "status": "PASSED",
+  "synthetic": false,
+  "test_metrics": 0,
+  "test_predictions": 0,
+  "test_target_values_parsed": 0,
+  "train_fs_eligible_rows": 1012,
+  "train_rows": 1040,
+  "validation_fs_eligible_rows": 211,
+  "validation_rows": 249,
+  "validation_score_rows": 16
+}

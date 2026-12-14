@@ -1,0 +1,50 @@
+{
+  "batch_size": 64,
+  "completed_at_utc": "2026-11-10T03:12:03.541293+00:00",
+  "created_at_utc": "2026-11-10T03:09:08.030506+00:00",
+  "default_config_sha256": "b8965b60de05b9de088ac8c991b504f6f1226096a2b9a5a3d7704040a75889e5",
+  "e3_pipeline_sha256": "ec966a527a6b1843622133334525253b2f9f3225ed4fde72be74ba8002360711",
+  "epochs": 20,
+  "final_artifact_sha256": {
+    "e4_confusion_matrices.csv": "b078782e0c54482145247cf995fa0f5e9434df5682db3bb9d8e869e20c5102c1",
+    "e4_fit_log.csv": "21d02d5fc51fc219553cbc63062c53e67d1c7fb8317e3faa900e4e7332a40cd4",
+    "e4_game_metrics.csv": "b5b6900ed41fce6beca17d7001dd6f339305b1c8d318a01a4d2574a7ad293cac",
+    "e4_metrics.csv": "1cde2a5fa29ba348e96a304f6f632e66edbaaf7f865983aed9b5c85e2174cb67",
+    "e4_paired_comparisons.csv": "0da76d7f86043f0b6e8d8e88d189e199e036a614c838475c44b2a968a5803e73",
+    "e4_per_class_metrics.csv": "366f7877c014cae225c08694b8d945ac785c1cd57d0f58df1c865d4596d5db4c",
+    "e4_predictions_validation.csv": "8d40a933789a8a1097942a6a1fd24aeaa0004262b4846ffbe7be3b934e66afd0",
+    "e4_training_loss.csv": "5e3a98774148a66206ec9b116bee2d1da3c84c9176bd7371c577e7827b034e7c"
+  },
+  "final_fit_count": 12,
+  "fit_count": 12,
+  "fixed_seed": 42,
+  "input_count": 3,
+  "learning_rate": 0.001,
+  "models": [
+    "Q05",
+    "Q06"
+  ],
+  "prior_e4_summary_sha256": "210bb56e73a860579ae7107cdcff6eedb5115a166c0d5d36c86988960243e201",
+  "prior_q07_q08_artifact_sha256": {
+    "e4_confusion_matrices.csv": "064f95e2e0a60769dfdf273f363f248ff93ebb4760f0e11eb6f0c11c1e549374",
+    "e4_fit_log.csv": "2b8dcc602daaf985c9bd5d1bd5bd4ff2a4f4d0e2cb45b973ed8ce9f3f1e42041",
+    "e4_game_metrics.csv": "ca6ee8d59813612f17b1b81480f459dc10acb04cc05eed26c018022b3bde5ff5",
+    "e4_metrics.csv": "7529e7fe13ce27e8351207977e8291fc5204abc06f0197537a5a17c9f85e090b",
+    "e4_paired_comparisons.csv": "dc48a03b4bb35af910610dcafb035197ba4917b2e1fe7532f8342468728f49a1",
+    "e4_per_class_metrics.csv": "6d2d4fe61be4207f1274053b77e5996f3007eb9dea6634f8d82983459b7033a5",
+    "e4_predictions_validation.csv": "979b8bdb729aff923d24b1c3d3ca0de1b5f253f338ad5deb3a20789ad6876e48",
+    "e4_training_loss.csv": "3f5faf051ff3c7d651cf7418d4b946ab9be09f7eac70d23534d0e88c686420df"
+  },
+  "reason": "Q05/Q06 padded intermediate activations could affect valid frames through subsequent convolution.",
+  "retained_models": [
+    "Q07",
+    "Q08"
+  ],
+  "stage": "E4_PADDING_REPLAY",
+  "status": "COMPLETED",
+  "target_count": 2,
+  "test_metrics_or_predictions": 0,
+  "test_targets_parsed": 0,
+  "train_validation_only": true,
+  "validation_used_for_fit_or_selection": false
+}

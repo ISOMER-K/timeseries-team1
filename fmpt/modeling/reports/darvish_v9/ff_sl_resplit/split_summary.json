@@ -1,0 +1,37 @@
+{
+ "plan_sha256": "37b1fbb150dbfe45b443afac4018a7090a3ff273b62c17ba3a1178f964bf8f41",
+ "seed": 20261201,
+ "candidates": 10000,
+ "best_score": 17.700559756968186,
+ "eligible_games": 109,
+ "holdout_games_each": 16,
+ "quotas_by_season": {
+  "2019": 3,
+  "2020": 2,
+  "2021": 4,
+  "2022": 4,
+  "2023": 3
+ },
+ "uid_order_sha256": "18dd99a577b1fd83cc8721d40f549662d74f1a585d58641bbab33f3af487ece8",
+ "by_split": {
+  "train": {
+   "games": 77,
+   "FF": 294,
+   "SL": 319,
+   "games_both_classes": 67
+  },
+  "validation": {
+   "games": 16,
+   "FF": 57,
+   "SL": 67,
+   "games_both_classes": 14
+  },
+  "test": {
+   "games": 16,
+   "FF": 58,
+   "SL": 62,
+   "games_both_classes": 14
+  }
+ },
+ "games_moved_from_v2": 52
+}

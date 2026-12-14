@@ -1,0 +1,2 @@
+pitch_uid,video_id,play_id,video_asset_id,game_pk,game_date,season,fps_class,pitch_type_raw,pitch_class,bank_included,bank_status,split
+pitch-9d67f717b09708a2c3088e3be6315770ac84517e8fbe79ccb141e79895772496,play-bf41fc8a-9c50-483e-a8f5-5c850b7f21e6,bf41fc8a-9c50-483e-a8f5-5c850b7f21e6,video-7605df1ef165020e3efe30f8cb3b944fe67122fa387ff4fe29e7d2db5852f768,529792,2018-04-27,2018,60fps,FF,FF,False,s1_drop:no_motion,unassigned_no_bank_pitch

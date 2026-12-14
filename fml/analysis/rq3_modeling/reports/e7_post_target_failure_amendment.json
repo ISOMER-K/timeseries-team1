@@ -1,0 +1,105 @@
+{
+  "amendment_correction_reason": "Clarified source target columns read versus derived target fields; no Test artifact was reopened or changed.",
+  "amendment_kind": "E7_POSTTARGET_PAIR_ASSEMBLY_FAILURE",
+  "amendment_status": "FINAL_ATTEMPT_CONSUMED; no rescoring permitted",
+  "attempt": 4,
+  "authorization_hashes": {
+    "original": "f867c59829476eaf8f5bb0846a0738de37b20712f22b45a9510ef4c80c0dd99f",
+    "retry2_attempt3": "5440e3b9e185a7fa10531b35d76a66e0dbe5c8c3b43e839ca1731a5e7afc3230",
+    "retry3_attempt4": "77ef8b316f1cc98f6332c0f5ee332d9b3441154edb3f1c3676a1899168d644fd"
+  },
+  "candidate_metric_objects_computed_in_memory": 22,
+  "candidate_metric_values_persisted_or_exposed": false,
+  "code_correction_after_target_access": {
+    "description": "Pair assembly now resolves each comparison/target from locked matched_pair_winners, then selects exact model/stage/input/target rows. Frozen candidates, selection, hyperparameters, and E6 lock were not changed. The correction was tested only with synthetic fixtures and was not run on Test data.",
+    "files": {
+      "scripts/run_e7_test.py": {
+        "post_access_sha256": "164e3dd9c7d90cb2987741f5c8c67f30b1c7b292097dab7651279eb528c5f192",
+        "pre_attempt_sha256": "1721fdefb9a8191bb9a29b8da18e2c45b3b1353bcb9414015a1e0869eec93bf7"
+      },
+      "src/e7_pipeline.py": {
+        "post_access_sha256": "da7278b2542f91384455bdf6c4a97aa1caf1de299843f6d8b68b6b1b28d9d1cd",
+        "pre_attempt_sha256": "069b2af5fdf5f505ab9cfcf75fad6e7007d6f04b068a1ecd7c541e4e3277ce67"
+      },
+      "tests/test_e7_pipeline.py": {
+        "post_access_sha256": "9d99767490a21d3be09bab0a717ee57ddd7e0f9e5fe7b0457c884066615176be",
+        "pre_attempt_sha256": "2736d909ef52341983547b0e04e45ec5b38f7cf29116d5c388ed8a1dfa2bd4b3"
+      }
+    },
+    "full_test_suite": "119 passed",
+    "synthetic_regression_test": "test_e7_pair_assembler_uses_frozen_winner_when_other_dplus_precedes_it"
+  },
+  "dependency_abort_amendment_sha256": "947b1364418c4b4b5d0a8af38ab5b4e98a3dcc8f5f3d0474338289da98b0314d",
+  "derived_test_target_fields": [
+    "zone_id",
+    "outside"
+  ],
+  "failure": {
+    "ambiguous_candidate_order": [
+      "Q04/D+",
+      "Q06/D",
+      "Q06/D+"
+    ],
+    "cause": "The pair assembler selected the first D+ row (Q04) rather than looking up the Q06 model frozen as the P05 zone_id winner; it then rejected Q04/D+ versus Q06/D.",
+    "comparison_id": "P05",
+    "exception_type": "ValueError",
+    "frozen_pair_winner_model_id": "Q06",
+    "message": "E7 frozen pair P05/zone_id is incomplete or unmatched",
+    "metrics_tables_written_before_failure": false,
+    "stage": "E3",
+    "target": "zone_id"
+  },
+  "frozen_candidates_sha256": "4b8efa9f40c03409627ce283e203e802af9a82b732236ffddc1369cb5660ba6f",
+  "outside_source_column_read": false,
+  "persisted_outputs": {
+    "confusion_matrices_csv": false,
+    "metrics_csv": false,
+    "paired_comparisons_csv": false,
+    "per_class_metrics_csv": false,
+    "refit_log_csv": false,
+    "summary_json": false,
+    "test_input_audit_csv": false,
+    "test_prediction_rows": 7110,
+    "test_predictions": true
+  },
+  "prediction_artifact_has_truth_column": false,
+  "prediction_artifact_path": "outputs/e7_test_predictions.csv",
+  "prediction_artifact_sha256": "312338106d64fbed5bb4f1dac5e8b33f6210404312ba767459bedcd9bec8d995",
+  "prediction_conditions": 22,
+  "prediction_rows": 7110,
+  "preflight_report_sha256": "c1719c228be6f3b605c77b074a3c0bb0321a7348708d198e8d3c723ea84edecb",
+  "preflight_status": "PASSED",
+  "preflight_test_count": 118,
+  "prior_amendment_version_path": "reports/e7_post_target_failure_amendment_pre_target_field_correction.json",
+  "prior_amendment_version_sha256": "ef143ec84a630191fcf4d01abbb7596f39fd310a686f8dc82644c4058b4f75c8",
+  "rerun_permitted": false,
+  "rescore_permitted": false,
+  "reservation_hashes": {
+    "original": "07a8a978b5fa8157817b674e0c883854f36809c9f349779b6e2d854cdcccf6d8",
+    "retry1": "9830bb6d1c0c40a1710a12e80dbc575902d1da7349ca44e31da36ccbc15578fa",
+    "retry2": "0a1ca076206cfac784d887c3614238a3a1af3175c077d2e9731b3acb0226c32c",
+    "retry3_attempt4": "76f55d27df85bad8635d87d4b54d0147837623002a72fbe086808d8b27cb2677"
+  },
+  "reviewed_lock_file_sha256": "18d84665e4db63ca1dbbdc824f702cb01002cf2c58ca695cebbf26b4ad771204",
+  "reviewed_lock_payload_sha256": "8c0dc84320e55671a9fe0208a162095dfc8cd02cb7274c2daf6962c6a198bd35",
+  "reviewed_lock_snapshot_path": "reports/selection_lock_pre_e7_post_target_failure.json",
+  "selection_lock_authorized_before_attempt": false,
+  "selection_lock_current_file_sha256": "18d84665e4db63ca1dbbdc824f702cb01002cf2c58ca695cebbf26b4ad771204",
+  "selection_lock_current_path": "reports/selection_lock.json",
+  "selection_lock_payload_unchanged": true,
+  "target_access_marker_sha256": "7836b2cd684359dfeb2f40a95ca02d7f7e4ae23ecc08e6c304030de7bb5385c1",
+  "target_access_marker_status": "created after prediction artifact was persisted and hash-verified",
+  "target_column_accounting_note": "The loader read zone_source_raw, zone_id, and field_status plus pitch/video/game identity columns. The outside label was derived from zone_source_raw; no source outside column was read.",
+  "target_evaluation_attempts": 1,
+  "test_score_values_included": false,
+  "test_target_rows_accessed_once": 333,
+  "test_target_source_columns_read": [
+    "pitch_uid",
+    "video_id",
+    "game_pk",
+    "zone_source_raw",
+    "zone_id",
+    "field_status"
+  ],
+  "test_target_values_reopened_after_attempt": false
+}

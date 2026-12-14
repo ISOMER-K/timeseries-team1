@@ -1,0 +1,177 @@
+{
+  "adjacency_source_documents": [
+    "docs/handoff_ai_en.md",
+    "docs/mapping_tables.md",
+    "preprocessing/skeletons.py",
+    "preprocessing/ts_common.py"
+  ],
+  "completed_at_utc": "2026-11-10T03:34:32.289490+00:00",
+  "completed_fit_count": 18,
+  "config": {
+    "Q11": {
+      "adjacency_edges": [
+        [
+          "glove_shoulder",
+          "glove_elbow"
+        ],
+        [
+          "glove_elbow",
+          "glove_wrist"
+        ],
+        [
+          "throw_shoulder",
+          "throw_elbow"
+        ],
+        [
+          "throw_elbow",
+          "throw_wrist"
+        ],
+        [
+          "glove_shoulder",
+          "throw_shoulder"
+        ],
+        [
+          "glove_shoulder",
+          "lead_hip"
+        ],
+        [
+          "throw_shoulder",
+          "back_hip"
+        ],
+        [
+          "lead_hip",
+          "back_hip"
+        ],
+        [
+          "lead_hip",
+          "lead_knee"
+        ],
+        [
+          "lead_knee",
+          "lead_ankle"
+        ],
+        [
+          "back_hip",
+          "back_knee"
+        ],
+        [
+          "back_knee",
+          "back_ankle"
+        ]
+      ],
+      "adjacency_policy": "symmetric binary edges with self loops; use only valid neighbor nodes and mask after every spatial/temporal block",
+      "architecture": "small masked spatial-temporal graph convolution; 16 hidden channels; 20 Train-only epochs",
+      "input": "K_time",
+      "node_order": [
+        "glove_shoulder",
+        "throw_shoulder",
+        "glove_elbow",
+        "throw_elbow",
+        "glove_wrist",
+        "throw_wrist",
+        "lead_hip",
+        "back_hip",
+        "lead_knee",
+        "back_knee",
+        "lead_ankle",
+        "back_ankle"
+      ],
+      "planned_K_model_target_fits": 2
+    },
+    "fixed_fit_budget": {
+      "batch_size": 64,
+      "class_weights": "train_inverse_frequency",
+      "device": "cpu",
+      "epochs": 20,
+      "hidden_channels": 16,
+      "internal_validation_split": false,
+      "learning_rate": 0.001,
+      "num_threads": 1,
+      "optimizer": "Adam",
+      "validation_early_stopping": false
+    },
+    "fixed_seed": 42,
+    "inputs": [
+      "R_no_time",
+      "R_time",
+      "K_no_time",
+      "K_time"
+    ],
+    "max_notebook_runtime_seconds": 3600,
+    "max_sequence_length": 32,
+    "model_budget": "same Q06/Q07 architecture, seed, 20 epochs, batch size, learning rate, class weights, cohort, and observed-time frames across R/K",
+    "model_ids": [
+      "Q06",
+      "Q07"
+    ],
+    "neural_training_curve": {
+      "epoch_train_loss": "save_every_epoch",
+      "plot": true
+    },
+    "planned_R_vs_K_model_target_input_fits": 16,
+    "preprocessor": {
+      "continuous_scaling": "Train frame median/IQR; missing continuous values use Train medians",
+      "masks": "unscaled_binary",
+      "test_values_parsed": false,
+      "validation_used_for_fit": false
+    },
+    "representations": {
+      "K": "24 prefix-rebuilt normalized A-style xy_raw coordinates in the exact R time frames",
+      "R": "17 original-time angle/distance geometry channels",
+      "shared_continuous": "source confidence by role joint; time channels only when enabled",
+      "shared_masks": [
+        "joint_valid",
+        "joint_interpolated",
+        "source_observed",
+        "confidence_observed",
+        "padding"
+      ]
+    },
+    "targets": [
+      "zone_id",
+      "outside"
+    ],
+    "test_targets_parsed": false,
+    "time_ablation": {
+      "channels": [
+        "elapsed_seconds",
+        "delta_t_seconds"
+      ],
+      "with_time_inputs": [
+        "R_time",
+        "K_time"
+      ],
+      "without_time_inputs": [
+        "R_no_time",
+        "K_no_time"
+      ]
+    },
+    "total_planned_fits": 18,
+    "train_validation_only": true,
+    "validation_selection": false
+  },
+  "config_path": "configs/default.yaml",
+  "config_sha256": "67f85443baa249109c75cef91adb54e92350342a1f091e739694d2418d56167d",
+  "created_at_utc": "2026-11-10T03:33:45.022678+00:00",
+  "e4_summary_sha256": "a46d060f18b09d377acf4e6544393b72963b4151fec94d5a5576c569876e336c",
+  "failed_fit_count": 0,
+  "final_artifact_sha256": {
+    "e5_fit_log.csv": "75a499fca3d53ba3b2cc5a258fc47ceea516167d42f2ddc8dfa08237bc0a0344",
+    "e5_metrics.csv": "b24fe2c1713f4df831f8d9e82b402db00b36013ecceb0eebf403987abb7c95ff",
+    "e5_paired_comparisons.csv": "69fe62b543f1a0644f83d5db197a2b025b749cb8ec4bcede1014848dd396c123",
+    "e5_training_loss.csv": "cc54d8cb9140666d34f32854b0516f4c67ba9858fa9fcfb585af3f8aa0bc2c6c"
+  },
+  "graph_policy": "fixed anatomical role-joint chains and torso bridges; symmetric with self loops; per-frame invalid nodes masked",
+  "implementation_sha256": {
+    "src/e5_graph.py": "e3367f6f612c48a0e5fcde0d9dd7269d09423a68d51a65cbfd75825f9ea9302c",
+    "src/e5_pipeline.py": "9f64cc592223a56fbc4a26ce21551f16e3235adca90e64f0cab045b5cee2aba7",
+    "src/e5_realtime.py": "f304c685142a8103a2603aec1d5d68e675a70c377008936b74ef0f35ba04b00a"
+  },
+  "matrix": "Q06/Q07 × R_no_time/R_time/K_no_time/K_time × zone_id/outside = 16; Q11 × K_time × both targets = 2",
+  "planned_fit_count": 18,
+  "source_input_hashes_sha256": "f455fd2a4fa2652348e7e0a56d18925e95a0292ed07b814c6579d78985f41b87",
+  "stage": "E5",
+  "status": "PASSED",
+  "test_targets_parsed": 0,
+  "validation_used_for_fit_or_selection": false
+}

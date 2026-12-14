@@ -1,0 +1,193 @@
+{
+  "audit_only": false,
+  "code_hash_refresh_amendment_sha256": "8f91c7f69ba38b9e3e6b7a382775348801438989deba685c0de4e67236f41241",
+  "e1_config_hash": "427e78a861682796c4689c911c993addaa8be9567be6595fe301eb3a4c8983de",
+  "e1_logistic_solver": "NumPy reference-class damped Newton; finite-difference gradient/Hessian verified",
+  "e1_solver_validation": {
+    "absolute_objective_difference": 0.0,
+    "independent_solver": {
+      "gradient_norm": 1.145057489147022e-09,
+      "iterations": 15,
+      "name": "SciPy L-BFGS-B",
+      "success": true,
+      "version": "1.18.1"
+    },
+    "l2": 0.03,
+    "max_absolute_probability_difference": 1.6123991586347586e-09,
+    "n_classes": 3,
+    "n_features": 3,
+    "n_rows": 41,
+    "numpy_solver": {
+      "converged": true,
+      "gradient_norm": 3.1025231835001194e-17,
+      "iterations": 5,
+      "name": "reference-class damped Newton"
+    },
+    "python": "3.12.13",
+    "seed": 20261110,
+    "status": "PASSED",
+    "validation_type": "SYNTHETIC — NOT SCIENTIFIC RESULTS"
+  },
+  "e2_model_fits": 100,
+  "e2_recorded_at_utc": "2026-11-10T01:22:51.941190+00:00",
+  "e2_test_predictions": 0,
+  "e2_test_target_values_parsed": 0,
+  "e2_validation_metric_rows": 100,
+  "e3_cumulative_fit_attempts": 80,
+  "e3_independent_review_required_before_e6": true,
+  "e3_initial_fit_attempts": 40,
+  "e3_max_abs_log_loss_replay_difference": 1.2655275938300292e-08,
+  "e3_metrics_match_within_posthoc_tolerance": true,
+  "e3_model_fits": 40,
+  "e3_recorded_at_utc": "2026-11-10T02:31:05.113704+00:00",
+  "e3_repair_reason": "The exporter used sample row index instead of fixed class label when naming probability columns; model predictions and aggregate metrics were computed before serialization.",
+  "e3_repair_replay_fit_attempts": 40,
+  "e3_repair_status": "REVIEW_REQUIRED",
+  "e3_replay_metrics_match_original": false,
+  "e3_replay_predicted_classes_match_original": true,
+  "e3_test_metrics": 0,
+  "e3_test_predictions": 0,
+  "e3_test_target_values_parsed": 0,
+  "e3_validation_metric_rows": 40,
+  "e4_model_fits": 24,
+  "e4_padding_replay_fits": 12,
+  "e4_padding_replay_recorded_at_utc": "2026-11-10T03:12:03.541293+00:00",
+  "e4_recorded_at_utc": "2026-11-10T02:55:27.073203+00:00",
+  "e4_test_predictions": 0,
+  "e4_test_target_values_parsed": 0,
+  "e4_validation_metric_rows": 24,
+  "e5_model_fits": 18,
+  "e5_paired_comparison_rows": 16,
+  "e5_recorded_at_utc": "2026-11-10T03:34:32.289490+00:00",
+  "e5_test_predictions": 0,
+  "e5_test_target_values_parsed": 0,
+  "e5_validation_metric_rows": 18,
+  "e6_pair_groups": 7,
+  "e6_pair_rows": 40,
+  "e6_status": "PASSED",
+  "e6_summary_sha256": "8cff928a002b419b65257a227eef32ba15a1a176054650f2bbdd0cf00b7fbfeb",
+  "e6_test_metrics": 0,
+  "e6_test_predictions": 0,
+  "e6_test_target_values_parsed": 0,
+  "experiment_stage": "E5",
+  "experiment_status": "PASSED",
+  "git_branch": "cm",
+  "git_commit": "f8ebe78b8fce443ec1bc57c7e7f42b17c7d53b6a",
+  "git_dirty": true,
+  "model_fits": 16,
+  "python_and_libraries": {
+    "PyYAML": "6.0.3",
+    "jupyter_client": null,
+    "matplotlib": null,
+    "nbclient": null,
+    "nbformat": null,
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "pytest": "8.4.2"
+  },
+  "recorded_at_utc": "2026-11-09T23:18:59.184286+00:00",
+  "selection_lock_sha256": "8c0dc84320e55671a9fe0208a162095dfc8cd02cb7274c2daf6962c6a198bd35",
+  "source_file_hashes": {
+    "config": {
+      "bytes": 1835,
+      "sha256": "d5921aca90ff3ab8708c2ce09a4a84c4c93eea0dfcdd577a0f5a89726aba3921"
+    },
+    "d05_decision": {
+      "bytes": 3740,
+      "sha256": "e06a71df8d6bda74ad8d8d02cc540fdbac2d259ec83ac88b932496c7329dea22"
+    },
+    "d06_decision": {
+      "bytes": 3817,
+      "sha256": "d39d97500b92967608e233dea91a9079ca9f89dad3bcd5e6c464bd375c2ec017"
+    },
+    "d07_decision": {
+      "bytes": 4593,
+      "sha256": "84af11daed6a81bc8a81aa3784013646f60250bf1dcd7b2ceaf6e85cb838cc6b"
+    },
+    "events": {
+      "bytes": 2601804,
+      "sha256": "f246c2adee79cf5b1b71bf28187db5203232148649356c24a32fa4715d294c7a"
+    },
+    "feature_dictionary": {
+      "bytes": 177966,
+      "sha256": "31512618fc431f433a77d2b21bef3044ca07cf17196c1939ee86ecf3abe09067"
+    },
+    "features_scalar_audit_only": {
+      "bytes": 11166131,
+      "sha256": "d0488b704f3eeeefb6bc1c35fc03d786fc41f6ecacd49580d8a79a5c5ec8513e"
+    },
+    "features_ts_nosmooth": {
+      "bytes": 352796709,
+      "sha256": "733e074526742c657a33420cadf38c2293c4ca6c7c0f56d9199d12fbeb8f03f3"
+    },
+    "handoff_ai": {
+      "bytes": 39633,
+      "sha256": "83db4966a0759dd1b25ffa25b924a0a649fd5f0d0db2f4275505f28eb50b7bb9"
+    },
+    "labels_context": {
+      "bytes": 1968952,
+      "sha256": "245e800b18631cd3437a1f59f38279a4e498595a2870d6734594291e97328df7"
+    },
+    "manifest_ids": {
+      "bytes": 10196962,
+      "sha256": "64106c12ee9acf23eda2498d2b2fc3491bece189dfd2a4564cae6738fd50ee4e"
+    },
+    "pose": {
+      "bytes": 108951865,
+      "sha256": "c208c224b453293117fd7cb75311639b69ea3d46b4b1f528c38234c423ad56f5"
+    },
+    "results_readme": {
+      "bytes": 8114,
+      "sha256": "ca9a31132982134f0d655cee6c8fce35dbac2d3ee84bdeb25f9f337ef70be91d"
+    },
+    "s1_selection": {
+      "bytes": 12584851,
+      "sha256": "3640b9783c0970d3d1eb8cf23490231eaddf8582e206adbdd34e436de91b0fd5"
+    },
+    "s2_code": {
+      "bytes": 10471,
+      "sha256": "926cc591416f01cdb9ab501acfcbb230a200d8ea84a065bc534e96df8944d71f"
+    },
+    "s2_log": {
+      "bytes": 744,
+      "sha256": "ed9011e0d1058ae897f45850abd2c40f56fef3957e98985e7375262ff84e382e"
+    },
+    "s2_summary": {
+      "bytes": 854533,
+      "sha256": "52be17d73078ded0a36c0861df1d0a4cf3f7f468eeb3f9adce5469ccb4a0803b"
+    },
+    "s3_code": {
+      "bytes": 5107,
+      "sha256": "f2707c4f05c3a9fc1157293f1718f226eebce7f1d12fadc486e407b94f072646"
+    },
+    "s3_log": {
+      "bytes": 211,
+      "sha256": "2dc18286db4461226e411e5ddb69e7f1f78bfff7b572288da0c98b85910f121e"
+    },
+    "s3_summary": {
+      "bytes": 870400,
+      "sha256": "9d61c7c9167973c8badca7b00f1750544e59137f8d953b87c6e190e91ab0a31a"
+    },
+    "s4_code": {
+      "bytes": 8841,
+      "sha256": "6489624269d4089982475cf998180af2bdbbdc973112ad2c3b5d0ee5fb0ff889"
+    },
+    "s8_code": {
+      "bytes": 52523,
+      "sha256": "9cb2dddb27f130138364b1ccf863b0e12203700e8058b33aaed1e1c1337e9bb7"
+    }
+  },
+  "split_hashes": {
+    "game_assignment_v1.csv": "ae0ac2b7b06beaa15530a454dd405596cf468ca58267a94b970b76120a065f57",
+    "split_decision_v1.md": "f3dd91d8d7015fc41601a8ebb66d4498f10d8f6fa3f669528e2e848a63ea5544",
+    "split_manifest_v1.csv": "6ba368714bfdae0a11d4c938fa40dcf310311d85144646fa2260bbb598bf8304",
+    "test_manifest_v1.csv": "7b453edf441cef628339a5dd18781717d18a52a7357a1580ec06cb33ca3e3158",
+    "train_manifest_v1.csv": "74bee1012771bdda117179a15efb9d7f82002d7a0c65bdce08031ff5363a9fc5",
+    "validation_manifest_v1.csv": "2b677fe11739ff47360dd5c4b7529d5c86b00312754cc0aff4ae28d7e9d697ee",
+    "zone_support_v1.csv": "b12ffb8c3775b720d43bddbebe6c89f06515b739e6bec88d910200fd51608038"
+  },
+  "test_metrics": 0,
+  "test_predictions": 0,
+  "test_target_values_parsed": 0,
+  "validation_scores": 16
+}

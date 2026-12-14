@@ -1,0 +1,78 @@
+{
+ "locked_at_utc": "2026-12-01T13:43:16+00:00",
+ "split_plan_sha256": "37b1fbb150dbfe45b443afac4018a7090a3ff273b62c17ba3a1178f964bf8f41",
+ "experiment_plan_sha256": "b9401a40ff679053b584f1ae6013bd537f71dea55c81e88982832a3f6b8b9d97",
+ "comparison": "ff_sl",
+ "subset": "include_main_same_season",
+ "bank": "A8",
+ "C_original": {
+  "B1": 10.0,
+  "P1": 0.1,
+  "P2": 100.0,
+  "P3": 0.03162277660168379,
+  "P4": 0.03162277660168379,
+  "P4+B1": 0.1
+ },
+ "C_normalised": {
+  "B1": 10.0,
+  "P1": 0.1,
+  "P2": 31.622776601683793,
+  "P3": 0.1,
+  "P4": 0.1,
+  "P4+B1": 0.1
+ },
+ "phase_curve_C": 100.0,
+ "norm": {
+  "k": 5,
+  "pool": "FF+ST+SL include_main per game",
+  "global_mean": "new-split train games"
+ },
+ "pairs": [
+  [
+   "B1",
+   "B0"
+  ],
+  [
+   "P1",
+   "B1"
+  ],
+  [
+   "P2",
+   "P1"
+  ],
+  [
+   "P3",
+   "P2"
+  ],
+  [
+   "P4",
+   "P3"
+  ],
+  [
+   "P4+B1",
+   "P4"
+  ],
+  [
+   "P2",
+   "B1"
+  ],
+  [
+   "P4",
+   "B1"
+  ]
+ ],
+ "bootstrap": {
+  "unit": "game",
+  "n": 2000,
+  "seed": 20261201
+ },
+ "data_sha256": {
+  "X_M1.npy": "683f6df6074189eaf8fa30ee07fee853190b31beca9f150c7ac6fb760889a506",
+  "X_M2.npy": "c8a7b03cc9cad963a2a17b86aa549cbf9c29b2fdb077aa3928a60aea5e7b6159",
+  "X_M4.npy": "086183ac16e664ecf2978d709c886fe0cd717a5e9cfeef66cd9c3b18d3031b4e",
+  "X_M5.npy": "ed36c9ae49b2347d11f28d940a02ba57417ddd141aec653659681c0f943f2515",
+  "uid_order.csv": "18dd99a577b1fd83cc8721d40f549662d74f1a585d58641bbab33f3af487ece8",
+  "game_assignment.csv": "e1b359fddd4ed0e6cb4764964ada586036724adf0428ef06811cee8509083fb6"
+ },
+ "config_sha256": "e57c6960b41b4a3b1d1edb5eae59a0e66968bfbd3e391eb1a591ef391fe04d65"
+}

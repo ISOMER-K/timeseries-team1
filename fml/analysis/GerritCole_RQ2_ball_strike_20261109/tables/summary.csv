@@ -1,0 +1,4 @@
+﻿feature,effect_type,unit,effect,ci95_low,ci95_high,p_permutation,ball_game_equal_mean,called_strike_game_equal_mean,p_holm,ball_n,called_strike_n,games
+throw_elbow_angle,RMS of game-averaged differences,deg,0.5130454783209433,0,1.225734842701584,0.3718,,,0.5524,585,374,43
+lead_knee_angle,RMS of game-averaged differences,deg,0.40970509130896815,0,0.8483535827184816,0.0634,,,0.19019999999999998,585,374,43
+duration_ms__pkh_to_fs,Called strike minus Ball,ms,-4.913459454748601,-14.620494738405705,4.467342387950287,0.2762,776.0282676138592,771.1148081591105,0.5524,585,374,43

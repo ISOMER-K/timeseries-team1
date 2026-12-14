@@ -1,0 +1,7 @@
+split,feature,n_games,diff_deg,lo,hi,val_auc
+train,mid_throw_shoulder_angle,50.0,-4.659480655318391,-6.344859578545349,-3.0026679256001114,
+train,mid_throw_elbow_angle,50.0,8.201731034396033,6.016881535839143,10.45079971877959,
+validation,mid_throw_shoulder_angle,12.0,-2.3927881155325745,-4.107180735007039,-0.8338892137842723,
+validation,mid_throw_elbow_angle,12.0,5.81250870662022,3.107982453240282,8.59240756921097,
+validation,mid_throw_shoulder_angle [1-feature LR],,,,,0.6404818015187222
+validation,mid_throw_elbow_angle [1-feature LR],,,,,0.7258444619010213

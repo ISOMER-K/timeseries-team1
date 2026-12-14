@@ -1,0 +1,47 @@
+{
+ "locked_at_utc": "2026-12-08T04:45:31+00:00",
+ "plan_sha256": "b3bf897efb94bbf646728c552ae82b4e7e63dbfc88c53a8b861dec4605021ef1",
+ "comp": "cueto_ff_sl",
+ "settings": {
+  "MR": {
+   "C": 0.01,
+   "cv_auc": 0.8036008263149531
+  },
+  "LSTM": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "final_epochs": 9,
+   "best_epochs": [
+    2,
+    9,
+    10,
+    13,
+    9
+   ],
+   "val_auc_per_seed": [
+    0.6476426799007444,
+    0.5880893300248138,
+    0.6426799007444168,
+    0.7593052109181142,
+    0.6650124069478909
+   ]
+  }
+ },
+ "lr_C_P4": 0.1,
+ "lstm_cfg": {
+  "hidden": 32,
+  "dropout": 0.2,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch": 64,
+  "max_epochs": 150,
+  "patience": 15
+ },
+ "mr_kernels": 10000,
+ "config_sha256": "9c6dfd035caee5ec436139bdf6a11d45dc007fb29969e4869d65d6c9ed6d6b41"
+}

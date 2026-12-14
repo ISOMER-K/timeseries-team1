@@ -1,0 +1,89 @@
+{
+  "config": {
+    "Q01": {
+      "distance_pairs": "full Train x Validation matrix; no subsampling",
+      "dplus_time_cost": "Train-standardized elapsed and duration costs on the same D geometry path",
+      "k": 5
+    },
+    "Q02": {
+      "logistic_C": 1.0,
+      "logistic_class_weight": "balanced",
+      "logistic_max_iter": 2000,
+      "logistic_solver": "lbfgs",
+      "pca_components": 16,
+      "pca_scope": "Train_only"
+    },
+    "Q03": {
+      "estimator": "RandomForestClassifier(n_estimators=100,max_features=sqrt,min_samples_leaf=2,class_weight=balanced_subsample,n_jobs=1)",
+      "estimator_random_state": 42,
+      "max_shapelet_length": 16,
+      "max_shapelets": 20,
+      "n_shapelet_samples": 300,
+      "probabilities": true,
+      "time_limit_minutes_per_fit": 2,
+      "transform_limit_minutes_per_fit": 1
+    },
+    "Q04": {
+      "estimator": "RidgeClassifier(alpha=1.0)",
+      "max_dilations_per_kernel": 16,
+      "n_jobs": 1,
+      "n_kernels": 1008,
+      "probabilities": false,
+      "random_state": 42
+    },
+    "fixed_seed": 42,
+    "inputs": [
+      "D",
+      "D+"
+    ],
+    "max_notebook_runtime_seconds": 3600,
+    "planned_model_target_input_fits": 40,
+    "targets": [
+      "zone_id",
+      "outside"
+    ],
+    "template": {
+      "dba_iterations": 2,
+      "geometry_path_window_fraction": 0.2,
+      "length": 32,
+      "medoid_candidate_count": 64
+    },
+    "torch_models": {
+      "Q05": "two Conv1d blocks with GELU and global average pooling",
+      "Q06": "dilated Conv1d temporal convolution network",
+      "Q07": "one-layer GRU",
+      "Q08": "one-layer LSTM",
+      "Q09": "InceptionTime-inspired, single small member; three blocks, 8 filters per branch, kernels 3/5/7",
+      "Q10": "tiny Transformer encoder; one layer, d_model=16, nhead=2, feedforward=32, dropout=0",
+      "batch_size": 64,
+      "class_weights": "train_inverse_frequency",
+      "device": "cpu",
+      "fixed_epochs": 20,
+      "hidden_channels": 16,
+      "internal_validation_split": false,
+      "learning_rate": 0.001,
+      "num_threads": 1,
+      "optimizer": "Adam",
+      "validation_early_stopping": false
+    },
+    "train_validation_only": true
+  },
+  "config_path": "configs/default.yaml",
+  "config_sha256": "a4ade9403ec4fcf9ee0a5a7f3a0b6f82a178ff75387c1a108bae159fa314ee41",
+  "fit_count": 40,
+  "model_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10"
+  ],
+  "stage": "E3",
+  "status": "PREDECLARED_BEFORE_FIT",
+  "test_target_values_parsed": 0
+}

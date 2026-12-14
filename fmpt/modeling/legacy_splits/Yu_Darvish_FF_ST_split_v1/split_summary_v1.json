@@ -1,0 +1,62 @@
+{
+  "dataset": "Yu Darvish FF/ST; handoff SL class is sourced from raw ST",
+  "input_zip_sha256": "5912dfff506c6730c7b52b0b957cce805a21fc472dada7c040ed47557f098721",
+  "raw_manifest_sha256": "638c83edaad01bcd83fe644b02229ac4030c645a5593702234276f598d76bf83",
+  "eligibility": "bank_included=True; all 182 games with at least one such pitch",
+  "assignment": "chronological season holdout, train 2016-2021; validation 2022; test 2023",
+  "development": "train only",
+  "excluded_games_no_bank": 1,
+  "unassigned_pitches_no_bank": 1,
+  "summary": {
+    "train": {
+      "games": 128,
+      "pitches": 2409,
+      "classes": {
+        "FF": 1459,
+        "SL": 950
+      },
+      "seasons": [
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021"
+      ],
+      "dates": [
+        "2016-05-28",
+        "2021-09-28"
+      ]
+    },
+    "validation": {
+      "games": 30,
+      "pitches": 504,
+      "classes": {
+        "SL": 170,
+        "FF": 334
+      },
+      "seasons": [
+        "2022"
+      ],
+      "dates": [
+        "2022-04-07",
+        "2022-09-30"
+      ]
+    },
+    "test": {
+      "games": 24,
+      "pitches": 319,
+      "classes": {
+        "FF": 150,
+        "SL": 169
+      },
+      "seasons": [
+        "2023"
+      ],
+      "dates": [
+        "2023-04-04",
+        "2023-08-25"
+      ]
+    }
+  }
+}

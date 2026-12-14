@@ -1,0 +1,9 @@
+{
+  "audit_markdown": "reports/pitcher_selector_v2_audit.md",
+  "extractor_entry": "timeseriesdataset/v2/cli.py::_extract",
+  "detector_trace_writer": "timeseriesdataset/timeseriesdataset.py::save_detection_trace",
+  "current_selector": "timeseriesdataset/timeseriesdataset.py::pitcher_anchor / track_person / choose_pitcher_segment",
+  "new_selector": "timeseriesdataset/pitcher_selector_v2.py",
+  "source_artifacts_modified": false,
+  "alternate_candidate_vitpose_run": false
+}

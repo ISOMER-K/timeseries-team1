@@ -1,0 +1,89 @@
+[
+  {
+    "check": "integration",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "seconds": 6.14
+  },
+  {
+    "check": "repository_check",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "seconds": 1.7
+  },
+  {
+    "check": "missing_data_gate",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "passed": true,
+    "seconds": 1.75
+  },
+  {
+    "check": "preprocessing_help",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "seconds": 4.39
+  },
+  {
+    "check": "feature_help",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "seconds": 1.64
+  },
+  {
+    "check": "final_inputs_help",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "seconds": 0.24
+  },
+  {
+    "check": "rq1_rq2_help",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "seconds": 1.61
+  },
+  {
+    "check": "extraction_help",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "seconds": 0.58
+  },
+  {
+    "check": "extraction_contracts",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "seconds": 6.92,
+    "notes": "53 passed after making two path assertions platform-neutral; 2 existing pandas dtype warnings"
+  },
+  {
+    "check": "legacy_synthetic_pipeline",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "passed": true,
+    "seconds": 9.73
+  },
+  {
+    "check": "python_syntax",
+    "passed": true,
+    "files": 429,
+    "errors": []
+  },
+  {
+    "check": "model_loader_without_data",
+    "passed": true,
+    "notes": "multi.data imports with saved plan checks and no external delivery"
+  },
+  {
+    "check": "clean_staged_checkout",
+    "passed": true,
+    "notes": "5 integration tests passed; saved-report CSV matches all numeric values without local untracked inputs"
+  }
+]

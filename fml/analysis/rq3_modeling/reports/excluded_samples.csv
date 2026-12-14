@@ -1,0 +1,3 @@
+stage,cohort_id,split,reason,n_excluded
+E1,fs_eligible,train,missing source PKH or detected FS; duration-only and C+duration cannot be formed,28
+E1,fs_eligible,validation,missing source PKH or detected FS; duration-only and C+duration cannot be formed,38
