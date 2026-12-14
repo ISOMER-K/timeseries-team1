@@ -17,6 +17,7 @@ dist/
 # External inputs, model weights, local runs and backups
 /data/*
 !/data/README.md
+!/data/README_KR.md
 /sample/
 /outputs/
 /tmp/
@@ -39,3 +40,6 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# Project-local extraction environments
+**/ts_env/

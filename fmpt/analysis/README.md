@@ -1,12 +1,14 @@
-# FMPT RQ1·RQ2 재현
+# Reproducing FMPT RQ1/RQ2
 
-다르빗슈와 쿠에토의 구종별 자세 궤적과 같은 경기 안의 구종 차이를 계산한다. 모델링과 동일한 경기 분할을 사용하며, 통계 분석에는 학습 경기만 사용한다. [결과 요약과 표](../../docs/fmpt/rq1_rq2.md)
+[English](README.md) | [한국어](README_KR.md)
 
-## 입력과 환경
+Compute pitch-type trajectories and within-game differences for Darvish and Cueto. Analyses use the same game assignments as modeling and restrict statistical analysis to training games. See the [source result summary, Korean](../../docs/fmpt/rq1_rq2.md).
 
-공용 Google Drive에 전달된 `fmpt_darvish (sl포함).zip`, `fmpt_darvish(ST-SL).zip`, `fmpt_cueto.zip`을 한 폴더에 내려받는다. `splits/`는 최종 모델링 분할에 대응하는 경기 배정표다. FF–ST 배정표는 다르빗슈 ZIP의 기존 분할을 경기 단위로 정리한 값이다. 나머지 배정표는 [모델링 기준 커밋](https://github.com/jhkim23/timeseries-team1/commit/cd61b6550c3e1d190b417e2fb09d7d21f6f30656)에 맞췄다.
+## Inputs and Environment
 
-Python 3의 가상환경에 `numpy`, `scipy`, `matplotlib`를 설치한다. 저장소 루트에서 경로 두 곳을 지정해 실행한다. `-X utf8`은 Windows 터미널에서도 한글 경로와 도움말을 같은 인코딩으로 처리한다.
+Place the team deliveries `fmpt_darvish (sl포함).zip`, `fmpt_darvish(ST-SL).zip`, and `fmpt_cueto.zip` in one directory. `splits/` contains final modeling game assignments. FF–ST assignments were extracted from the Darvish ZIP at game level; the others follow the [modeling source commit](https://github.com/jhkim23/timeseries-team1/commit/cd61b6550c3e1d190b417e2fb09d7d21f6f30656).
+
+Install `numpy`, `scipy`, and `matplotlib` in a Python environment. Run from repository root after setting the archive and working directories. `-X utf8` supports the Korean archive names and help text in Windows terminals.
 
 ```powershell
 python -m pip install numpy scipy matplotlib
@@ -45,18 +47,18 @@ python -X utf8 fmpt/analysis/analyze_darvish_context.py --input $inputDir --spli
 if ($LASTEXITCODE -ne 0) { throw 'Context analysis failed' }
 ```
 
-## 표본과 결과 파일
+## Samples and Outputs
 
-- `prepare_final_inputs.py`는 ZIP을 읽어 최종 경기 분할을 적용하고, 조합별 학습·검증·테스트 투구 수를 확인한다. 쿠에토는 최종 학습 경기에서 PKH–BR* 허용 범위를 다시 맞추고 기존 주 표본 중 포심 8구, 슬라이더 5구, 싱커 3구를 제외한다. 다르빗슈의 슬라이더 포함 조합에는 2019–2023년 자료를 쓴다.
-- RQ1의 `rq1_profiles.csv`에는 최고 무릎 높이(PKH)에서 앞발 착지(FS)까지 C9 아홉 특징을 32점으로 선형 정렬한 학습 투구의 경기 균등 가중 평균과 표준편차가 있다.
-- RQ2의 `rq2_effects.csv`에는 구종별 유효 투구가 각각 2구 이상인 경기에서 비교한 효과가 있다. 각 조합에서 초·중·후반 특징 27개와 실제 구간 소요 시간 1개를 평가한다. 적격 경기가 10개 미만이면 평균 차이만 제시한다. `rq2_per_game.csv`에는 경기별 방향, `rq2_sensitivity.csv`와 `rq2_no_height.csv`에는 착지 기준에 따른 민감도 결과가 있다.
-- Finding 1의 `ff_vs_sl_count_within_game.csv`는 같은 경기·스트라이크 수에서 2–3볼과 0–1볼의 슬라이더 비율을 비교한다. `ff_vs_sl_context_specifications.csv`에는 여섯 상황 변수의 Holm 보정 결과와 표본 조건을 달리한 비교를 담았다.
+- `prepare_final_inputs.py` applies final game assignments and checks train/validation/test support. For Cueto it refits PKH–BR* interval bounds on final training games and excludes eight FF, five SL, and three SI pitches from the prior main cohort. Darvish comparisons involving SL use 2019–2023.
+- `rq1_profiles.csv` contains game-equally weighted training-pitch means and standard deviations for nine C9 features linearly aligned to 32 PKH→FS points.
+- `rq2_effects.csv` compares pitch types in games with at least two valid pitches per class. Each pair has 27 phase-feature tests and one actual-duration comparison. Fewer than ten eligible games leads to descriptive mean differences only. `rq2_per_game.csv` records game-level direction; `rq2_sensitivity.csv` and `rq2_no_height.csv` record FS-criterion sensitivity.
+- Finding 1's `ff_vs_sl_count_within_game.csv` compares slider proportions at 2–3 versus 0–1 balls within the same game and strike count. `ff_vs_sl_context_specifications.csv` records Holm-adjusted comparisons of six context variables and sample-condition sensitivity.
 
-`results/`에는 발표 결과를 확인하는 데 필요한 CSV를 저장했다. 각 명령으로 생성된 전체 표와 분석 그림은 지정한 작업 폴더의 `output/tables/` 및 `output/figures/`에서 확인할 수 있다.
+`results/` stores CSVs needed to inspect the presentation results. Full regenerated tables and figures are written under the chosen working directory's `output/tables/` and `output/figures/`.
 
-## 보조 실험 · 다르빗슈 세 구종이 모두 있는 경기
+## Supporting Experiment: Games Containing All Three Darvish Pitch Types
 
-세 구종이 각각 2구 이상 있는 2019–2023년 학습 경기에서 투구 어깨·팔꿈치 각도를 비교한다. 여기서는 보조 실험 당시의 v9 분할을 재현한다. PNG 옆에 중반 각도 차이와 경기 부트스트랩 신뢰구간을 담은 CSV가 생성된다.
+Compare throwing shoulder and elbow angles in 2019–2023 training games with at least two pitches from each type. This reproduces the supporting experiment's v9 split. The output includes a PNG and a CSV of middle-phase differences and game-bootstrap confidence intervals.
 
 ```powershell
 $archive = Join-Path $archives 'fmpt_darvish (sl포함).zip'

@@ -1,14 +1,18 @@
 # FMPT · Pitch-Type Analysis from Broadcast 2D Pose
 
-야구 중계 영상에서 추출한 투구 동작으로 **같은 투수가 던진 서로 다른 구종을 구분할 수 있는지** 분석한 팀 프로젝트입니다. 최고 무릎 높이(PKH)부터 앞발 착지(FS)까지의 2D pose를 사용하며, 학습에 사용하지 않은 경기에서 평가합니다.
+[English](README.md) | [한국어](README_KR.md)
 
-최종 연구인 **FMPT(From Motion to Pitch Type)**를 중심으로 코드를 구성했습니다. 이전 연구인 FML(From Motion to Location)의 위치 분석·예측 코드는 [`fml/`](fml/README.md)에 보존했습니다.
+A team research project investigating whether **pre-release pitching motion can distinguish pitch types thrown by the same pitcher**. The study uses 2D pose from broadcast video between peak knee height (PKH) and foot strike (FS), and evaluates models on held-out games.
+
+The repository centers on **FMPT (From Motion to Pitch Type)**. The earlier FML (From Motion to Location) study is preserved in [`fml/`](fml/README.md).
+
+**[ISOMER-K](https://github.com/ISOMER-K) (`kdh`) proposed the research topic and central idea and led the end-to-end study design.** Team members implemented the extraction, preprocessing and feature engineering, statistical analysis, and modeling components. See [Contributions and Research Design](CONTRIBUTORS.md).
 
 ![Saved FMPT test results](assets/fmpt_overview.png)
 
-## 빠르게 결과 확인하기
+## Quick Start: Explore the Saved Results
 
-Python 3.11 이상에서 실행합니다. 아래 명령은 저장된 결과 CSV로 요약 표와 그림을 다시 만들며 외부 영상·pose 데이터가 필요하지 않습니다.
+Use Python 3.11 or later. These commands rebuild the overview from saved evaluation CSVs without external video or pose inputs.
 
 ```powershell
 python -m venv .venv
@@ -19,25 +23,25 @@ python -m fmpt check
 python -m fmpt report --output outputs/fmpt_report
 ```
 
-macOS·Linux에서는 가상환경을 `source .venv/bin/activate`로 활성화합니다. 생성되는 파일은 `fmpt_summary.csv`와 `fmpt_overview.png`입니다. 원본 평가 CSV, 등록 계획과 모델 선택 기록은 [`fmpt/modeling/reports/`](fmpt/modeling/reports/)에 있습니다.
+On macOS or Linux, activate the environment with `source .venv/bin/activate`. The report writes `fmpt_summary.csv` and `fmpt_overview.png`. Original evaluation CSVs, registered plans, and model-selection records are in [`fmpt/modeling/reports/`](fmpt/modeling/reports/).
 
-`check`는 저장 결과와 등록 계획의 해시를 검사하고, 외부 모델 입력의 존재 여부를 별도로 출력합니다. 외부 자료까지 필수로 검사하려면 `python -m fmpt check --require-data`를 사용합니다.
+`check` validates saved reports and registered-plan hashes and separately reports external-input availability. Use `python -m fmpt check --require-data` to require the modeling inputs as well.
 
-## 연구 흐름
+## Research Workflow
 
-1. 영상에서 COCO-17 2D pose를 추출하고 투구·경기·원천 구종 label을 연결합니다.
-2. 저신뢰 좌표와 결측을 처리하고, PKH·FS를 검출한 뒤 투구별 몸통 길이로 정규화합니다.
-3. PKH→FS의 자세를 32점으로 선형 정렬하고, 실제 소요 시간은 별도 입력으로 구성합니다.
-4. RQ1은 구종별 궤적과 변동을, RQ2는 같은 학습 경기 안의 구종 차이를 분석합니다.
-5. RQ3는 경기 상황, 두 시점의 자세, 중간 궤적, 소요 시간을 단계적으로 추가하며 구종 분류 성능을 비교합니다.
+1. Extract COCO-17 2D pose and connect each video to its pitch, game, and original pitch-type label.
+2. Handle low-confidence coordinates and missing observations, detect PKH and FS, and normalize by each pitch's torso length.
+3. Linearly align PKH→FS motion to 32 points and retain actual elapsed time as a separate input.
+4. RQ1 describes pitch-type trajectories and variability; RQ2 compares pitch types within training games.
+5. RQ3 compares pre-pitch context, key poses, intermediate trajectories, and elapsed time through staged inputs.
 
-전처리와 RQ1/RQ2의 기본 feature bank는 **C9(관절 각도 8개 + 손목–골반 거리)**입니다. 저장된 RQ3 주요 ladder 비교는 거리 feature를 제외한 **A8**을 기본으로 사용하며, C9와 다른 표현을 사용한 보조 실험도 포함합니다. 단계별 분석 조건을 같다고 가정하지 않고 각 config와 report를 확인해야 합니다.
+Preprocessing and RQ1/RQ2 use **C9: eight joint angles plus wrist-to-pelvis distance**. The saved primary RQ3 ladders default to **A8**, which excludes the distance feature. C9 and other representations also appear in supporting experiments. Consult each configuration and report for its exact setting.
 
-## 저장된 주요 결과
+## Saved Main Results
 
-아래는 경기 단위로 분리한 test에서의 ROC-AUC입니다. P4는 자세 궤적과 실제 소요 시간을 사용하는 입력입니다. 괄호는 원본 report의 game-bootstrap 95% confidence interval입니다.
+ROC-AUC on game-level test splits. P4 uses the motion trajectory and actual duration; brackets show the original reports' game-bootstrap 95% confidence intervals.
 
-| 비교 | Test 투구 수 | B1 경기 상황 | P2 두 자세 | P4 궤적+시간 [95% CI] |
+| Comparison | Test pitches | B1 context | P2 two poses | P4 trajectory + timing [95% CI] |
 | --- | ---: | ---: | ---: | ---: |
 | Darvish FF vs ST | 232 | 0.55 | 0.78 | 0.90 [0.85, 0.95] |
 | Darvish FF vs SL | 120 | 0.67 | 0.72 | 0.77 [0.64, 0.89] |
@@ -46,34 +50,34 @@ macOS·Linux에서는 가상환경을 `source .venv/bin/activate`로 활성화�
 | Cueto FF vs SI | 48 | 0.74 | 0.58 | 0.61 [0.47, 0.77] |
 | Cueto SL vs SI | 50 | 0.59 | 0.64 | 0.78 [0.67, 0.91] |
 
-구종 쌍에 따라 성능이 달랐고, 모든 비교에서 자세 입력이 경기 상황보다 우수하지는 않았습니다. 구체적인 비교와 한계는 [결과 안내](docs/results.md), [RQ1/RQ2 보고서](docs/fmpt/rq1_rq2.md), [RQ3 원본 보고서](fmpt/modeling/reports/multi_v3/README.md)에서 확인할 수 있습니다.
+Performance varies across pitch pairs, and pose inputs do not outperform context in every comparison. See the [results guide](docs/results.md), [RQ1/RQ2 source report, Korean](docs/fmpt/rq1_rq2.md), and [full RQ3 source report, Korean](fmpt/modeling/reports/multi_v3/README.md).
 
-이 연구는 전체 클립에서 검출한 event를 사용하는 **retrospective PKH→FS 분석**입니다. 실제 온라인 구종 예측이나 3D biomechanics 측정으로 해석하지 않습니다. 구종별 표본 수, 작은 test 경기 수, 2D 관측·event 검출·시즌·카메라·경기 상황의 영향이 해석 범위를 제한합니다.
+The study is a **retrospective PKH→FS analysis** using events detected from full clips. Its scope is limited by class support, small test-game samples, 2D observations, event detection, and season, camera, and game-context effects. The results do not establish online pitch anticipation or 3D biomechanical measurements.
 
-## 코드 위치
+## Repository Layout
 
-| 경로 | 내용 |
+| Path | Contents |
 | --- | --- |
-| [`data_extraction/`](data_extraction/README.md) | 두 연구에 공통으로 사용한 영상·pose 추출과 metadata 연결 |
-| [`fmpt/preprocessing/`](fmpt/README.md) | 전처리 담당자의 v11 통일본과 feature 생성 |
-| [`fmpt/preprocessing_replay/`](fmpt/preprocessing_replay/README.md) | 최종 경기 재분할에 맞춘 Cueto v3·Darvish ST–SL 재실행 snapshot |
-| [`fmpt/analysis/`](fmpt/analysis/README.md) | 최종 분할을 적용한 RQ1/RQ2·경기 상황 분석과 결과 |
-| [`fmpt/modeling/`](fmpt/modeling/README.md) | RQ3 모델링·구종 쌍 비교·진단·그림 script와 저장 report |
-| [`fml/`](fml/README.md) | 이전 위치 분석·예측 코드와 결과 기록 |
-| [`docs/`](docs/README.md) | 현재 실행 안내, 연구 보고서, 과거 설계·전처리 결정 기록 |
-| [`data/README.md`](data/README.md) | 외부 입력 자료와 경로 구조 |
+| [`data_extraction/`](data_extraction/README.md) | Shared video/pose extraction and metadata linkage |
+| [`fmpt/preprocessing/`](fmpt/README.md) | Unified v11 preprocessing and feature generation |
+| [`fmpt/preprocessing_replay/`](fmpt/preprocessing_replay/README.md) | Cueto v3 and Darvish ST–SL snapshots used after the final resplits |
+| [`fmpt/analysis/`](fmpt/analysis/README.md) | Final RQ1/RQ2 and context analyses, assignments, and results |
+| [`fmpt/modeling/`](fmpt/modeling/README.md) | RQ3 models, pitch-pair comparisons, diagnostics, plotting scripts, and saved reports |
+| [`fml/`](fml/README.md) | Earlier location-analysis and prediction code and records |
+| [`docs/`](docs/README.md) | Current guides, research reports, and historical design records |
+| [`data/README.md`](data/README.md) | External input versions and directory layout |
 
-## 재현과 검증
+## Reproduction and Validation
 
-전체 분석·학습에는 팀에서 전달한 외부 데이터 묶음이 필요합니다. 입력 버전, 최종 분할과 실행 순서는 [재현 안내](docs/reproduction.md)에 정리했습니다. 원본 영상·pose 배열·학습 checkpoint와 로컬 백업은 이 checkout에 포함하지 않습니다.
+Full analysis and training require the external input datasets supplied by the team. Versions, final splits, and execution order are described in the [reproduction guide](docs/reproduction.md). Raw video, pose arrays, model checkpoints, and local backups are managed separately.
 
 ```powershell
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-통합 과정에서는 저장 결과 재생성, 등록 계획 해시, RQ1/RQ2와 모델링의 최종 분할 일치, CLI와 합성 입력 동작을 확인했습니다. 외부 최종 입력 자료를 사용한 전체 재학습·test 재평가는 수행하지 않았습니다. 상세 범위는 [통합 기록](docs/integration/README.md)에 있습니다.
+Integration validation covered saved-report replay, registered-plan hashes, agreement between final analysis and modeling assignments, CLIs, and synthetic-input behavior. Full retraining and a new test evaluation were not performed with the final external inputs. See the [integration record](docs/integration/README.md) for the exact scope.
 
-## 팀 작업과 출처
+## Contributions and Provenance
 
-브랜치별 구현과 기여 범위는 [CONTRIBUTORS.md](CONTRIBUTORS.md), 파일별 원본 브랜치·commit·해시는 [source manifest](docs/integration/source_files.csv)에 기록했습니다. 개인 포트폴리오로 사용하는 경우에도 팀 프로젝트의 출처와 각자의 기여를 함께 확인할 수 있도록 구성했습니다.
+[CONTRIBUTORS.md](CONTRIBUTORS.md) describes research conception, end-to-end design, and team implementation contributions. The [source manifest](docs/integration/source_files.csv) identifies original branches, commits, and hashes.
